@@ -1,4 +1,4 @@
-To compile the OPENDTS source code just execute “compile.sh” script.
+To compile the FreeDTS source code just execute “compile.sh” script.
 
 **./compile.sh**
 
