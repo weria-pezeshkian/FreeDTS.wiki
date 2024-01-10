@@ -1,6 +1,6 @@
 # Tutorials
 
-## [[T1: framed membranes|T1]]
+## [[T1: Framed membranes|T1]]
 
 ## [[T2: Vesicle simulations|T2]]
 
