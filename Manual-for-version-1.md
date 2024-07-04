@@ -1,4 +1,4 @@
-# FreeDTS - Version 1 Manual
+**FreeDTS - Version 1 Manual**
 
 Overview
 
