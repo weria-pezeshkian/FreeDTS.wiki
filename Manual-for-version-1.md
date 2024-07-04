@@ -6,6 +6,14 @@ Welcome to the documentation for FreeDTS Version 1.
 
 This version was initially released in 2023. With the advent of Version 2 in 2024, we have introduced significant enhancements and new capabilities. This manual remains a comprehensive guide to the original version (v1) of FreeDTS, ensuring ongoing support and reference for users who continue to operate with Version 1.
 
+## Compelling The Source Code 
+To compile the FreeDTS source code just execute “compile.sh” script.
+
+**./compile.sh**
+
+This will create three binary files: **DTS**, **CNV**, and **GEN**. The **DTS** is for running simulations; **GEN** is for generating triangulated files (TS) and **CNV** is for converting different file formats.
+
+
 ## Command line options
 
 <head>
