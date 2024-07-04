@@ -1,10 +1,10 @@
-# Free DTS - Version 1 Manual
+# FreeDTS - Version 1 Manual
 
 ## Overview
 
-Welcome to the documentation for Free DTS Version 1. 
+Welcome to the documentation for FreeDTS Version 1. 
 
-This version was initially released in 2023 and provided the foundational features and functionalities that have supported many users in their tasks. With the advent of Version 2 in 2024, we have introduced significant enhancements and new capabilities. However, this manual remains a comprehensive guide to the original version of Free DTS, ensuring ongoing support and reference for users who continue to operate with Version 1.
+This version was initially released in 2023. With the advent of Version 2 in 2024, we have introduced significant enhancements and new capabilities. This manual remains a comprehensive guide to the original version (v1) of FreeDTS, ensuring ongoing support and reference for users who continue to operate with Version 1.
 
 <head>
 
