@@ -12,7 +12,7 @@ xmlns:w="urn:schemas-microsoft-com:office:word"
 xmlns:m="http://schemas.microsoft.com/office/2004/12/omml"
 xmlns="http://www.w3.org/TR/REC-html40">
 
-<head>
+
 
 <meta name=ProgId content=Word.Document>
 <meta name=Generator content="Microsoft Word 15">
