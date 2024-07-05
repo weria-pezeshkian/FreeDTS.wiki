@@ -33,7 +33,7 @@ Frame_Tension                   = on Position_Rescale 0 5
 Each run will give multiple outputs. Folder VTU_Frames contains paraview readable files to visualize the evolution of the system. TrjTSI folder provides files in tsi format for analysis of the simulation. output-en.xvg file contains information about system energy, box size (for constant tensions simulations) membrane volume for constant volume simulations (see the vesicle tutorials) …. as a function of the simulation steps.
 
 
-# Vesicle Simulations
+# T2: Vesicle Simulations
 
 **Perpetrating a Vesicle**
 For a simulation of a vesicle, we first need to create a vesicle structure. For this, we use GEN script to generate a tetrahedron and run a short simulation with EllipsoidalShell confinement to shape the tetrahedron into a vesicle. The below command creates a TS file in the shape of tetrahedron. The size of the tetrahedron can be changed by -N option
