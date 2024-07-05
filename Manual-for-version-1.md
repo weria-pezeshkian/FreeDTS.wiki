@@ -16,14 +16,12 @@ This will create three binary files: **DTS**, **CNV**, and **GEN**. The **DTS** 
 
 ## Command line options
 
-<head>
-
 <html xmlns:o="urn:schemas-microsoft-com:office:office"
 xmlns:w="urn:schemas-microsoft-com:office:word"
 xmlns:m="http://schemas.microsoft.com/office/2004/12/omml"
 xmlns="http://www.w3.org/TR/REC-html40">
 
-
+<head>
 
 <meta name=ProgId content=Word.Document>
 <meta name=Generator content="Microsoft Word 15">
@@ -662,13 +660,6 @@ href="file:////Users/weria/Library/Group%20Containers/UBF8T346G9.Office/Temporar
 <!--
  /* Font Definitions */
  @font-face
-	{font-family:Courier;
-	panose-1:0 0 0 0 0 0 0 0 0 0;
-	mso-font-charset:0;
-	mso-generic-font-family:auto;
-	mso-font-pitch:variable;
-	mso-font-signature:3 0 0 0 3 0;}
-@font-face
 	{font-family:"Cambria Math";
 	panose-1:2 4 5 3 5 4 6 3 2 4;
 	mso-font-charset:0;
@@ -764,15 +755,6 @@ table.MsoTableGrid
 <body lang=en-DK style='tab-interval:29.65pt;word-wrap:break-word'>
 <!--StartFragment-->
 
-<p class=MsoNormal><span lang=EN-US style='font-size:10.0pt;font-family:"Arial",sans-serif'>All
-the option that can be defined in the command line. Also by executing </span><span
-lang=EN-US style='font-size:10.0pt;font-family:Courier;mso-bidi-font-family:
-Arial;background:lightgrey;mso-highlight:lightgrey'>.<i style='mso-bidi-font-style:
-normal'>/DTS -h</i></span><span lang=EN-US style='font-size:10.0pt;font-family:
-"Arial",sans-serif'> you can see this list.</span><b style='mso-bidi-font-weight:
-normal'><span lang=EN-US style='font-family:"Arial",sans-serif'> <o:p></o:p></span></b></p>
-
-
 
 Identifier | Type | Default   value | Description
 -- | -- | -- | --
@@ -794,6 +776,7 @@ Identifier | Type | Default   value | Description
 </body>
 
 </html>
+
 
 
 
