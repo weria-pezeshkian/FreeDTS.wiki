@@ -129,4 +129,17 @@ $PATH/DTS -in input.dts -top top.top -seed 76532 -ndx index.inx
 
 **Note:** This tutorial might take long.
 
+# T5: Confirmed membranes:
+
+How membranes behave in a confined space. This can be studied using FreeDTS. In this tutorial we will look how two sandwiching hard walls. For this, we need add below command to the inpot file
+
+```
+CoupleToRigidWalls              = on TwoFlatParallelWall  10000  0.5
+```
+
+We also set the kappa to 4 to make the 
+
+![](Tutorial/T5.png)
+
+
 
