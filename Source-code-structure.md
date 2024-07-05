@@ -1,1 +1,0 @@
-The main file is DMC.cpp that takes the command line options to the Job class (Job.h and Job.cpp)
