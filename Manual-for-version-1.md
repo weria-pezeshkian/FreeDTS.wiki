@@ -948,11 +948,12 @@ Inclusion-Inclusion-Int
 ```
 Type 1:  `n  A  B`
 
-$$e_(i,j)=-A_(i,j)+B_(i,j) (1+cos⁡〖[nΘ])〗$$
+$$e_{i,j}=-A_{i,j}+B_{i,j} (1+\cos⁡[nΘ])$$
+Note: the form of function type two has changed a bit in version 2 but the same behaviour can be set by adjusting the parameters. 
 
-Type 2: `A B n Θ_0 C γ_0`
+Type 2: `A B n $\Theta_0$ C $\gamma_0$`
 
-$$e_(i,j)=-A_(i,j)-B_(i,j)  cos⁡〖[n(Θ-Θ_0)]〗-C_(i,j) (γ-γ_0 )^2$$
+$$e_{i,j}=-A_{i,j}-B_{i,j}  \cos⁡[n(Θ-Θ_0)]-C_{i,j} (\gamma-γ_0 )^2$$
 
 Defining inclusions type inside the input file does not means that they are present in the simulation. To create inclusion in the simulations, we need to define them either inside the “tsi” file or tell the input file to generate them. Currently we can only generate random distribution of inclusions from the input file. However, some can manually or use a script to add such inclusions to the tsi file.
 ```
