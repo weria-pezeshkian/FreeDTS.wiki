@@ -801,3 +801,10 @@ Generating closed membranes
 Note: You can force this structure to become sphere by using Ellipspoidalshell command and a short simulation.
 
 `CoupleToRigidWalls = on EllipsoidalShell 10000 10 10 10 0.01`
+
+
+## Input file option and format
+
+The input file must have a dts extension. Below, you can find the most common options defined in this file. However, this file could contain more information, including inclusions and their interactions. Other options are defined in their corresponding sections.
+
+
