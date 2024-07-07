@@ -32,15 +32,6 @@ Identifier | Type | Default   value | Description
 -maxDist | double | 3 | Square   of maximum link length
 
 
-
-<!--EndFragment-->
-</body>
-
-</html>
-
-
-
-
 ## Generating TS topology file for FreeDTS
 
 **Generate (GEN)**
