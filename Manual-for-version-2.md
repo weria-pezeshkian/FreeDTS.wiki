@@ -38,16 +38,161 @@ The input file must have a `.dts` extension. Below are the most common options d
 ```
 Integrator_Type = MC_Simulation
 ```
+Defining the moves
 ```
 VertexPositionIntegrator = MetropolisAlgorithm 1 1 0.05
-```
-```
 AlexanderMove = MetropolisAlgorithm 1
 InclusionPoseIntegrator = MetropolisAlgorithm   1 1
+```
+Accessory moves
+```
 Dynamic_Box =  IsotropicFrameTension 5 -3 XY
 OpenEdgeEvolution =   EvolutionWithConstantVertex 1 1
-VectorFieldsForceOnVertex = No  Constant_NematicForce 2 2
-ExternalFieldOnVectorFields = No ConstantFieldOnVectorFields 20 1  0  0  20 1 1 0
+
+```
+Addtional forces 
+```
+VectorFieldsForceOnVertex = Constant_NematicForce 2 2
+ExternalFieldOnVectorFields = ConstantFieldOnVectorFields 20 1  0  0  20 1 1 0
+```
+Output management
+```
 VisualizationFormat = VTUFileFormat VTU_F 100
 NonbinaryTrajectory = TSI TrajTSI 100
 ```
+Inclusion types 
+```
+INCLUSION
+Define 2 Inclusions
+SRotation   Type   K   KG  KP  KL  C0     C0P  C0L
+1           Pro1   0   0   0   0   0.0   0   0    0   0  0  0.0
+2           Pro2   0  0   0   0   0.0   0   0    0    0  0  0.0
+```
+Generating inclusions 
+```
+GenerateInclusions
+Selection_Type Random
+TypeID       2
+Density      0.1
+```
+Inclusion Inclusion Interactions 
+```
+Inclusion-Inclusion-Int
+1    1    1   2  0   -10
+```
+
+
+## Topology File Overview
+The topology file provides information about the positions of all vertices and how they are linked. There are two types of files that you can provide as a topology file: top and tsi file formats.
+
+## top File
+Extension: `.top`
+Description: Contains a list of TS files in the `q` (see below for its format) format.
+Advantages: Allows multiple TS files to be fed into the system.
+Disadvantages: Does not include inclusions information.
+
+## tsi File
+Extension: `.tsi`
+Description: A single file that represents a single frame of FreeDTS trajectories.
+Advantages: Includes inclusions information.
+TS File Formats
+TS Files
+Triangulated surface files that can be read by FreeDTS can be in either the q format or the tsi format. The Generate script can create files in both formats (see the Generate script section).
+
+### tsi Format Files
+The following shows a part of a .tsi file with all necessary keywords highlighted in bold. Each .tsi file starts with a line specifying version 1.1. The next line defines the box size (x, y, and z) of the system in nm. The subsequent three sections describe the TS mesh. Each section starts with a keyword (vertex, triangle, and inclusion) and their corresponding count.
+
+* Vertices: The file includes 130 vertices, each with an index and a position in x, y, and z (in nm).
+* Triangles: The 130 vertices are connected via 256 triangles. Each triangle has an index and is defined by the vertices it connects. For example, triangle 0 connects vertices 11, 55, and 43.
+* vector_fields
+* Inclusions: A .tsi file can include a section for (protein) inclusions. In this example, there are three inclusions of two different types. Each inclusion has an index followed by the inclusion type (type 1 for inclusions 0 and 1, type 2 for inclusion 2) and the corresponding vertex index. The last two floating point numbers describe a unit two-dimensional vector (the sum of both numbers must be one) defining the orientation of the inclusion with respect to the bilayer normal.
+The Generate script can produce these files, ensuring compatibility and ease of use within the FreeDTS system.
+```
+version 1.1
+box   50.0000000000     50.0000000000     50.0000000000
+vertex         130
+0     21.1606233083     25.4394806652     25.5960855271
+1     27.0284995400     23.2012757654     21.6715285158     
+2     26.9921761232     25.5136587223     28.0195776981
+3     23.3273229896     26.2315165676     28.0075875808     
+4     26.2722773116     26.3271061222     28.1420707299
+5     22.0396876425     23.6080597437     26.8858740866     
+.
+.
+.
+125   21.5556280860     25.5595098219     26.5363425272
+126   23.2182025326     26.8060871266     21.5195141902     
+127   25.3199303865     24.3519379911     20.6752314764     
+128   28.0093200458     22.6356946990     23.4685318698
+129   21.4000741257     26.5841316766     25.2761757772
+triangle       256
+0     11     55     43
+1     94     75     14
+2     64      3     91
+3     59     52     40
+.
+.
+.
+253   33    109     44
+254   53     69     47
+255   85      6     74
+inclusion        3
+0      1     22      0     1
+1      1      5      0     1
+2      2     30      0     1
+```
+## `.q` Format Files
+The `.q` format files are another way to represent triangulated surfaces in FreeDTS. Below is a detailed description of the `.q` format structure:
+
+* Line 1: Box information (3 double numbers).
+* Line 2: Number of vertices (1 integer number; let’s call it NV).
+* Lines 3 to NV+2: Vertex ID and coordinates (1 integer number and 3 double numbers per line).
+* Line NV+3: Number of triangles (1 integer number; let’s call it NT).
+* Lines NV+4 to NV+NT+3: Triangle ID and IDs of its vertices (4 integer numbers per line).
+
+```
+50.0000000000     50.0000000000     50.0000000000
+130
+0     21.1606233083     25.4394806652     25.5960855271
+1     27.0284995400     23.2012757654     21.6715285158     
+2     26.9921761232     25.5136587223     28.0195776981
+3     23.3273229896     26.2315165676     28.0075875808     
+4     26.2722773116     26.3271061222     28.1420707299
+5     22.0396876425     23.6080597437     26.8858740866     
+.
+.
+.
+125   21.5556280860     25.5595098219     26.5363425272
+126   23.2182025326     26.8060871266     21.5195141902     
+127   25.3199303865     24.3519379911     20.6752314764     
+128   28.0093200458     22.6356946990     23.4685318698
+129   21.4000741257     26.5841316766     25.2761757772
+256
+0     11     55     43
+1     94     75     14
+2     64      3     91
+3     59     52     40
+.
+.
+.
+253   33    109     44
+254   53     69     47
+```
+
+## Generate Script
+
+Generate (GEN) bindery allows you to create triangulated surface files with different topologies in two different file formats, `q` or `tsi`. Three options exist, flat bilayer periodic in x and y directions, cylinder periodic in the x-direction and a closed sphere.  To see all the options, execute `$path/GEN -h`
+Some example: 
+To generate flat bilayers
+
+`$path/GEN -box 50 50 30 -type flat -o topol.q`
+
+Generating closed membranes 
+`$PATH/GEN -box 50 50 50 -type tetrahedron -N 20 -o topol.q`
+
+
+## Convert Script
+
+The convert (CNV) bindery allows for converting `tsi` and `q` files to each other and several other different file format such as `vtu` and `gro`.  To see all the options, execute `$path/GEN -h`
+
+
