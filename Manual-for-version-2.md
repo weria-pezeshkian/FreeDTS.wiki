@@ -1,6 +1,19 @@
-FreeDTS - Version 2 Manual
+# FreeDTS - Version 2 Manual
+Development of this version commenced in March 2024. The structure of the code differs significantly from Version 1, enabling easier extension and maintenance of the software.
 
-Started 2024
+Version 2 of FreeDTS introduces several enhancements and structural improvements over its predecessor. These changes facilitate a more streamlined development process and ensure greater flexibility for future updates. The core features of FreeDTS Version 2 include:  
+* **Enhanced Algorithm Diversity:** Includes algorithms for treating surfaces with open edges, dynamic topology changes, and surfaces with multiple layers of vector fields.
+* **User-Friendly Customization:** Users can easily create customized versions tailored to their specific needs and applications.
+* **Improved Performance:** Significant enhancements have led to increased speed, improving the efficiency and responsiveness of the software
+* **Flexible Energy and Curvature Calculation:** Methods for calculating energy and curvature can be expanded without extensive modifications.
+* **Future Parallelization Capability:** Although parallelization of operations is not currently implemented, the revised core structure supports future integration, making it feasible to implement in the near future.
+
+## Compelling The Source Code 
+To compile the FreeDTS source code just execute “compile.sh” script.
+
+**./compile.sh**
+
+This will create three binary files: **DTS**, **CNV**, and **GEN**. The **DTS** is for running simulations; **GEN** is for generating triangulated files (TS) and **CNV** is for converting different file formats.
 
 ## Command line options
 With `$PATH/DTS --help` or `$PATH/DTS -h` all the command line options can be seen
