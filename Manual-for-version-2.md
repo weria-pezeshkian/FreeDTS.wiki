@@ -2,7 +2,8 @@ FreeDTS - Version 2 Manual
 
 Started 2024
 
-
+## Command line options
+With `$PATH/DTS --help` or `$PATH/DTS -h` all the command line options can be seen
 Identifier | Type | Default   value | Description
 -- | -- | -- | --
 -in | string | Input.dts | input   file name
@@ -13,6 +14,5 @@ Identifier | Type | Default   value | Description
 -defout | string | output | A   general string for label a specific run
 -ndx | string | Index.inx | Index   file name
 -restart | string | NO | restart   file name
--angle | double | -0.5 | minimum   of cos of the angle between two faces
--minDist | double | 1 | Square   of minimum distance between two vertices
--maxDist | double | 3 | Square   of maximum link length
+-nt | int | 1 | number of the threads to be used (only relevant in some special cases). 
+
