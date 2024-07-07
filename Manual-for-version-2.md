@@ -11,9 +11,12 @@ Version 2 of FreeDTS introduces several enhancements and structural improvements
 ## Compelling The Source Code 
 To compile the FreeDTS source code just execute “compile.sh” script.
 
-**./compile.sh**
+`./compile.sh`
 
-This will create three binary files: **DTS**, **CNV**, and **GEN**. The **DTS** is for running simulations; **GEN** is for generating triangulated files (TS) and **CNV** is for converting different file formats.
+This will create three binary files: `DTS`, `CNV,` and `GEN`. 
+* `DTS` is for running simulations. 
+* `GEN` is for generating triangulated files (TS). 
+* `CNV` is for converting different file formats.
 
 ## Command line options
 With `$PATH/DTS --help` or `$PATH/DTS -h` all the command line options can be seen
@@ -29,3 +32,6 @@ Identifier | Type | Default   value | Description
 -restart | string | NO | restart   file name
 -nt | int | 1 | number of the threads to be used (only relevant in some special cases). 
 
+## Input File Options and Format
+
+The input file must have a `.dts` extension. Below are the most common options defined in this file. However, the file may also include additional information such as inclusions and their interactions. Further options are defined in their respective sections.
