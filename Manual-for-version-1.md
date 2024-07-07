@@ -875,20 +875,60 @@ Osmotic_Pressure = Type   time  gamma  P0
 
 ### Coupling to Fixed Global Curvature
 To apply a constraint on the global curvature below command can be added to the input file. 
+```
+;CouplingtoFixedGlobalCurvature = state kr m0
+CouplingtoFixedGlobalCurvature = on 60 0.1
+```
+This will couple the system energy to a function as 
+$$E_s=k_r/2A (M-m_0 A)^2$$
 
 
 ### Harmonic potential between two groups of vertices
 
 To apply a harmonic potential between two groups of vertices, one need to add below command to the input file. 
 
+```
+; HarmonicPotentialBetweenTwoGroups = on K L0 eqstep  Group1 Group2 nx ny nz
+HarmonicPotentialBetweenTwoGroups = on 10 100 2000000 Group1 Group2 0 0 1
+```
+You also need to provide an index file for the group definition. This file should have “inx” extension. An example of index file is as below:
+```
+Group1 1
+24
+Group2 3
+12 16 33
+```
 
 ### Applying Constant Surface Area   
 Constant total area based on the triangles area 
 
-Membranes in confined spaces 
+```
+;Apply_Constant_Area            = state eq_time gamma  Ka
+Apply_Constant_Area             = on eq_time gamma Ka
+```
+`Eq_time` is number of the steps in which the energy of this command reaches its final value 
+`Gamma` is a number between zero and 1 that fixes the reference area. 1 provides the maximum possible area and zero is the minimum.  
+$$E_A=K/N_T  (A-A_0 )^2$$
+$$A_0=N_T (1+2\gamma) \sqrt{\frac{3}{4}}$$
 
-FreeDTS also allows simulating membranes while they are in confined regions. If the initial membrane is not within the defined region, bthe surface is forced to enter this region by defining an equilibrium time. However, if the eq time is short, it may fail to do so. There are four types of confided space defined in OPENDTS: TwoFlatParallelWall, Cuboid, Ellipsoid and EllipsoidalShell. To apply one of these confinements, one of the below commands must be added to the input file.
-   
+### Membranes in confined spaces 
+
+`FreeDTS` also allows simulating membranes while they are in confined regions. If the initial membrane is not within the defined region, the surface is forced to enter this region by defining an equilibrium time. However, if the eq time is short, it may fail to do so. There are four types of confided space defined in `FreeDTS`: `TwoFlatParallelWall`, `Cuboid`, `Ellipsoid` and `EllipsoidalShell`. To apply one of these confinements, one of the below commands must be added to the input file.
+```
+   CoupleToRigidWalls              = on TwoFlatParallelWall  10000  X
+```
+`X`is a double number which represent half the distance between the two sandwiching walls.
+
+```
+CoupleToRigidWalls              = on Cuboid  10000  10 10 10 
+```
+```
+CoupleToRigidWalls              = on Ellipsoid  10000  10 10 10  
+```
+```
+CoupleToRigidWalls              = on EllipsoidalShell  10000  10 10 10  0.01
+```
+
 ## Inclusions (protein model)
 
 To have inclusion in the simulations, we need to define different type of inclusions. Inclusion type must be defined at the end of the input file as
