@@ -35,3 +35,19 @@ Identifier | Type | Default   value | Description
 ## Input File Options and Format
 
 The input file must have a `.dts` extension. Below are the most common options defined in this file. However, the file may also include additional information such as inclusions and their interactions. Further options are defined in their respective sections.
+```
+Integrator_Type = MC_Simulation
+```
+```
+VertexPositionIntegrator = MetropolisAlgorithm 1 1 0.05
+```
+```
+AlexanderMove = MetropolisAlgorithm 1
+InclusionPoseIntegrator = MetropolisAlgorithm   1 1
+Dynamic_Box =  IsotropicFrameTension 5 -3 XY
+OpenEdgeEvolution =   EvolutionWithConstantVertex 1 1
+VectorFieldsForceOnVertex = No  Constant_NematicForce 2 2
+ExternalFieldOnVectorFields = No ConstantFieldOnVectorFields 20 1  0  0  20 1 1 0
+VisualizationFormat = VTUFileFormat VTU_F 100
+NonbinaryTrajectory = TSI TrajTSI 100
+```
