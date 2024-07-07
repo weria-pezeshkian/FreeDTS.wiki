@@ -8,7 +8,7 @@ Version 2 of FreeDTS introduces several enhancements and structural improvements
 * **Flexible Energy and Curvature Calculation:** Methods for calculating energy and curvature can be expanded without extensive modifications.
 * **Future Parallelization Capability:** Although parallelization of operations is not currently implemented, the revised core structure supports future integration, making it feasible to implement in the near future.
 
-## Compelling The Source Code 
+## Compiling The Source Code 
 To compile the FreeDTS source code just execute “compile.sh” script.
 
 `./compile.sh`
