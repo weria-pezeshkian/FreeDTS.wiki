@@ -48,6 +48,7 @@ Supplementary moves (integrators)
 ```
 Dynamic_Box =  IsotropicFrameTension 5 -3 XY
 OpenEdgeEvolution =   EvolutionWithConstantVertex 1 1
+DynamicTopology = Three_Edge_Scission 1
 
 ```
 Additional forces 
