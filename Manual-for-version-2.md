@@ -44,13 +44,13 @@ VertexPositionIntegrator = MetropolisAlgorithm 1 1 0.05
 AlexanderMove = MetropolisAlgorithm 1
 InclusionPoseIntegrator = MetropolisAlgorithm   1 1
 ```
-Accessory moves
+Supplementary moves (integrators)
 ```
 Dynamic_Box =  IsotropicFrameTension 5 -3 XY
 OpenEdgeEvolution =   EvolutionWithConstantVertex 1 1
 
 ```
-Addtional forces 
+Additional forces 
 ```
 VectorFieldsForceOnVertex = Constant_NematicForce 2 2
 ExternalFieldOnVectorFields = ConstantFieldOnVectorFields 20 1  0  0  20 1 1 0
