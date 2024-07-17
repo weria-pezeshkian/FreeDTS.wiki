@@ -38,30 +38,38 @@ The input file must have a `.dts` extension. Below are the most common options d
 ```
 Integrator_Type = MC_Simulation
 ```
-Defining the moves
+### Defining the moves (integrators)
 ```
 VertexPositionIntegrator = MetropolisAlgorithm 1 1 0.05
 AlexanderMove = MetropolisAlgorithm 1
 InclusionPoseIntegrator = MetropolisAlgorithm   1 1
 ```
-Supplementary moves (integrators)
+### Supplementary moves 
 ```
 Dynamic_Box =  IsotropicFrameTension 5 -3 XY
 OpenEdgeEvolution =   EvolutionWithConstantVertex 1 1
 DynamicTopology = Three_Edge_Scission 1
 
 ```
-Additional forces 
+### Additional forces 
 ```
 VectorFieldsForceOnVertex = Constant_NematicForce 2 2
+```
+### Coupling Global variables
+volume coupling
+```
+VolumeCoupling = SecondOrder delta_p K target_v
+```
+External Field On Vector Fields
+```
 ExternalFieldOnVectorFields = ConstantFieldOnVectorFields 20 1  0  0  20 1 1 0
 ```
-Output management
+### Output management
 ```
 VisualizationFormat = VTUFileFormat VTU_F 100
 NonbinaryTrajectory = TSI TrajTSI 100
 ```
-Inclusion types 
+### Inclusion (proteins and vector fields)
 ```
 INCLUSION
 Define 2 Inclusions
