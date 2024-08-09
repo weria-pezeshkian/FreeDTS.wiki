@@ -161,9 +161,12 @@ Constant total area based on the triangles area
 Apply_Constant_Area             = on eq_time gamma Ka
 ```
 `Eq_time` is number of the steps in which the energy of this command reaches its final value 
-`Gamma` is a number between zero and 1 that fixes the reference area. 1 provides the maximum possible area and zero is the minimum.  
+`Gamma` is a number between zero and 1 that fixes the reference area. 1 provides the maximum possible area and zero is the minimum. 
+ 
 $$E_A=K/N_T  (A-A_0 )^2$$
+
 where
+
 $$A_0=N_T (1+2\gamma) \sqrt{\frac{3}{4}}$$
 
 ### Membranes in confined spaces 
