@@ -69,6 +69,11 @@ ExternalFieldOnVectorFields = ConstantFieldOnVectorFields 20 1  0  0  20 1 1 0
 VisualizationFormat = VTUFileFormat VTU_F 100
 NonbinaryTrajectory = TSI TrajTSI 100
 ```
+
+### Non equilibrium Commands
+```
+NonequilibriumCommands ExpandEllipsoidalCoreWall 100 0.1 
+```
 ### Inclusion (proteins and vector fields)
 ```
 INCLUSION
