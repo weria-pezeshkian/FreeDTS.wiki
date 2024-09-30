@@ -5,3 +5,7 @@ Tutorials for version 2
 
 # Advanced Methods
 ## Parallel Tempering 
+
+'''
+DTS -in
+'''
