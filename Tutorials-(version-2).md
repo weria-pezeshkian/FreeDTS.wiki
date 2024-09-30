@@ -5,7 +5,7 @@ Tutorials for version 2
 
 # Advanced Methods
 ## Parallel Tempering 
-
+Run script `./compile.sh`
 ```
 DTS -in
 ```
