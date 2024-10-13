@@ -53,9 +53,15 @@ Integrator_Type = MC_Simulation
 Default integrator `MC_Simulation`
 
 
-### Defining the moves (integrators)
+
+### Vertex Position Update Schemes 
 ```
 VertexPositionIntegrator = MetropolisAlgorithm 1 1 0.05
+VertexPositionIntegrator = MetropolisAlgorithmOpenMP 1 1 0.05
+```
+Default Scheme: `MetropolisAlgorithm`
+### Defining the moves (integrators)
+```
 AlexanderMove = MetropolisAlgorithm 1
 InclusionPoseIntegrator = MetropolisAlgorithm   1 1
 ```
