@@ -55,7 +55,7 @@ Default integrator `MC_Simulation`
 
 
 ### Vertex Position Update Schemes 
-This section defines the algorithm type and the parameters for updating vertex positions. Note that in FreeDTS, there are two types of vertices: those on the surface of the triangulated structure and those on the edges.
+Initialising and defining an algorithm for updating vertex positions. Note that in FreeDTS, there are two types of vertices: those on the surface of the triangulated structure and those on the edges.
 #### Options
  ```
 ;VertexPositionIntegrator = MetropolisAlgorithm x y R
@@ -68,7 +68,7 @@ VertexPositionIntegrator = MetropolisAlgorithmOpenMP 1 1 0.05
 ```
 > A Multithreading algorithm (using OpenMP) that updates vertices using the Metropolis Algorithm. In each step, `x` represents the percentage of surface vertices to be updated, `y` represents the percentage of edge vertices to be updated, and `R` specifies the maximum displacement allowed for a vertex.
 ### Edge Flip (Alexander Move)
-
+Initialising and defining an algorithm for edge flipping.   
 #### Options
 ```
 ;AlexanderMove = MetropolisAlgorithm x
@@ -82,12 +82,19 @@ AlexanderMove = MetropolisAlgorithmOpenMP 1
 >  A Multithreading algorithm (using OpenMP) that flip the edges using the Metropolis Algorithm. In each step, `x` represents the percentage of edges (links) to be attempted to flip. **This is the Default algorithm.**
 
 ### Inclusion Pose Updates
+Initializing and defining an algorithm for inclusion (protein) pose, which includes both Kawasaki moves and changes in the orientation of inclusions.
 ```
+;InclusionPoseIntegrator = MetropolisAlgorithm   x y
 InclusionPoseIntegrator = MetropolisAlgorithm   1 1
+```
+>  A serial algorithm that updates protein pose using the Metropolis Algorithm. In each step, `x` represents the percentage of inclusions attempting Kawasaki moves, while `y` represents the percentage of inclusions attempting orientation changes. **This is the Default algorithm.**
+### Box Size Update 
+```
+;Dynamic_Box =  IsotropicFrameTension tau tension XY
+Dynamic_Box =  IsotropicFrameTension 5 3 XY
 ```
 ### Supplementary moves 
 ```
-Dynamic_Box =  IsotropicFrameTension 5 -3 XY
 OpenEdgeEvolution =   EvolutionWithConstantVertex 1 1
 DynamicTopology = Three_Edge_Scission 1
 
