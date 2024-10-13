@@ -38,14 +38,21 @@ Identifier | Type | Default   value | Description
 -defout | string | output | A   general string for label a specific run
 -ndx | string | Index.inx | Index   file name
 -restart | string | NO | restart   file name
--nt | int | 1 | number of the threads to be used (only relevant in some special cases). 
+-nt | int | 1 | number of the threads to be used for OpenMP. 
 
 ## Input File Options and Format
 
-The input file must have a `.dts` extension. Below are the most common options defined in this file. However, the file may also include additional information such as inclusions and their interactions. Further options are defined in their respective sections.
+The input file must have a `.dts` extension. Below are the most common options specified in this file, though it may also contain additional details such as inclusions and their interactions. Additional options are explained in their respective sections.
+
+### Integrator Type
+This will define which kind of integration scheme should be used. 
+#### Options
 ```
 Integrator_Type = MC_Simulation
 ```
+#### Default integrator `MC_Simulation`
+
+
 ### Defining the moves (integrators)
 ```
 VertexPositionIntegrator = MetropolisAlgorithm 1 1 0.05
