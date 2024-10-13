@@ -55,6 +55,7 @@ Default integrator `MC_Simulation`
 
 
 ### Vertex Position Update Schemes 
+#### Options
 ```
 VertexPositionIntegrator = MetropolisAlgorithm 1 1 0.05
 VertexPositionIntegrator = MetropolisAlgorithmOpenMP 1 1 0.05
