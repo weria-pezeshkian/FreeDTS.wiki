@@ -67,10 +67,22 @@ VertexPositionIntegrator = MetropolisAlgorithm 1 1 0.05
 VertexPositionIntegrator = MetropolisAlgorithmOpenMP 1 1 0.05
 ```
 > A Multithreading algorithm (using OpenMP) that updates vertices using the Metropolis Algorithm. In each step, `x` represents the percentage of surface vertices to be updated, `y` represents the percentage of edge vertices to be updated, and `R` specifies the maximum displacement allowed for a vertex.
+### Edge Flip (Alexander Move)
 
-### Defining the moves (integrators)
+#### Options
 ```
+;AlexanderMove = MetropolisAlgorithm x
 AlexanderMove = MetropolisAlgorithm 1
+```
+>  A serial algorithm that flip the edges using the Metropolis Algorithm. In each step, `x` represents the percentage of edges (links) to be attempted to flip. **This is the Default algorithm.**
+```
+;AlexanderMove = MetropolisAlgorithm x
+AlexanderMove = MetropolisAlgorithmOpenMP 1
+```
+>  A Multithreading algorithm (using OpenMP) that flip the edges using the Metropolis Algorithm. In each step, `x` represents the percentage of edges (links) to be attempted to flip. **This is the Default algorithm.**
+
+### Inclusion Pose Updates
+```
 InclusionPoseIntegrator = MetropolisAlgorithm   1 1
 ```
 ### Supplementary moves 
