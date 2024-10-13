@@ -18,6 +18,14 @@ This will generate three binary files: `DTS`, `CNV,` and `GEN`.
 * `GEN` is for generating triangulated files (TS). 
 * `CNV` is for converting different file formats.
 
+## Running a Simulation
+
+To run a simulation, you need an input file and a topology file. The input file can be empty, allowing the software to use default settings for the simulation. However, the topology file must define a valid triangulated structure. This structure can be generated using the GEN script or obtained from other software tools. The topology can either consist of multiple `.q` files listed in a `.top` file, or a single file. For details on the structure and format of these files, refer to the `Topology File` section. A simplest command line to start a simulation must be as: 
+
+```
+$PATH/DTS -in input.dts -top topology.top
+```
+
 ## Command line options
 With `$PATH/DTS --help` or `$PATH/DTS -h` all the command line options can be seen
 Identifier | Type | Default   value | Description
