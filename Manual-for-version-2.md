@@ -93,11 +93,13 @@ InclusionPoseIntegrator = MetropolisAlgorithm   1 1
 ;Dynamic_Box =  IsotropicFrameTension tau tension XY
 Dynamic_Box =  IsotropicFrameTension 5 3 XY
 ```
-### Supplementary moves 
+### Surface Boundary Edge Update  
 ```
 OpenEdgeEvolution =   EvolutionWithConstantVertex 1 1
+```
+### Dynamic Topology 
+```
 DynamicTopology = Three_Edge_Scission 1
-
 ```
 ### Additional forces 
 ```
