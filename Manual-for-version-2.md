@@ -58,15 +58,15 @@ Default integrator `MC_Simulation`
 This section defines the algorithm type and the parameters for updating vertex positions. Note that in FreeDTS, there are two types of vertices: those on the surface of the triangulated structure and those on the edges.
 #### Options
  ```
-;VertexPositionIntegrator = MetropolisAlgorithm x y l
+;VertexPositionIntegrator = MetropolisAlgorithm x y R
 VertexPositionIntegrator = MetropolisAlgorithm 1 1 0.05
 ```
-Default Scheme. A serial algorithm that updates vertices using the Metropolis Algorithm. In each step, `x` represents the percentage of surface vertices to be updated, `y` represents the percentage of edge vertices to be updated, and `R` specifies the maximum displacement allowed for a vertex.
+>  A serial algorithm that updates vertices using the Metropolis Algorithm. In each step, `x` represents the percentage of surface vertices to be updated, `y` represents the percentage of edge vertices to be updated, and `R` specifies the maximum displacement allowed for a vertex. **This is the Default algorithm.**
 ```
 ;VertexPositionIntegrator = MetropolisAlgorithmOpenMP x y R
 VertexPositionIntegrator = MetropolisAlgorithmOpenMP 1 1 0.05
 ```
-A Multithreading algorithm (using OpenMP) that updates vertices using the Metropolis Algorithm. In each step, `x` represents the percentage of surface vertices to be updated, `y` represents the percentage of edge vertices to be updated, and `R` specifies the maximum displacement allowed for a vertex.
+> A Multithreading algorithm (using OpenMP) that updates vertices using the Metropolis Algorithm. In each step, `x` represents the percentage of surface vertices to be updated, `y` represents the percentage of edge vertices to be updated, and `R` specifies the maximum displacement allowed for a vertex.
 
 ### Defining the moves (integrators)
 ```
