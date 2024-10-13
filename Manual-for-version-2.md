@@ -50,7 +50,7 @@ This will define which kind of integration scheme should be used.
 ```
 Integrator_Type = MC_Simulation
 ```
-#### Default integrator `MC_Simulation`
+Default integrator `MC_Simulation`
 
 
 ### Defining the moves (integrators)
