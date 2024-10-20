@@ -88,9 +88,18 @@ InclusionPoseIntegrator = MetropolisAlgorithm   1 1
 ```
 >  A serial algorithm that updates protein pose using the Metropolis Algorithm. In each step, `x` represents the percentage of inclusions attempting Kawasaki moves, while `y` represents the percentage of inclusions attempting orientation changes. **This is the Default algorithm.**
 ### Box Size Update 
+
 ```
 ;Dynamic_Box =  IsotropicFrameTension tau tension XY
 Dynamic_Box =  IsotropicFrameTension 5 3 XY
+```
+```
+;Dynamic_Box =  AnisotropicFrameTension tau f1 f2 f3 XY
+Dynamic_Box =  AnisotropicFrameTension 5 3 1 0 XY
+```
+```
+;Dynamic_Box =  HarmonicPotential tau K A0 XY
+Dynamic_Box =  HarmonicPotential  5 100 10000 XY
 ```
 ### Surface Boundary Edge Update  
 ```
