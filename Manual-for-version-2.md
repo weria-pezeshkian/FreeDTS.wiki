@@ -6,7 +6,6 @@ Version 2 of FreeDTS introduces several enhancements and structural improvements
 * **User-Friendly Customization:** Users can easily create customized versions tailored to their specific needs and applications.
 * **Improved Performance:** Significant improvements have boosted performance, and many features now parallelized using OpenMP. 
 * **Flexible Energy and Curvature Calculation:** Methods for calculating energy and curvature can be expanded without extensive modifications.
-* **Future Parallelization Capability:** Although parallelization of operations is not currently implemented, the revised core structure supports future integration, making it feasible to implement in the near future.
 
 ## Compiling The Source Code 
 The second version requires the C++11 library and can be compiled with or without OpenMP support. Additionally, MPI parallelization is available for parallel tempering. To compile the FreeDTS source code, simply run the `compile.sh` script.
