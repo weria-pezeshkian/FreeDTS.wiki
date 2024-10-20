@@ -94,6 +94,10 @@ InclusionPoseIntegrator = MetropolisAlgorithm   1 1
 Dynamic_Box =  IsotropicFrameTension 5 3 XY
 ```
 ```
+;Dynamic_Box =  IsotropicFrameTensionOpenMP tau tension XY
+Dynamic_Box =  IsotropicFrameTensionOpenMP 5 3 XY
+```
+```
 ;Dynamic_Box =  AnisotropicFrameTension tau f1 f2 f3 XY
 Dynamic_Box =  AnisotropicFrameTension 5 3 1 0 XY
 ```
