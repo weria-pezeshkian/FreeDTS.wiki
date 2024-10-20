@@ -88,19 +88,23 @@ InclusionPoseIntegrator = MetropolisAlgorithm   1 1
 ```
 >  A serial algorithm that updates protein pose using the Metropolis Algorithm. In each step, `x` represents the percentage of inclusions attempting Kawasaki moves, while `y` represents the percentage of inclusions attempting orientation changes. **This is the Default algorithm.**
 ### Box Size Update 
-
+In FreeDTS, by default, the simulation box remains constant. However, it can be coupled with dynamic box algorithms to capture various physical behaviors. These dynamic box algorithms are meaningful only when the triangulated surface is periodic in at least one direction.   
+Single thread isotropic coupling to a frame tension
 ```
 ;Dynamic_Box =  IsotropicFrameTension tau tension XY
 Dynamic_Box =  IsotropicFrameTension 5 3 XY
 ```
+Multithread isotropic coupling to a frame tension
 ```
 ;Dynamic_Box =  IsotropicFrameTensionOpenMP tau tension XY
 Dynamic_Box =  IsotropicFrameTensionOpenMP 5 3 XY
 ```
+Single thread anisotropic coupling to a frame tension
 ```
 ;Dynamic_Box =  AnisotropicFrameTension tau f1 f2 f3 XY
 Dynamic_Box =  AnisotropicFrameTension 5 3 1 0 XY
 ```
+A harmonic potential can be used to maintain the box size around a specific value while allowing it to fluctuate within the bounds of the potential. 
 ```
 ;Dynamic_Box =  HarmonicPotential tau K A0 XY
 Dynamic_Box =  HarmonicPotential  5 100 10000 XY
@@ -110,10 +114,22 @@ volume coupling
 ```
 VolumeCoupling = SecondOrder delta_p K target_v
 ```
+```
+VolumeCoupling = OsmoticPressure gamma P0 
+```
+total area coupling
+```
+TotalAreaCoupling = HarmonicPotential K gamma
+```
+global curvature coupling
+```
+GlobalCurvatureCoupling = HarmonicPotential K C_g0
+```
 External Field On Vector Fields
 ```
 ExternalFieldOnVectorFields = ConstantFieldOnVectorFields 20 1  0  0  20 1 1 0
 ```
+### Boundary conditions 
 ### Output management
 ```
 VisualizationFormat = VTUFileFormat VTU_F 100
