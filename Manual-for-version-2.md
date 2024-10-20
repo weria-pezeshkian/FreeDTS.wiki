@@ -101,18 +101,6 @@ Dynamic_Box =  AnisotropicFrameTension 5 3 1 0 XY
 ;Dynamic_Box =  HarmonicPotential tau K A0 XY
 Dynamic_Box =  HarmonicPotential  5 100 10000 XY
 ```
-### Surface Boundary Edge Update  
-```
-OpenEdgeEvolution =   EvolutionWithConstantVertex 1 1
-```
-### Dynamic Topology 
-```
-DynamicTopology = Three_Edge_Scission 1
-```
-### Additional forces 
-```
-VectorFieldsForceOnVertex = Constant_NematicForce 2 2
-```
 ### Coupling Global variables
 volume coupling
 ```
@@ -127,7 +115,18 @@ ExternalFieldOnVectorFields = ConstantFieldOnVectorFields 20 1  0  0  20 1 1 0
 VisualizationFormat = VTUFileFormat VTU_F 100
 NonbinaryTrajectory = TSI TrajTSI 100
 ```
-
+### Surface Boundary Edge Update  
+```
+OpenEdgeEvolution =   EvolutionWithConstantVertex 1 1
+```
+### Dynamic Topology 
+```
+DynamicTopology = Three_Edge_Scission 1
+```
+### Additional forces 
+```
+VectorFieldsForceOnVertex = Constant_NematicForce 2 2
+```
 ### Non equilibrium Commands
 ```
 NonequilibriumCommands ExpandEllipsoidalCoreWall 100 0.1 
