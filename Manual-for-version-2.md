@@ -64,9 +64,10 @@ Temperature
 ```
 Mechanical properties of the the membrane
 ```
+ ;Kappa = κ κ_G C̄₀
  Kappa = 20 0 0
- Edge_Parameters = 10 0 0
- VertexArea = 0 0.7 0 0
+ Edge_Parameters = 0 0 0
+ VertexArea = 0 0 0 0
 ```
 Frequency of centering the mesh inside the box
 ```
