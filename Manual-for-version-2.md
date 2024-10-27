@@ -51,8 +51,27 @@ Integrator_Type = MC_Simulation
 ```
 Default integrator `MC_Simulation`
 
-
-
+### Standard simulation input parameters   
+Simulation steps
+```
+; Set_Steps = initial_step final_step
+ Set_Steps = 1 5000
+```
+Temperature
+```
+ ;Temperature = \beta \Delta\beta
+ Temperature = 1 0
+```
+```
+ Min_Max_Lenghts = 1 3
+ MinfaceAngle = -0.5
+ Temperature = 1 0
+ Box_Centering_F = 0
+ EnergyMethod = FreeDTS1.0_FF
+ Kappa = 20 0 0
+ Edge_Parameters = 10 0 0
+ VertexArea = 0 0.7 0 0
+```
 ### Vertex Position Update Schemes 
 Initialising and defining an algorithm for updating vertex positions. Note that in FreeDTS, there are two types of vertices: those on the surface of the triangulated structure and those on the edges.
 #### Options
@@ -145,6 +164,10 @@ OpenEdgeEvolution =   EvolutionWithConstantVertex 1 1
 ### Dynamic Topology 
 ```
 DynamicTopology = Three_Edge_Scission 1
+```
+### Energy Calculation method 
+```
+ EnergyMethod = FreeDTS1.0_FF
 ```
 ### Additional forces 
 ```
