@@ -59,18 +59,23 @@ Simulation steps
 ```
 Temperature
 ```
- ;Temperature = \beta \Delta\beta
+;Temperature  = β Δβ
  Temperature = 1 0
 ```
+Mechanical properties of the the membrane
 ```
- Min_Max_Lenghts = 1 3
- MinfaceAngle = -0.5
- Temperature = 1 0
- Box_Centering_F = 0
- EnergyMethod = FreeDTS1.0_FF
  Kappa = 20 0 0
  Edge_Parameters = 10 0 0
  VertexArea = 0 0.7 0 0
+```
+Frequency of centering the mesh inside the box
+```
+ Box_Centering_F = 0
+```
+Mesh constraint during the simualtions
+```
+ Min_Max_Lenghts = 1 3
+ MinfaceAngle = -0.5
 ```
 ### Vertex Position Update Schemes 
 Initialising and defining an algorithm for updating vertex positions. Note that in FreeDTS, there are two types of vertices: those on the surface of the triangulated structure and those on the edges.
