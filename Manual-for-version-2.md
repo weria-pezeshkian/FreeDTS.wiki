@@ -77,8 +77,10 @@ Edge_Parameter: Sets parameters for line tension, geodesic curvature, and normal
  Edge_Parameters = 0 0 0
 ```
 VertexArea: Couples each vertex to a stretching energy and requires four values: the first two apply to surface vertices ($e_{s} = k_a/2(a_\nu - a_0)^2$), while the second two apply to edge vertices ($e_{s} = k_e/2(l_\nu - l_0)^2$). 
-        $a_0 = (1+2*a)*\sqrt(3)/2.0;$
-        $l_0 = \sqrt(1+2*b)$
+
+        $a_0 = (1+2a)\sqrt(3)/2.0$
+
+        $l_0 = \sqrt(1+2b)$
 ```
  ;VertexArea = ka a kl b
  VertexArea = 0 0 0 0
