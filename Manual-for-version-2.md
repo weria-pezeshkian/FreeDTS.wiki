@@ -57,7 +57,8 @@ Simulation steps
 ; Set_Steps = initial_step final_step
  Set_Steps = 1 5000
 ```
-Temperature
+In the Temperature section, the parameters 'β' and 'Δβ' are defined. A higher value of 'β' corresponds to a lower temperature. The parameter 'Δβ' introduces a constant shift, altering the acceptance probability of metropolis algorithm by a fixed amount. This shift drives the simulation out of equilibrium, i.e., 
+$P_{acc} = exp(β\Delta E + Δβ)$
 ```
 ;Temperature  = β Δβ
  Temperature = 1 0
