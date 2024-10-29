@@ -68,14 +68,19 @@ Each vertex in the membrane model represents either a surface element (if the ve
 For each vertex, specific mechanical parameters must be defined:
 
 Kappa: Defines the bending rigidity, Gaussian modulus, and spontaneous curvature.
-Edge_Parameter: Sets parameters for line tension, geodesic curvature, and normal curvature constants.
-VertexArea: Couples each vertex to a stretching energy and requires four values: the first two apply to surface vertices, while the second two apply to edge vertices. These values determine the energy contribution of each vertex.
-$$e_{s} = k_a/2(a_\nu - a_0)^2$$
-$$e_{s} = k_e/2(l_\nu - l_0)^2$$
 ```
  ;Kappa = κ κ_G C̄₀
  Kappa = 20 0 0
+```
+Edge_Parameter: Sets parameters for line tension, geodesic curvature, and normal curvature constants.
+```
  Edge_Parameters = 0 0 0
+```
+VertexArea: Couples each vertex to a stretching energy and requires four values: the first two apply to surface vertices ($e_{s} = k_a/2(a_\nu - a_0)^2$), while the second two apply to edge vertices ($e_{s} = k_e/2(l_\nu - l_0)^2$). 
+        $a_0 = (1+2*a)*\sqrt(3)/2.0;$
+        $l_0 = \sqrt(1+2*b)$
+```
+ ;VertexArea = ka a kl b
  VertexArea = 0 0 0 0
 ```
 Frequency of centering the mesh inside the box
