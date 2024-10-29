@@ -149,7 +149,7 @@ A harmonic potential can be used to maintain the box size around a specific valu
 Dynamic_Box =  HarmonicPotential  5 100 10000 XY
 ```
 ### Coupling Global variables
-volume coupling
+#### volume coupling
 * using polynomial potentials. The energy will be coupled to 
 $$E_V=-ΔPV+K/2 (v-γ)^2$$
 Where $v=V/V_0$  and $V_0=\sqrt{\frac{A^3}{6\sqrt{\pi}}}$
@@ -163,7 +163,7 @@ $$\Delta E(\Delta V) = -P_0 \left( V_0 \ln \left[1 + \frac{\Delta V}{V_0} \right
 ```
 VolumeCoupling = OsmoticPressure gamma P0 
 ```
-total area coupling:
+####  total area coupling:
 $$E_A=K/N_T  (A-A_0 )^2$$
 
 where
@@ -172,7 +172,7 @@ $$A_0=N_T (1+2\gamma) \sqrt{\frac{3}{4}}$$
 ```
 TotalAreaCoupling = HarmonicPotential K gamma
 ```
-global curvature coupling:
+#### global curvature coupling:
 This will couple the system energy to a function as 
 $$E_s=k_r/2A (M-m_0 A)^2$$
 ```
