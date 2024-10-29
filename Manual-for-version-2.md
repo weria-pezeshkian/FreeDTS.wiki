@@ -89,7 +89,7 @@ Mesh constraint during simulations: It is recommended to use these values (they 
 ```
  ;Min_Max_Lenghts = a_min^2 a_max^2
  Min_Max_Lenghts = 1 3
- ;MinfaceAngle = min angle
+ ;MinfaceAngle = min_angle
  MinfaceAngle = -0.5
 ```
 ### Vertex Position Update Schemes 
