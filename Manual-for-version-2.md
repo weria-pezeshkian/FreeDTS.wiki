@@ -63,7 +63,15 @@ $P_{acc} = exp(β\Delta E + Δβ)$
 ;Temperature  = β Δβ
  Temperature = 1 0
 ```
-Mechanical properties of the the membrane
+Each vertex in the membrane model represents either a surface element (if the vertex is part of the surface) or a curve element (if the vertex lies on an open edge of the triangulated surface). In version 2, the surface no longer needs to be closed. Algorithms are also provided to convert surface vertices to edge vertices as needed.
+
+For each vertex, specific mechanical parameters must be defined:
+
+Kappa: Defines the bending rigidity, Gaussian modulus, and spontaneous curvature.
+Edge_Parameter: Sets parameters for line tension, geodesic curvature, and normal curvature constants.
+VertexArea: Couples each vertex to a stretching energy and requires four values: the first two apply to surface vertices, while the second two apply to edge vertices. These values determine the energy contribution of each vertex.
+$e = k_a/2(a_\nu - a_0)^2$
+$e = k_e/2(l_\nu - l_0)^2$
 ```
  ;Kappa = κ κ_G C̄₀
  Kappa = 20 0 0
