@@ -70,8 +70,8 @@ For each vertex, specific mechanical parameters must be defined:
 Kappa: Defines the bending rigidity, Gaussian modulus, and spontaneous curvature.
 Edge_Parameter: Sets parameters for line tension, geodesic curvature, and normal curvature constants.
 VertexArea: Couples each vertex to a stretching energy and requires four values: the first two apply to surface vertices, while the second two apply to edge vertices. These values determine the energy contribution of each vertex.
-$e = k_a/2(a_\nu - a_0)^2$
-$e = k_e/2(l_\nu - l_0)^2$
+$$e_{s} = k_a/2(a_\nu - a_0)^2$$
+$$e_{s} = k_e/2(l_\nu - l_0)^2$$
 ```
  ;Kappa = κ κ_G C̄₀
  Kappa = 20 0 0
