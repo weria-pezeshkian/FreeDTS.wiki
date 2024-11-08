@@ -2,7 +2,7 @@ Tutorials for version 2
 # Standard Applications 
 ## T1: Framed membrane 
 The simplest simulation that can be performed by FreeDTS is a flat membrane (a fluid elastic surface) in a PBC box. To do this, we have to first generate a flat TS file. This can be done by using `GEN` binary. Using this you can generate a TS file in a q file format using the below command line.
-```
+```console
 $path/GEN -box 30 30 100 -type flat -o topol.q
 ```
 This command creates a TS file in q file format with a box size of `50*50*100`. Next, this file name should be added to a topology file name with top extension (here it is named top.top),  and we should add the below line in the top file.
