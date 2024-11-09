@@ -1,5 +1,4 @@
-Tutorials for version 2
-# Standard Applications 
+# Tutorials for Advances in Molecular Modelling Workshop 2024
 ## Tutorial 1: Framed membrane 
 The simplest simulation that can be performed by FreeDTS is a flat membrane (a fluid elastic surface) in a PBC box. To do this, we have to first generate a flat TS file. This can be done by using `GEN` binary. Using this you can generate a TS file in a q file format using the below command line.
 ```console
