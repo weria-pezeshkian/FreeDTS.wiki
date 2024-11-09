@@ -1,6 +1,9 @@
 # FreeDTS - Version 2 Manual
 Development of this version commenced in March 2024. The structure of the code differs significantly from Version 1, enabling easier extension and maintenance of the software.
 
+## Contents
+- [Section 1](#Compiling The Source Code)
+
 Version 2 of FreeDTS introduces several enhancements and structural improvements over its predecessor. These changes facilitate a more streamlined development process and ensure greater flexibility for future updates. The core features of FreeDTS Version 2 include:  
 * **Enhanced Algorithm Diversity:** Includes algorithms for treating surfaces with open edges, dynamic topology changes, and **IMPORTANTLY** surfaces with multiple layers of vector fields.
 * **User-Friendly Customization:** Users can easily create customized versions tailored to their specific needs and applications.
