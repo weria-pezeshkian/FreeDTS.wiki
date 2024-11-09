@@ -1,1 +1,0 @@
-- [Version 1 manual](https://github.com/weria-pezeshkian/FreeDTS/wiki/Version-1-Manual)
