@@ -1,11 +1,12 @@
-# Tutorials for Advances in Molecular Modelling Workshop 2024
+# Advances in Molecular Modelling Workshop 2024
 
-## Contents
+## List of the Tutorials
 - [Framed membrane](#section-1)
-- [Section 2](#section-2)
-- [Section 3](#section-3)
+- [Vesicle](#section-2)
+- [Proteins](#section-3)
+- [In house development](#section-4)
 
-## Tutorial 1: Framed membrane 
+## Framed membrane 
 The simplest simulation that can be performed by FreeDTS is a flat membrane (a fluid elastic surface) in a PBC box. To do this, we have to first generate a flat TS file. This can be done by using `GEN` binary. Using this you can generate a TS file in a q file format using the below command line.
 ```console
 $path/GEN -box 30 30 100 -type flat -o topol.q
@@ -27,7 +28,7 @@ Restart_Period           = 1000
 ```
 
 
-## T2: Vesicle 
+## Vesicle 
 ```
 EnergyMethod             = FreeDTS1.0_FF
 Integrator_Type          = MC_Simulation
@@ -52,11 +53,11 @@ Restart_Period           = 1000
 
 
 
-## T3: Proteins 
+## Proteins 
 
 
 
-## T4: In house development 
+## In house development 
 
 
 
