@@ -48,7 +48,7 @@ Next provide the simulation input parameters in a file with `*.dts` extension. T
 
 ```
 Integrator_Type          = MC_Simulation
-TimeSeriesData_Period    = 100
+TimeSeriesData_Period    = 10000
 Temperature              = 1 0
 Kappa                    = 10 0 0
 VertexArea               = 0 0 0 0
@@ -63,7 +63,7 @@ Restart_Period           = 1000
 ```
 Next run a simulation using 
 ```console
-$path/DTS -in input.dts -o top.top
+$path/DTS -in input.dts -top top.top
 ```
 
 ***
