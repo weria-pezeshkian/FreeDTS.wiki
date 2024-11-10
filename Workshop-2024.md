@@ -5,38 +5,69 @@ Welcome to the FreeDTS Tutorial section of the Advances in Molecular Modeling Wo
 - [Framed membrane](#framed-membrane)
 - [Proteins](#proteins)
 - [Custom simulation](#custom-simulation)
+
+## Getting Started 
+
+To begin, download the source code, navigate to the `version_2` folder, and compile the executables in one step:
+
+```bash
+git clone git@github.com:weria-pezeshkian/FreeDTS.git
+cd FreeDTS/version_2
+./compile.sh
+```
+This command sequence will generate three executables:
+
+`DTS`: For running simulations.
+`GEN`: For generating triangulated structures.
+`CNV`: For converting files between formats.
+With these files, you can proceed with the tutorials below. For visualization, **ParaView** or **VMD** is recommended.
+  
 ## Vesicle 
 
-The simplest simulation that can be performed by FreeDTS is a spherical vesicle. To do this, we have to first generate a flat TS file. This can be done by using `GEN` binary. Using this you can generate a TS file in a q file format using the below command line.
+The simplest simulation you can run with FreeDTS is a spherical vesicle. To set this up, you first need to generate a triangulated surface (TS) file in the shape of a tetrahedron. This can be done using the `GEN` binary. binary. The following command will create a tetrahedron TS file in `*.q` format in a box with size of $100\times 100 \times 100$.
 ```console
-$path/GEN -box 30 30 100 -type flat -o topol.q
+$path/GEN -box 100 100 100 -type tetrahedron -N 14 -o topol.q
 ```
-This command creates a TS file in q file format with a box size of `50*50*100`. Next, this file name should be added to a topology file name with top extension (here it is named top.top),  and we should add the below line in the top file.
-```plaintext
-topol.q 10 
+To visualise the created configuration, you can use CNV to generate **ParaView** or **VMD** compatible files as: 
+```console
+$path/CNV -in topol.q -o conf.vtu
 ```
+or
+```console
+$path/CNV -in topol.q -o conf.vmd
+```
+<img src="https://github.com/user-attachments/assets/a58f0978-6485-4894-b67f-086f53f806ed" alt="image" width="300"/>
+
+Next, we add the generated TS file to the topology file and run a normal simulation.
+
+ Next, this file name should be added to a topology file name with top extension (here it is named top.top) as:
+```console
+echo "topol.q 2" > top.top
+```
+Next provide the simulation input parameters in a file with `*.dts` extension. This file can be empty by default, which would lead to a simulation using the default variables. However, for this specific tutorial, the content of the input file should be as follows: 
 
 ```
-EnergyMethod             = FreeDTS1.0_FF
 Integrator_Type          = MC_Simulation
-Min_Max_Lenghts          = 1 3
-MinfaceAngle             = -0.5
-TimeSeriesData_Period    = 1
+TimeSeriesData_Period    = 100
 Temperature              = 1 0
-Box_Centering_F          = 0
-Kappa                    = 20 0 0
-Edge_Parameters          = 0 0 0
+Kappa                    = 10 0 0
 VertexArea               = 0 0 0 0
 VertexPositionIntegrator = MetropolisAlgorithm 1 1 0.05
 AlexanderMove            = MetropolisAlgorithm 0.2
-InclusionPoseIntegrator  = MetropolisAlgorithm 1 1
-VolumeCoupling           = SecondOrder 0.0 10000 0.77
+VolumeCoupling           = No SecondOrder 0.0 10000 0.77
 GlobalCurvatureCoupling  = No HarmonicPotential 180 0.3
 TotalAreaCoupling        = No HarmonicPotential 1000 0.34
 VisualizationFormat      = VTUFileFormat VTU_F 1000
 NonbinaryTrajectory      = TSI TrajTSI 1000
 Restart_Period           = 1000
 ```
+Next run a simulation using 
+```console
+$path/DTS -in input.dts -o top.top
+```
+
+***
+Due to the limited time available during the workshop, we will consider this section of the tutorial as the conclusion. However, there are additional interesting features that you can explore later. For the next tutorial click [here](#framed-membrane). 
 
 ## Framed membrane 
 The simplest simulation that can be performed by FreeDTS is a flat membrane (a fluid elastic surface) in a PBC box. To do this, we have to first generate a flat TS file. This can be done by using `GEN` binary. Using this you can generate a TS file in a q file format using the below command line.
