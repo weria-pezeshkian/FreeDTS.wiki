@@ -48,15 +48,15 @@ Next provide the simulation input parameters in a file with `*.dts` extension. T
 
 ```
 Integrator_Type          = MC_Simulation
-TimeSeriesData_Period    = 10000
+TimeSeriesData_Period    = 20000
 Temperature              = 1 0
 Kappa                    = 10 0 0
 VertexArea               = 0 0 0 0
 VertexPositionIntegrator = MetropolisAlgorithm 1 1 0.05
 AlexanderMove            = MetropolisAlgorithm 0.2
-VolumeCoupling           = No SecondOrder 0.0 10000 0.77
-GlobalCurvatureCoupling  = No HarmonicPotential 180 0.3
-TotalAreaCoupling        = No HarmonicPotential 1000 0.34
+VolumeCoupling           = SecondOrder 0 0 0.77
+GlobalCurvatureCoupling  = HarmonicPotential 0 0.3
+TotalAreaCoupling        = HarmonicPotential 0 0.34
 VisualizationFormat      = VTUFileFormat VTU_F 1000
 NonbinaryTrajectory      = TSI TrajTSI 1000
 Restart_Period           = 1000
@@ -65,6 +65,11 @@ Next run a simulation using
 ```console
 $path/DTS -in input.dts -top top.top
 ```
+Next in the input file, increase the kappa to 100 i.e.,  `Kappa = 100 0 0` and restart the simulations for another 5000 steps using
+```console
+$path/DTS -in input.dts -top top.top -restart dts.res -e 25000
+```
+Using **ParaView**, you can visualize the files in the `VTU_F` folder and observe the evolution of the system. Also, `dts-en.xvg` contains information about system energy, volume, total area and total mean curvature.
 
 ***
 Due to the limited time available during the workshop, we will consider this section of the tutorial as the conclusion. However, there are additional interesting features that you can explore later. For the next tutorial click [here](#framed-membrane). 
