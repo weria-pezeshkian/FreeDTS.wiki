@@ -30,11 +30,11 @@ $path/GEN -box 100 100 100 -type tetrahedron -N 14 -o topol.q
 ```
 To visualise the created configuration, you can use CNV to generate **ParaView** or **VMD** compatible files as: 
 ```console
-$path/CNV -in topol.q -o conf.vtu
+$path/CNV -in vesicle.q -o conf.vtu
 ```
 or
 ```console
-$path/CNV -in topol.q -o conf.vmd
+$path/CNV -in vesicle.q -o conf.vmd
 ```
 <img src="https://github.com/user-attachments/assets/a58f0978-6485-4894-b67f-086f53f806ed" alt="image" width="300"/>
 
@@ -42,7 +42,7 @@ Next, we add the generated TS file to the topology file and run a normal simulat
 
  Next, this file name should be added to a topology file name with top extension (here it is named top.top) as:
 ```console
-echo "topol.q 2" > top.top
+echo "vesicle.q 2" > top.top
 ```
 Next provide the simulation input parameters in a file with `*.dts` extension. This file can be empty by default, which would lead to a simulation using the default variables. However, for this specific tutorial, the content of the input file should be as follows: 
 
@@ -61,7 +61,7 @@ TotalAreaCoupling        = HarmonicPotential 0 0.34
 ;output managment
 VisualizationFormat      = VTUFileFormat VTU_F 1000
 NonbinaryTrajectory      = TSI TrajTSI 1000
-TimeSeriesData_Period    = 20000
+TimeSeriesData_Period    = 100
 Restart_Period           = 1000
 ```
 Next run a simulation using 
@@ -80,36 +80,78 @@ Due to the limited time available during the workshop, we will consider this sec
 Next lets create different shape of vesicles.
 
 ## Framed membrane 
-The simplest simulation that can be performed by FreeDTS is a flat membrane (a fluid elastic surface) in a PBC box. To do this, we have to first generate a flat TS file. This can be done by using `GEN` binary. Using this you can generate a TS file in a q file format using the below command line.
+The simplest model of membranes is a fluid elastic surface with Periodic Boundary Conditions (PBC). This type of simulation can be performed using FreeDTS. To begin, we first need to generate a flat TS file, which can be done using the command below.
 ```console
-$path/GEN -box 30 30 100 -type flat -o topol.q
+$path/GEN -box 30 30 100 -type flat -o flat.q
 ```
-This command creates a TS file in q file format with a box size of `50*50*100`. Next, this file name should be added to a topology file name with top extension (here it is named top.top),  and we should add the below line in the top file.
-```plaintext
-topol.q 10 
+This creates a TS file with a box size of $30 \times 30 \times 100$. Next, this file name should be added to a topology file name with top extension (here it is named top.top),  and we should add the below line in the top file.
+```console
+echo "flat.q 2" > top.top
 ```
 The number in front of the file gives an id to the entire mesh (the value is not important but needs to be unique if multiple files are included). To run a simulation, an input file (with dts extension) is required to define the simulation parameters (see below box and the input file format section). 
 ```
-TimeSeriesData_Period    = 100
+Integrator_Type          = MC_Simulation
+Set_Steps                = 1 20000
 Temperature              = 1 0
-Kappa                    = 20 0 0
+Kappa                    = 10 0 0
 VertexArea               = 0 0 0 0
 TotalAreaCoupling        = No HarmonicPotential 1000 0.34
+;output managment
 VisualizationFormat      = VTUFileFormat VTU_F 1000
 NonbinaryTrajectory      = TSI TrajTSI 1000
+TimeSeriesData_Period    = 100
 Restart_Period           = 1000
 ```
-
-
+Next run a simulation using 
+```console
+$path/DTS -in input.dts -top top.top
+```
+### Framed membrane with constant tension 
+```
+Dynamic_Box =  IsotropicFrameTensionOpenMP 5 0 XY
+```
+***
+Due to the limited time available during the workshop, we will consider this section of the tutorial as the conclusion. However, there are additional interesting features that you can explore later. For the next tutorial click [here](#Proteins). 
+***
 
 
 
 ## Proteins 
+```
+INCLUSION
+Define 2 Inclusions
+SRotation   Type   K   KG  KP  KL  C0     C0P  C0L
+1           Pro1   0   0   0   0   0.0   0   0    0   0  0  0.0
+2           Pro2   0  0   0   0   0.0   0   0    0    0  0  0.0
+GenerateInclusions
+Selection_Type Random
+TypeID       2
+Density      0.1
+Inclusion-Inclusion-Int
+1    1    1   2  0   -10
+```
 
-
+***
+Due to the limited time available during the workshop, we will consider this section of the tutorial as the conclusion. However, there are additional interesting features that you can explore later. For the next tutorial click [here](#Custom-simulation). 
+***
 
 ## Custom simulation 
+```console
+cd dts_src
+```
+Open `UserDefinedForceonVertices.cpp`
+```c++
+Vec3D UserDefinedForceonVertices::GetForce(vertex *v) // gives force in the local coordinate
+{
+    Vec3D f;
 
+    std::cout<<" user is applying force \n";
 
-
+    return f;
+}
+```
+Below line should be added to the input file.
+```
+ForceOnVertices  = User
+```
 
