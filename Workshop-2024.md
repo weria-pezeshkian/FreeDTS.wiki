@@ -1,5 +1,5 @@
 # Advances in Molecular Modelling Workshop 2024
-Welcome to the FreeDTS Tutorial section of the Advances in Molecular Modeling Workshop 2024. This guide is designed to help you get started with FreeDTS version 2 and simulate membranes at the mesoscale. In this tutorial, you'll learn to set up, run, and analyze simulations using FreeDTS. It will start from simple to harder tutorials, the last tutorial help you to make changes to the source code.
+Welcome to the FreeDTS Tutorial section of the Advances in Molecular Modeling Workshop 2024! This guide is here to introduce you to FreeDTS Version 2 and show you how to simulate membranes at the mesoscale. In a series of tutorials, you’ll progressively learn to set up, run, and analyze FreeDTS simulations, beginning with basic examples and advancing to more complex scenarios. The final tutorial even covers modifying the FreeDTS source code for custom simulation needs.
 ## List of the Tutorials
 - [Framed membrane](#framed-membrane)
 - [Vesicle](#vesicle)
