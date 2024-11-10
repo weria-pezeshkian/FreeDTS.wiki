@@ -48,7 +48,7 @@ Next provide the simulation input parameters in a file with `*.dts` extension. T
 
 ```
 Integrator_Type          = MC_Simulation
-Set_Steps                = 1 5000000
+Set_Steps                = 1 20000
 Temperature              = 1 0
 Kappa                    = 10 0 0
 VertexArea               = 0 0 0 0
