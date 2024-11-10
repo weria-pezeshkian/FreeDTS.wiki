@@ -141,6 +141,13 @@ cd dts_src
 ```
 Open `UserDefinedForceonVertices.cpp`
 ```c++
+UserDefinedForceonVertices::UserDefinedForceonVertices(State *pState, std::string data_stream) : m_Inputs(input), m_pState(pState)
+{
+    std::vector<std::string> data = Nfunction::Split(data_stream);
+
+}
+```
+```c++
 Vec3D UserDefinedForceonVertices::GetForce(vertex *v) // gives force in the local coordinate
 {
     Vec3D f;
