@@ -206,6 +206,8 @@ Vec3D UserDefinedForceonVertices::GetForce(vertex *pv) // gives force in the loc
 ```
 Below line should be added to the input file.
 ```
-ForceOnVertices  = User
+ForceOnVertices  = User 3 248   187 1000
 ```
+ 
+
 
