@@ -138,7 +138,7 @@ Due to the limited time available during the workshop, we will consider this sec
 ## Custom simulation 
 This tutorial aims to guide you in modifying the FreeDTS source code to create custom functionality. While the process can be applied to various applications, here we’ll focus on pulling three tubes from different sides of a membrane by applying a force to three user-defined vertices. 
 
-$$F_i = -K\frac{2X_i - X_j - X_k}{|2X_i - X_j - X_k|}$$ 
+$$F_i = -K\frac{X_i - X_j}{|2X_i - X_j|} -K\frac{X_i - X_k}{|2X_i - X_k|}$$ 
 
 
 For this will have to enter the source code folder 
@@ -147,19 +147,60 @@ cd dts_src
 ```
 and open `UserDefinedForceonVertices.cpp`, we also need to open `UserDefinedForceonVertices.h`
 ```c++
-UserDefinedForceonVertices::UserDefinedForceonVertices(State *pState, std::string data_stream) : m_Inputs(input), m_pState(pState)
-{
-    std::vector<std::string> data = Nfunction::Split(data_stream);
-
+void UserDefinedForceonVertices::Initialize(){
+    
+    std::vector<std::string> data = Nfunction::Split(m_Inputs);
+    m_pallV = m_pState->GetMesh()->GetActiveV();
 }
-```
-```c++
-Vec3D UserDefinedForceonVertices::GetForce(vertex *v) // gives force in the local coordinate
+double UserDefinedForceonVertices::Energy_of_Force(vertex *pv, Vec3D dx) {
+
+    Vec3D Force = GetForce(pv);
+    return -Vec3D::dot(dx , Force);
+}
+Vec3D UserDefinedForceonVertices::GetForce(vertex *pv) // gives force in the local coordinate
 {
     Vec3D f;
+    return f;
+}
+```
+Open `UserDefinedForceonVertices.h`
+```c++
+    vertex *m_pV1;
+    vertex *m_pV2;
+    vertex *m_pV3;
+    double m_K;
+```
+```c++
+void UserDefinedForceonVertices::Initialize(){
+    
+    std::vector<std::string> data = Nfunction::Split(m_Inputs);
+    m_pallV = m_pState->GetMesh()->GetActiveV();
+    m_pV1 = m_pallV[Nfunction::String_to_Int(data[0])];
+    m_pV2 = m_pallV[Nfunction::String_to_Int(data[1])];
+    m_pV3 = m_pallV[Nfunction::String_to_Int(data[2])];
+    m_K = Nfunction::String_to_Double(data[3]);
+}
+```
+changing the force function 
+```c++
+Vec3D UserDefinedForceonVertices::GetForce(vertex *pv) // gives force in the local coordinate{
 
-    std::cout<<" user is applying force \n";
+    if(m_pV1 != pv && m_pV2 != pv && m_pV3 != pv){
+        return 0;
+    }
 
+    Vec3D X0 = pv->GetPos();
+    Vec3D X1 = m_pV1->GetPos();
+    Vec3D X2 = m_pV2->GetPos();
+    Vec3D X3 = m_pV3->GetPos();
+    Vec3D f1 = X0 - X1;
+    Vec3D f2 = X0 - X2;
+    Vec3D f3 = X0 - X3;
+    f1.normalize();
+    f2.normalize();
+    f3.normalize();
+    Vec3D f = f1 + f2 + f3;
+    f = f*m_K;
     return f;
 }
 ```
