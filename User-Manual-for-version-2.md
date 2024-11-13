@@ -183,6 +183,11 @@ $$E_s=k_r/2A (M-m_0 A)^2$$
 ```
 GlobalCurvatureCoupling = HarmonicPotential K C_g0
 ```
+
+### Force between two groups 
+```
+ConstraintBetweenGroups = HarmonicPotentialBetweenTwoGroups 100 10 G1 G2 0 0 1 
+```
 External Field On Vector Fields
 ```
 ExternalFieldOnVectorFields = ConstantFieldOnVectorFields 20 1  0  0  20 1 1 0
