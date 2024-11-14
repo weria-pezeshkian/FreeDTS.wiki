@@ -140,9 +140,7 @@ Due to the limited time available during the workshop, we will consider this sec
 ## Custom simulation 
 This tutorial aims to guide you in modifying the FreeDTS source code to create custom functionality. While the process can be applied to various applications, here we’ll focus on pulling three tubes from different sides of a membrane by applying a force to three user-defined vertices. 
 
-$$
-\mathbf{F}_i = -K \frac{\mathbf{X}_i - \mathbf{X}_j}{|2\mathbf{X}_i - \mathbf{X}_j|} - K \frac{\mathbf{X}_i - \mathbf{X}_k}{|2\mathbf{X}_i - \mathbf{X}_k|}
-$$
+$$ \boldsymbol{F}_i = -K \frac{\mathbf{X}_i - \mathbf{X}_j}{|2\mathbf{X}_i - \mathbf{X}_j|} - K \frac{\mathbf{X}_i - \mathbf{X}_k}{|2\mathbf{X}_i - \mathbf{X}_k|}$$
 
 For this will have to enter the source code folder 
 ```console
