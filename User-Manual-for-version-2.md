@@ -219,7 +219,16 @@ VectorFieldsForceOnVertex = Constant_NematicForce 2 2
 NonequilibriumCommands ExpandEllipsoidalCoreWall 100 0.1 
 ```
 ```
-NonequilibriumCommands ChangeTemperatureConstantRate 100 0.1 1 4 
+NonequilibriumCommands ThinningEllipsoidalShell 100 0.1 
+```
+```
+NonequilibriumCommands ChangeTemperatureConstantRate 100 0.1 
+```
+```
+NonequilibriumCommands IncrementHarmonicPotentialBetweenTwoGroups 100 0.1  
+```
+```
+NonequilibriumCommands IncrementVolumeCouplingSecondOrder 100 0.1  
 ```
 ### Inclusion (proteins and vector fields)
 ```
