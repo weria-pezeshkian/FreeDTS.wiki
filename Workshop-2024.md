@@ -28,7 +28,7 @@ With these files, you can proceed with the tutorials below. For visualization, *
 
 The simplest simulation you can run with FreeDTS is a spherical vesicle. To set this up, you first need to generate a triangulated surface (TS) file in the shape of a tetrahedron. This can be done using the `GEN` binary. binary. The following command will create a tetrahedron TS file in `*.q` format in a box with size of $100\times 100 \times 100$.
 ```console
-$path/GEN -box 100 100 100 -type tetrahedron -N 14 -o topol.q
+$path/GEN -box 100 100 100 -type tetrahedron -N 18 -o topol.q
 ```
 To visualise the created configuration, you can use CNV to generate **ParaView** or **VMD** compatible files as: 
 ```console
