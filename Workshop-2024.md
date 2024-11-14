@@ -3,10 +3,10 @@ Welcome to the FreeDTS Tutorial section of the Advances in Molecular Modeling Wo
 ## List of the tutorials
 If you're new to dynamically triangulated surfaces, especially with FreeDTS, start with the tutorials at the top and work your way down. However, if you're already familiar with the basics and have some coding experience, you may want to begin with the [fourth tutorial](#custom-simulation) or doing the first and jumping to the fourth.
   
-- Tutorial I: [Vesicle](#vesicle)
-- Tutorial II: [Framed membrane](#framed-membrane)
+- Tutorial I:   [Vesicle](#vesicle)
+- Tutorial II:  [Framed membrane](#framed-membrane)
 - Tutorial III: [Proteins](#proteins)
-- Tutorial IV: [Custom simulation](#custom-simulation)
+- Tutorial IV:  [Custom simulation](#custom-simulation)
 
 ## Getting Started 
 
