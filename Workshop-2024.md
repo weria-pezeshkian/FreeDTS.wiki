@@ -211,7 +211,7 @@ Below line should be added to the input file.
 ForceOnVertices  = User 3 248   187 1000
 ```
 
-Now download a spherical ts file (vesicle.q)(https://github.com/weria-pezeshkian/FreeDTS/blob/master/version_2/Files/vesicle.q)
+Now download a spherical ts file [vesicle.q](https://github.com/weria-pezeshkian/FreeDTS/blob/master/version_2/Files/vesicle.q)
 
  
 
