@@ -240,7 +240,7 @@ The output should be something like below snapshot
 
 
 ***
-#### Technical details for interested user. 
+#### Technical details for interested users. 
 
 The `UserDefinedForceonVertices` class is derived from the `AbstractForceonVertices` base class (see below for the UserDefinedForceonVertices class declaration). In the `State` class, a pointer to an `AbstractForceonVertices` object is dynamically cast to a `UserDefinedForceonVertices` pointer using polymorphism. The first keyword in the input file, i.e., _ForceOnVertices_, instructs **FreeDTS** to create an instance of the `AbstractForceonVertices` class. The second keyword, i.e., _User_, specifies that this instance should be dynamically cast to a `UserDefinedForceonVertices` instance. These keywords are defined in the `GetDerivedDefaultReadName()` function. If you want to modify these names, you can easily change them by editing the `UserDefinedForceonVertices` and `AbstractForceonVertices` classes. In **FreeDTS**, most of the functionality follows a polymorphism-based design pattern. Base class names are prefixed with 'Abstract', and these base class pointers are cast to derived class instances within the State class (for each base class, there can be multiple derived classes). This structure allows for extensibility, enabling users to implement new simulation methods or alternative update algorithms by simply creating new derived classes and corresponding files.
 
