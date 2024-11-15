@@ -230,7 +230,7 @@ TimeSeriesData_Period    = 100
 Restart_Period           = 1000
 ForceOnVertices  = User 85 437 256 1000
 ```
-Note, you might want to change the IDs of the vertices to select vertices from different corners of the mesh. You can do this by converting the TS file to `gro` using `**CNV**` binary file.  
+Note, you might want to change the IDs of the vertices to select vertices from different corners of the mesh. You can do this by converting the TS file to `gro` using **CNV** binary file.  
 ```console
 $path/DTS -in input.dts -top top.top
 ```
