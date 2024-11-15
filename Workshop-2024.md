@@ -72,7 +72,7 @@ $path/DTS -in input.dts -top top.top
 ```
 Next in the input file, increase the kappa to 100 i.e.,  `Kappa = 100 0 0` and restart the simulations for another 5000 steps using
 ```console
-$path/DTS -in input.dts -top top.top -restart dts.res -e 25000
+$path/DTS -in input.dts -top top.top -restart dts.res -e 40000
 ```
 Using **ParaView**, you can visualize the files in the `VTU_F` folder and observe the evolution of the system. Also, `dts-en.xvg` contains information about system energy, volume, total area and total mean curvature.
 
