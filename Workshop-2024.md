@@ -144,7 +144,7 @@ This tutorial aims to guide you in modifying the FreeDTS source code to create c
 
 This will cause the vertices to repel one another, where $$K$$ will determines the strength of the force. 
 
-To achieve this, we need to modify the source code by modifying the UserDefinedForceonVertices class, which is declared in the `UserDefinedForceonVertices.h` file and implemented in the `UserDefinedForceonVertices.cpp` file. Specifically, 
+To achieve this, we need to modify the source code by modifying the UserDefinedForceonVertices class, which is declared in the `UserDefinedForceonVertices.h` file and implemented in the `UserDefinedForceonVertices.cpp` file. Specifically, the public function Initialize() and the private function CalculateForce(vertex *pv);
 
 ***
 Some technical details for interested user. 
