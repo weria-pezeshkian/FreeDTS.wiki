@@ -208,19 +208,19 @@ Now that the both function are completed, close the files and compile `UserDefin
 ```console
 g++ -c -O3 -std=c++11 UserDefinedForceonVertices.cpp
 ```
-If there are no errors, compile the entire code using the `compile.sh` script. Everything should now be ready to perform simulations. First, we need a topology file to run. You can use the topology file from tutorial 1 or download a spherical TS file [vesicle.q](https://github.com/weria-pezeshkian/FreeDTS/blob/master/version_2/Files/vesicle.q). For the input file, you can use the same one as in tutorial 1, with the addition of the following line: `ForceOnVertices  = User 3 248   187 1000`. This line defines the inputs for the `UserDefinedForceonVertices` class, and everything after the word `User` will be stored in the `m_Inputs` variable of the `Initialize()` function. Therefore, the first three numbers represent the IDs of the three vertices in `vesicle.q` and the last number specifies the force constant($$K$$). 
+If there are no errors, compile the entire code using the `compile.sh` script. Everything should now be ready to perform simulations. First, we need a topology file to run. You can use the topology file from tutorial 1 or download a spherical TS file [vesicle.q](https://github.com/weria-pezeshkian/FreeDTS/blob/master/version_2/Files/vesicle.q). For the input file, you can use the same one as in tutorial 1, with the addition of the following line: `ForceOnVertices  = User 85 437 256 1000`. This line defines the inputs for the `UserDefinedForceonVertices` class, and everything after the word `User` will be stored in the `m_Inputs` variable of the `Initialize()` function. Therefore, the first three numbers represent the IDs of the three vertices in `vesicle.q` and the last number specifies the force constant($$K$$). 
 
 Below you can copy the whole input file for your run.
 ```
 Integrator_Type          = MC_Simulation
-Set_Steps                = 1 20000
+Set_Steps                = 1 100000
 Temperature              = 1 0
 Kappa                    = 10 0 0
 VertexArea               = 0 0 0 0
 VertexPositionIntegrator = MetropolisAlgorithmOpenMP 1 1 0.05
 AlexanderMove            = MetropolisAlgorithmOpenMP 0.2
 ;so that the volume/area/GC will be printed in the out
-VolumeCoupling           = SecondOrder 0 0 0.77
+VolumeCoupling           = SecondOrder 0 100 0.8
 GlobalCurvatureCoupling  = HarmonicPotential 0 0.3
 TotalAreaCoupling        = HarmonicPotential 0 0.34
 ;output managment
@@ -228,11 +228,15 @@ VisualizationFormat      = VTUFileFormat VTU_F 1000
 NonbinaryTrajectory      = TSI TrajTSI 1000
 TimeSeriesData_Period    = 100
 Restart_Period           = 1000
-ForceOnVertices  = User 3 248 187 1000
+ForceOnVertices  = User 85 437 256 1000
 ```
+Note, you might want to change the IDs of the vertices to select vertices from different corners of the mesh. You can do this by converting the TS file to `gro` using `**CNV**` binary file.  
 ```console
 $path/DTS -in input.dts -top top.top
 ```
+The output should be something like below snapshot 
+![image](https://github.com/user-attachments/assets/f6169cca-8afe-49ba-b486-6dc4e2b95e7a)
+
 ***
 Some technical details for interested user. 
 ```c++
