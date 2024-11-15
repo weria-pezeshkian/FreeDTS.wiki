@@ -144,8 +144,16 @@ This tutorial aims to guide you in modifying the FreeDTS source code to create c
 
 This will cause the vertices to repel one another, where $$K$$ will determines the strength of the force. 
 
-To achieve this, we need to modify the source code by modifying the UserDefinedForceonVertices class, which is declared in the `UserDefinedForceonVertices.h` file and implemented in the `UserDefinedForceonVertices.cpp` file. Specifically, the public function Initialize() and the private function CalculateForce(vertex *pv);
+To achieve this, we need to modify the source code by updating the UserDefinedForceonVertices class, which is declared in the `UserDefinedForceonVertices.h` file and implemented in the `UserDefinedForceonVertices.cpp` file. Specifically, we will modify and complete the public function `void Initialize();` and the private function `CalculateForce(vertex *pv);`. The void `Initialize()` is executed in the `State` class when all other required classes are created, and the mesh is initialized. This function is used to initialize member variables that cannot be fully initialized in the constructor. In the `UserDefinedForceonVertices.cpp` file, you can see that the `Initialize()` function is as follows:
 
+```c++
+void UserDefinedForceonVertices::Initialize(){
+    
+    std::vector<std::string> data = Nfunction::Split(m_Inputs);
+    m_pallV = m_pState->GetMesh()->GetActiveV();
+}
+```
+`m_Inputs` is a member variable of type string that all the inputs given to this class through the input file. We will convert it to vector of string and store it in the data variable. Also, m_pallV is a vector of vertex pointers of all vertices.  
 ***
 Some technical details for interested user. 
 ```c++
@@ -161,15 +169,15 @@ public:
     
     void Initialize();
 private:
-    Vec3D GetForce(vertex *pv);
+    Vec3D CalculateForce(vertex *pv);
     std::string m_Inputs;
     State *m_pState;
+    std::vector<vertex*> m_pallV;
+
     vertex *m_pV1;
     vertex *m_pV2;
     vertex *m_pV3;
     double m_K;
-
-    std::vector<vertex*> m_pallV;
 
 };
 ```
@@ -181,6 +189,8 @@ void UserDefinedForceonVertices::Initialize(){
     std::vector<std::string> data = Nfunction::Split(m_Inputs);
     m_pallV = m_pState->GetMesh()->GetActiveV();
 }
+```
+```c++
 double UserDefinedForceonVertices::Energy_of_Force(vertex *pv, Vec3D dx) {
 
     Vec3D Force = GetForce(pv);
