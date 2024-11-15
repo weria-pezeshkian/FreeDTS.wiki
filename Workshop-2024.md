@@ -76,6 +76,10 @@ $path/DTS -in input.dts -top top.top -restart dts.res -e 40000
 ```
 Using **ParaView**, you can visualize the files in the `VTU_F` folder and observe the evolution of the system. Also, `dts-en.xvg` contains information about system energy, volume, total area and total mean curvature.
 
+<img width="700" alt="snaps " src="https://github.com/user-attachments/assets/60fe77ad-8446-48e2-8f1b-843082f34e26">
+<img width="782" alt="energy_vol" src="https://github.com/user-attachments/assets/488b90e1-1940-4bfa-808a-0244fde8f9a3">
+
+
 ***
 Due to the limited time available during the workshop, we will consider this section of the tutorial as the conclusion. However, there are additional interesting features that you can explore later. For the next tutorial click [here](#framed-membrane). 
 ***
