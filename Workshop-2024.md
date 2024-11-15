@@ -141,9 +141,10 @@ Due to the limited time available during the workshop, we will consider this sec
 This tutorial aims to guide you in modifying the FreeDTS source code to create custom functionality. While the process can be applied to various applications, here we’ll focus on pulling three tubes from different sides of a membrane by applying a force to three user-defined vertices. Given three vertices labeled 1, 2, and 3, we define a force on each vertex based on the positions of the other two as follows
 
 <img width="301" alt="eq" src="https://github.com/user-attachments/assets/305ecd86-5f19-49d8-9463-34418dff7fd2">
-This will cause the vertices to repel one another, where $K$ will determines the strength of the force. 
 
-To achieve this, we need to modify the source code. Specifically, the UserDefinedForceonVertices class, which is declared in the `UserDefinedForceonVertices.h` file and implemented in the `UserDefinedForceonVertices.cpp` file, needs to be updated.
+This will cause the vertices to repel one another, where $$K$$ will determines the strength of the force. 
+
+To achieve this, we need to modify the source code by modifying the UserDefinedForceonVertices class, which is declared in the `UserDefinedForceonVertices.h` file and implemented in the `UserDefinedForceonVertices.cpp` file. Specifically, 
 
 ***
 Some technical details for interested user. 
