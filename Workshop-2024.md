@@ -28,15 +28,15 @@ With these files, you can proceed with the tutorials below. For visualization, *
 
 The simplest simulation you can run with FreeDTS is a spherical vesicle. To set this up, you first need to generate a triangulated surface (TS) file in the shape of a tetrahedron. This can be done using the `GEN` binary. binary. The following command will create a tetrahedron TS file in `*.q` format in a box with size of $100\times 100 \times 100$.
 ```console
-$path/GEN -box 100 100 100 -type tetrahedron -N 18 -o vesicle.q
+$path/GEN -box 100 100 100 -type tetrahedron -N 18 -o tetra.q
 ```
 To visualise the created configuration, you can use CNV to generate **ParaView** or **VMD** compatible files as: 
 ```console
-$path/CNV -in vesicle.q -o conf.vtu
+$path/CNV -in tetra.q -o conf.vtu
 ```
 or
 ```console
-$path/CNV -in vesicle.q -o conf.vmd
+$path/CNV -in tetra.q -o conf.vmd
 ```
 <img src="https://github.com/user-attachments/assets/a58f0978-6485-4894-b67f-086f53f806ed" alt="image" width="300"/>
 
@@ -44,7 +44,7 @@ Next, we add the generated TS file to the topology file and run a normal simulat
 
  Next, this file name should be added to a topology file name with top extension (here it is named top.top) as:
 ```console
-echo "vesicle.q 2" > top.top
+echo "tetra.q 2" > top.top
 ```
 Next provide the simulation input parameters in a file with `*.dts` extension. This file can be empty by default, which would lead to a simulation using the default variables. However, for this specific tutorial, the content of the input file should be as follows: 
 
@@ -84,6 +84,20 @@ Using **ParaView**, you can visualize the files in the `VTU_F` folder and observ
 Due to the limited time available during the workshop, we will consider this section of the tutorial as the conclusion. However, there are additional interesting features that you can explore later. For the next tutorial click [here](#framed-membrane). 
 ***
 Next lets create different shape of vesicles.
+`Kappa = 10 0 0`
+```console
+$path/CNV -in TrajTSI/dts40.tsi -o vesicle.q
+```
+```console
+echo "vesicle.q 2" > top_2.top
+```
+```console
+$path/DTS -in input.dts -top top.top
+```
+```console
+VolumeCoupling           = SecondOrder 0 10000 0.7
+GlobalCurvatureCoupling  = HarmonicPotential 60 0.3
+```
 
 ## Framed membrane 
 The simplest model of membranes is a fluid elastic surface with Periodic Boundary Conditions (PBC). This type of simulation can be performed using FreeDTS. To begin, we first need to generate a flat TS file, which can be done using the command below.
