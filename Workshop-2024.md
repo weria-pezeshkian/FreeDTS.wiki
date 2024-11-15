@@ -138,7 +138,7 @@ Due to the limited time available during the workshop, we will consider this sec
 ***
 
 ## Custom simulation 
-This tutorial aims to guide you in modifying the FreeDTS source code to create custom functionality. While the process can be applied to various applications, here we’ll focus on pulling three tubes from different sides of a membrane by applying a force to three user-defined vertices. Given three vertices labeled 1, 2, and 3, we define a force on each vertex based on the positions of the other two as follows
+This tutorial aims to guide you in modifying the FreeDTS source code to create custom functionality. While the process can be applied to various applications, here we’ll focus on pulling three tubes from different sides of a membrane by applying a force to three user-defined vertices. Given three vertices labeled 1, 2, and 3, we define a force on each vertex (in addition to the bending and all the other forces defined within FreeDTS framework) based on the positions of the other two as follows
 
 <img width="380" alt="Screenshot 2024-11-15 at 14 10 05" src="https://github.com/user-attachments/assets/5e6676ad-0538-4170-8f1e-8cc45cc0197e">
 
@@ -240,7 +240,13 @@ The output should be something like below snapshot
 
 
 ***
-Some technical details for interested user. 
+#### Technical details for interested user. 
+
+The `UserDefinedForceonVertices` class is derived from the `AbstractForceonVertices` base class (see below for the UserDefinedForceonVertices class declaration). In the `State` class, a pointer to an `AbstractForceonVertices` object is dynamically cast to a `UserDefinedForceonVertices` pointer using polymorphism. The first keyword in the input file, ForceOnVertices, instructs FreeDTS to create an instance of the `AbstractForceonVertices` class. The second keyword, User, specifies that this instance should be dynamically cast to a `UserDefinedForceonVertices` instance. These keywords are defined in the `GetDerivedDefaultReadName()` function. If you want to modify these names, you can easily change them by editing the `UserDefinedForceonVertices` and `AbstractForceonVertices` classes. In **FreeDTS**, most of the functionality follows a polymorphism-based design pattern. Base class names are prefixed with 'Abstract', and these base class pointers are cast to derived class instances within the State class (for each base class, there can be multiple derived classes). This structure allows for extensibility, enabling users to implement new simulation methods or alternative update algorithms by simply creating new derived classes and corresponding files.
+
+In the `UserDefinedForceonVertices`, `Energy_of_Force(vertex *p, Vec3D dx);` is a public function and calculate an energy associated with a vertex move. This function is called by all the vertex position updating schemes.  
+
+
 ```c++
 class UserDefinedForceonVertices : public AbstractForceonVertices{
 public:
