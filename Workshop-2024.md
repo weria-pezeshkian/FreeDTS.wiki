@@ -144,7 +144,9 @@ This tutorial aims to guide you in modifying the FreeDTS source code to create c
 
 This will cause the vertices to repel one another, where $$K$$ will determines the strength of the force. 
 
-To achieve this, we need to modify the source code by updating the UserDefinedForceonVertices class, which is declared in the `UserDefinedForceonVertices.h` file and implemented in the `UserDefinedForceonVertices.cpp` file. Specifically, we will modify and complete the public function `void Initialize();` and the private function `CalculateForce(vertex *pv);`. The void `Initialize()` is executed in the `State` class when all other required classes are created, and the mesh is initialized. This function is used to initialize member variables that cannot be fully initialized in the constructor. In the `UserDefinedForceonVertices.cpp` file, you can see that the `Initialize()` function is as follows:
+To achieve this, we need to modify the source code by updating the UserDefinedForceonVertices class, which is declared in the `UserDefinedForceonVertices.h` file and implemented in the `UserDefinedForceonVertices.cpp` file. Specifically, we will modify and complete the public function `void Initialize();` and the private function `CalculateForce(vertex *pv);`. 
+
+The void `Initialize()` is executed in the `State` class when all other required classes are created, and the mesh is initialized. This function is used to initialize member variables that cannot be fully initialized in the constructor. In the `UserDefinedForceonVertices.cpp` file, you can see that the `Initialize()` function is as follows:
 
 ```c++
 void UserDefinedForceonVertices::Initialize(){
@@ -153,7 +155,68 @@ void UserDefinedForceonVertices::Initialize(){
     m_pallV = m_pState->GetMesh()->GetActiveV();
 }
 ```
-`m_Inputs` is a member variable of type string that all the inputs given to this class through the input file. We will convert it to vector of string and store it in the data variable. Also, m_pallV is a vector of vertex pointers of all vertices.  
+`m_Inputs` is a member variable of type string that contain all the inputs given to this class through the input file (`input.dts`). We first convert `m_Inputs` to a vector of string and store to be used for data initialization. `m_pallV` is a vector of vertex pointers that contains all vertices. Our aim was to provide 3 vertices and a force constant and apply the repulsive force in equation 1 to these vertices. Therefore, we need to define 3 member variables of type vertex* and a member variable of type double for fast access. These member vraiables can be decleared as below in the `UserDefinedForceonVertices.h`   
+
+`m_Inputs` is a member variable of type string that contains all the inputs provided to this class through the input file (`input.dts`). First, we convert `m_Inputs` into a vector of strings and store it for use in data initialization. `m_pallV` is a vector of vertex pointers that contains all vertices.
+
+Our objective is to specify three vertices and a force constant, then apply the repulsive force described in equation (1) to these vertices. To achieve this, we need to define three member variables of type `vertex*` and one member variable of type `double` for fast access in the `CalculateForce(vertex *pv);` function. These member variables can be declared as shown below in the UserDefinedForceonVertices.h file:
+```c++
+private:
+    vertex *m_pV1;
+    vertex *m_pV2;
+    vertex *m_pV3;
+    double m_K;
+```
+Then we can modify `Initialize()` function as: 
+```c++
+void UserDefinedForceonVertices::Initialize(){
+    
+    std::vector<std::string> data = Nfunction::Split(m_Inputs);
+    m_pallV = m_pState->GetMesh()->GetActiveV();
+    m_pV1 = m_pallV[Nfunction::String_to_Int(data[0])];
+    m_pV2 = m_pallV[Nfunction::String_to_Int(data[1])];
+    m_pV3 = m_pallV[Nfunction::String_to_Int(data[2])];
+    m_K = Nfunction::String_to_Double(data[3]);
+}
+```
+Now it is time to complete the CalculateForce(vertex *pv); function. This function takes a pointer to a specific vertex, calculates the force acting on that vertex, and returns the computed force. A straightforward implementation of the force described in equation (1) can be written as follows:
+```c++
+Vec3D UserDefinedForceonVertices::CalculateForce(vertex *pv) {
+
+    if(m_pV1 != pv && m_pV2 != pv && m_pV3 != pv){
+        return 0;
+    }
+
+    Vec3D X0 = pv->GetPos();
+    Vec3D X1 = m_pV1->GetPos();
+    Vec3D X2 = m_pV2->GetPos();
+    Vec3D X3 = m_pV3->GetPos();
+    Vec3D f1 = X0 - X1;
+    Vec3D f2 = X0 - X2;
+    Vec3D f3 = X0 - X3;
+    f1.normalize();
+    f2.normalize();
+    f3.normalize();
+    Vec3D f = f1 + f2 + f3;
+    f = f*m_K;
+    return f;
+}
+```
+The `if` condition ensures that the given vertex is one of the selected vertices; otherwise, the force acting on it will be zero. Next, we calculate the distance differences with three vertices. This is because we do not know which of the `m_pVi` vertices corresponds to `pv`. Therefore, we calculate the distances for all three vertices. However, the self-distance will be zero and will not contribute to the total force.
+
+Now that the both function are completed, close the files and compile `UserDefinedForceonVertices` class first to make sure there is no error. 
+```console
+g++ -c -O3 -std=c++11 UserDefinedForceonVertices.cpp
+```
+If there was no error, then compile the whole code using the `compile.sh` script. Now everything is ready to perform the simulation. 
+
+Below line should be added to the input file.
+```
+ForceOnVertices  = User 3 248   187 1000
+```
+
+Now download a spherical ts file [vesicle.q](https://github.com/weria-pezeshkian/FreeDTS/blob/master/version_2/Files/vesicle.q)
+
 ***
 Some technical details for interested user. 
 ```c++
@@ -181,7 +244,7 @@ private:
 
 };
 ```
-***
+
 
 ```c++
 void UserDefinedForceonVertices::Initialize(){
@@ -243,12 +306,8 @@ Vec3D UserDefinedForceonVertices::GetForce(vertex *pv) // gives force in the loc
     return f;
 }
 ```
-Below line should be added to the input file.
-```
-ForceOnVertices  = User 3 248   187 1000
-```
+***
 
-Now download a spherical ts file [vesicle.q](https://github.com/weria-pezeshkian/FreeDTS/blob/master/version_2/Files/vesicle.q)
 
  
 
