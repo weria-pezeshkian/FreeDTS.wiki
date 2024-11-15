@@ -235,7 +235,9 @@ Note, you might want to change the IDs of the vertices to select vertices from d
 $path/DTS -in input.dts -top top.top
 ```
 The output should be something like below snapshot 
-![image](https://github.com/user-attachments/assets/f6169cca-8afe-49ba-b486-6dc4e2b95e7a)
+
+<img width="700" alt="Screenshot 2024-11-15 at 14 10 05" src="https://github.com/user-attachments/assets/7f543966-4eaa-4ff1-868b-fa12ef500118">
+
 
 ***
 Some technical details for interested user. 
