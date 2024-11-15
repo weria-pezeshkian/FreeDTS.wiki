@@ -208,14 +208,28 @@ Now that the both function are completed, close the files and compile `UserDefin
 ```console
 g++ -c -O3 -std=c++11 UserDefinedForceonVertices.cpp
 ```
-If there was no error, then compile the whole code using the `compile.sh` script. Now everything is ready to perform the simulation. 
+If there was no error, then compile the whole code using the `compile.sh` script. Everything is now ready to perform simulations. First we need a topology file to run. One can use the topology file obtained in tutorial 1, or download a spherical ts file [vesicle.q](https://github.com/weria-pezeshkian/FreeDTS/blob/master/version_2/Files/vesicle.q). For the input file, one can use the the same as the one in tutorial 1 and adding this line to the file. `ForceOnVertices  = User 3 248   187 1000`. This is 
 
-Below line should be added to the input file.
+Below you can copy the whole input file for your run.
 ```
-ForceOnVertices  = User 3 248   187 1000
+Integrator_Type          = MC_Simulation
+Set_Steps                = 1 20000
+Temperature              = 1 0
+Kappa                    = 10 0 0
+VertexArea               = 0 0 0 0
+VertexPositionIntegrator = MetropolisAlgorithmOpenMP 1 1 0.05
+AlexanderMove            = MetropolisAlgorithmOpenMP 0.2
+;so that the volume/area/GC will be printed in the out
+VolumeCoupling           = SecondOrder 0 0 0.77
+GlobalCurvatureCoupling  = HarmonicPotential 0 0.3
+TotalAreaCoupling        = HarmonicPotential 0 0.34
+;output managment
+VisualizationFormat      = VTUFileFormat VTU_F 1000
+NonbinaryTrajectory      = TSI TrajTSI 1000
+TimeSeriesData_Period    = 100
+Restart_Period           = 1000
+ForceOnVertices  = User 3 248 187 1000
 ```
-
-Now download a spherical ts file [vesicle.q](https://github.com/weria-pezeshkian/FreeDTS/blob/master/version_2/Files/vesicle.q)
 
 ***
 Some technical details for interested user. 
@@ -237,75 +251,10 @@ private:
     State *m_pState;
     std::vector<vertex*> m_pallV;
 
-    vertex *m_pV1;
-    vertex *m_pV2;
-    vertex *m_pV3;
-    double m_K;
-
 };
 ```
 
 
-```c++
-void UserDefinedForceonVertices::Initialize(){
-    
-    std::vector<std::string> data = Nfunction::Split(m_Inputs);
-    m_pallV = m_pState->GetMesh()->GetActiveV();
-}
-```
-```c++
-double UserDefinedForceonVertices::Energy_of_Force(vertex *pv, Vec3D dx) {
-
-    Vec3D Force = GetForce(pv);
-    return -Vec3D::dot(dx , Force);
-}
-Vec3D UserDefinedForceonVertices::GetForce(vertex *pv) // gives force in the local coordinate
-{
-    Vec3D f;
-    return f;
-}
-```
-Open `UserDefinedForceonVertices.h`
-```c++
-    vertex *m_pV1;
-    vertex *m_pV2;
-    vertex *m_pV3;
-    double m_K;
-```
-```c++
-void UserDefinedForceonVertices::Initialize(){
-    
-    std::vector<std::string> data = Nfunction::Split(m_Inputs);
-    m_pallV = m_pState->GetMesh()->GetActiveV();
-    m_pV1 = m_pallV[Nfunction::String_to_Int(data[0])];
-    m_pV2 = m_pallV[Nfunction::String_to_Int(data[1])];
-    m_pV3 = m_pallV[Nfunction::String_to_Int(data[2])];
-    m_K = Nfunction::String_to_Double(data[3]);
-}
-```
-changing the force function 
-```c++
-Vec3D UserDefinedForceonVertices::GetForce(vertex *pv) // gives force in the local coordinate{
-
-    if(m_pV1 != pv && m_pV2 != pv && m_pV3 != pv){
-        return 0;
-    }
-
-    Vec3D X0 = pv->GetPos();
-    Vec3D X1 = m_pV1->GetPos();
-    Vec3D X2 = m_pV2->GetPos();
-    Vec3D X3 = m_pV3->GetPos();
-    Vec3D f1 = X0 - X1;
-    Vec3D f2 = X0 - X2;
-    Vec3D f3 = X0 - X3;
-    f1.normalize();
-    f2.normalize();
-    f3.normalize();
-    Vec3D f = f1 + f2 + f3;
-    f = f*m_K;
-    return f;
-}
-```
 ***
 
 
