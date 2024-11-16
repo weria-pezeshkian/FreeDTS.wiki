@@ -199,7 +199,7 @@ Density    0.15   0.0
 This will covers 15% of the vertices with inclusions of type 1 (defined in previous section) and 0% of type 2. 
   
 ***
-Please Note: A simulation can be started using a restart file and a tsi file. In this case, the section will be omitted as both files contains information about inclusions and FreeDTS uses the amount of inclusions defined in these files.   
+Please Note: A simulation can be started using a _restart_ file (a binary file with `*.res` extension) or a _tsi_ file (a text file with `*.tsi` extension). In this case, the section of the input file will be ignored by **FreeDTS** as both files contains information about inclusions and FreeDTS uses the amount of inclusions defined in these files.   
 ***
 
 ### Step 3: Defining inclusion interactions
