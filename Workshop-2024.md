@@ -115,9 +115,13 @@ Set_Steps                = 1 50000
 Temperature              = 1 0
 Kappa                    = 10 0 0
 VertexArea               = 0 0 0 0
-Dynamic_Box              =  IsotropicFrameTensionOpenMP  5 1 XY
+; move methods
+VertexPositionIntegrator = MetropolisAlgorithmOpenMP 1 1 0.05
+AlexanderMove            = MetropolisAlgorithmOpenMP 0.2
+Dynamic_Box              = IsotropicFrameTensionOpenMP  5 1 XY
+; to print the total area 
 TotalAreaCoupling        = HarmonicPotential 0 0.34
-;output managment
+;output management
 VisualizationFormat      = VTUFileFormat VTU_F 1000
 NonbinaryTrajectory      = TSI TrajTSI 1000
 TimeSeriesData_Period    = 100
