@@ -87,21 +87,28 @@ Using **ParaView**, you can visualize the files in the `VTU_F` folder and observ
 ***
 Due to the limited time available during the workshop, we will consider this section of the tutorial as the conclusion. However, there are additional interesting features that you can explore later. For the next tutorial click [here](#framed-membrane). 
 ***
-Next lets create different shape of vesicles.
-`Kappa = 10 0 0`
+One can use the **CNV** script to convert the last frame of the above run into a **TS** file for different runs, which we will use in Tutorial 4. This can be done as follows:
 ```console
 $path/CNV -in TrajTSI/dts40.tsi -o vesicle.q
 ```
+One of the interesting features of vesicle shapes is the formation of multi-spherical structures. These structures can be obtained by modulating two macroscopic parameters: vesicle volume (representing the effect of osmotic pressure) and membrane curvature. Curvature can be either global or local. To induce local membrane curvature in FreeDTS, you only need to modify the last number in front of `kappa` keyword in the input file.
+
+`Kappa = 10 0 0`
+For global curvature, one needs to couple the system to a fixed global curvature algorithm, which is specified as follows in the input file.
 ```console
-echo "vesicle.q 2" > top_2.top
-```
-```console
-$path/DTS -in input.dts -top top.top
-```
-```console
-VolumeCoupling           = SecondOrder 0 10000 0.7
 GlobalCurvatureCoupling  = HarmonicPotential 60 0.3
 ```
+Fixed volume can also be obtained by coupling the system energy to second order potentials. 
+```console
+VolumeCoupling           = SecondOrder 0 10000 0.7
+```
+By tuning these parameters, one can get multitude of different shapes. For examples, it is known that for reduced volume of 0.4 i.e., `VolumeCoupling           = SecondOrder 0 10000 0.7`, in absence of membrane curvature, stomatocyte shape will form. Also for below options, dumbbell shape structure will form. 
+```console
+Kappa = 20 0 0
+GlobalCurvatureCoupling  = HarmonicPotential 60 0.3
+VolumeCoupling           = SecondOrder 0 10000 0.7
+```  
+
 
 ## Framed membrane 
 The simplest model of membranes is a fluid elastic surface with Periodic Boundary Conditions (PBC). This type of simulation can be performed using FreeDTS. To begin, we first need to generate a flat TS file, which can be done using the command below.
