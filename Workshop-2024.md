@@ -44,8 +44,6 @@ $path/CNV -in tetra.q -o conf.vmd
 ```
 <img src="https://github.com/user-attachments/assets/a58f0978-6485-4894-b67f-086f53f806ed" alt="image" width="300"/>
 
-Next, we add the generated TS file to the topology file and run a normal simulation.
-
  Next, this file name should be added to a topology file name with top extension (here it is named top.top) as:
 ```console
 echo "tetra.q 2" > top.top
@@ -76,7 +74,7 @@ Next run a simulation using
 ```console
 $path/DTS -in input.dts -top top.top
 ```
-Next in the input file, increase the kappa to 100 i.e.,  `Kappa = 100 0 0` and restart the simulations for another 5000 steps using
+After the first run, in the input file, increase the kappa to 100 i.e.,  `Kappa = 100 0 0` and restart the simulations for another 5000 steps using
 ```console
 $path/DTS -in input.dts -top top.top -restart dts.res -e 40000
 ```
