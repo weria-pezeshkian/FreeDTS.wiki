@@ -156,11 +156,11 @@ Due to the limited time available during the workshop, we will consider this sec
 
 ## Proteins 
 In this tutorial, we will simulate a flat membrane covered by 10% curvature-inducing proteins. In **FreeDTS**, proteins are modeled as _inclusions_. The type and the model parameters of the corresponding inclusion must be defined in the input file (`input.dts`). 
-We build the input parameters for this tutorial using the output from the previous tutorial. 
+We build the input parameters for this tutorial using the outputs from the previous tutorial. 
 
 ***
 
-In case you skipped previous, one can download the file [here.](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/Workshop_t3) 
+In case you skipped the previous tutorial, you can download the files [here.](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/Workshop_t3) 
 
 ***
 
@@ -176,7 +176,7 @@ we also need the input file
 ```
 cp  $path2previous/input.dts .
 ```
-Next we need to include the inclusion information to the input file. This consist of 2-3 steps. 
+Next we need to include the inclusion information to the input file. This consist of 2-3 steps (step 2 can be omitted in some situations). 
 ### Step 1: defining inclusion type
 Below is an example of defining two inclusion types. The first seven model parameters belong to inclusions when they are on surface vertices. The last four parameters are only relevant when there are boundary vertices, which can be ignored here.
 ```
@@ -186,17 +186,22 @@ SRotation Type   K    KG  KP  KL  C0    C0P C0L  lambda   lkg   lkn    cn0
 0      Pro1      10   0   0   0   0.4    0   0    
 0      Pro2      20   0   0   0   -0.4   0   0    
 ```
-### Creating inclusions:
-The number of the inclusions in a simulation can be defined in two different ways. If the simulation starts from a q file, a random distribution of inclusions must be defined in the input file. However, if the simulation started from a tsi file, inclusions will be read from the inclusion section of this file. 
-
+### Step 2: Creating inclusions:
+The number of the inclusions in a simulation can be defined as below. 
 ```
 GenerateInclusions
 Selection_Type Random
-TypeID     1     2     3    
-Density    0.15   0.0     0
+TypeID     1     2    
+Density    0.15   0.0  
 ```
-### Defining inclusion interactions
-Inclusion-inclusion interactions are also defined in the input file. For interaction type 1 (the tested version) $$E_{ij}?-A+B\cos(N\Theta)$$, it will be as:
+This will covers 15% of the vertices with inclusions of type 1 (defined in previous section) and 0% of type 2. 
+  
+***
+Please Note: A simulation can be started using a restart file and a tsi file. In this case, the section will be omitted as both files contains information about inclusions and FreeDTS uses the amount of inclusions defined in these files.   
+***
+
+### Step 3: Defining inclusion interactions
+Inclusion-inclusion interactions are also defined in the input file. For interaction type 1  $$E_{ij}?-A+B\cos(N\Theta)$$, it will be as:
 
 ```
 Inclusion-Inclusion-Int
@@ -205,15 +210,18 @@ i    j    ftype   N     A     B
 In this dts file, this will be defined as below. Please note: this section MUST always be the last section of the input file (*.dts file). 
 ```
 Inclusion-Inclusion-Int
-1    1    1   2     2     0.0
-1    2    1   2     0     0.0
-2    2    1   2     2     0.0
+1    1    1   0     2     0.0
+1    2    1   0     0     0.0
+2    2    1   0     2     0.0
 ```
-
-
-
-In this first step of the tutorial, we will generate the inclusions from an input file and force them to cluster to enhance the aggregation of the inclusions (to accelerate the process). For this, we will turn off the vertex, edge flip and box change moves. 
-
+We also need to include a line to define how to update the inclusions. Although **FreeDTS** uses it default updating schemes, it is always better to include it in the inout file for better control. This can be included as:  
+```
+InclusionPoseIntegrator = MetropolisAlgorithmOpenMP   1 1
+```
+Now, everything is read and you can start the simulation. 
+```console
+$path/DTS -in input.dts -top top.top 
+```
 ***
 Due to the limited time available during the workshop, we will consider this section of the tutorial as the conclusion. However, there are additional interesting features that you can explore later. For the next tutorial click [here](#Custom-simulation). 
 ***
