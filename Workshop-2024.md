@@ -226,6 +226,12 @@ Now, everything is read and you can start the simulation.
 ```console
 $path/DTS -in input.dts -top top.top -e 200000
 ```
+<img width="727" alt="Screenshot 2024-11-16 at 23 11 05" src="https://github.com/user-attachments/assets/5fc57180-1025-4357-b766-1eb82e1d5bba">
+
+This is clear from the energy graph that the system has not reached equilibrium 
+
+<img width="400" alt="Screenshot 2024-11-16 at 23 11 28" src="https://github.com/user-attachments/assets/a2640ff5-35e6-446c-8537-2fa2fdd353a2">
+
 ***
 Due to the limited time available during the workshop, we will consider this section of the tutorial as the conclusion. However, there are additional interesting features that you can explore later. For the next tutorial click [here](#Custom-simulation). 
 ***
