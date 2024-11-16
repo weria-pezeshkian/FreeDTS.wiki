@@ -46,6 +46,8 @@ Next, we add the generated TS file to the topology file and run a normal simulat
 ```console
 echo "tetra.q 2" > top.top
 ```
+_The number in front of the file gives an id to the entire mesh (the value is not important but needs to be unique if multiple files are included)._ 
+
 Next provide the simulation input parameters in a file with `*.dts` extension. This file can be empty by default, which would lead to a simulation using the default variables. However, for this specific tutorial, the content of the input file should be as follows: 
 
 ```
@@ -108,7 +110,7 @@ This creates a TS file with a box size of $30 \times 30 \times 100$. Next, this 
 ```console
 echo "flat.q 2" > top.top
 ```
-The number in front of the file gives an id to the entire mesh (the value is not important but needs to be unique if multiple files are included). To run a simulation, an input file (with dts extension) is required to define the simulation parameters (see below box and the input file format section). 
+To run a simulation, an input file (with dts extension) is required to define the simulation parameters (see below box and the input file format section). 
 ```
 Integrator_Type          = MC_Simulation
 Set_Steps                = 1 50000
@@ -118,7 +120,7 @@ VertexArea               = 0 0 0 0
 ; move methods
 VertexPositionIntegrator = MetropolisAlgorithmOpenMP 1 1 0.05
 AlexanderMove            = MetropolisAlgorithmOpenMP 0.2
-Dynamic_Box              = IsotropicFrameTensionOpenMP  5 1 XY
+Dynamic_Box              = IsotropicFrameTensionOpenMP  1 0 XY
 ; to print the total area 
 TotalAreaCoupling        = HarmonicPotential 0 0.34
 ;output management
@@ -131,10 +133,20 @@ Next run a simulation using
 ```console
 $path/DTS -in input.dts -top top.top
 ```
-### Framed membrane with constant tension 
+The resulting snapshots will be something as below
+
+<img width="630" alt="Screenshot 2024-11-16 at 12 03 16" src="https://github.com/user-attachments/assets/18d297d0-4adc-48ef-a48f-190c2d58e130">
+
+Next increase the frame tension to 3 $[kT/d^2]$ and restart the simulation. For this you need to change the frame tension coupling line 
 ```
-Dynamic_Box =  IsotropicFrameTensionOpenMP 5 0 XY
+Dynamic_Box              = IsotropicFrameTensionOpenMP  1 3 XY
 ```
+```console
+$path/DTS -in input.dts -top top.top -restart dts.res -e 100000
+```
+
+<img width="600" alt="Screenshot 2024-11-16 at 12 13 46" src="https://github.com/user-attachments/assets/3ec3364c-4187-4b42-ba48-9e1f42b94b7a">
+
 ***
 Due to the limited time available during the workshop, we will consider this section of the tutorial as the conclusion. However, there are additional interesting features that you can explore later. For the next tutorial click [here](#Proteins). 
 ***
@@ -142,19 +154,45 @@ Due to the limited time available during the workshop, we will consider this sec
 
 
 ## Proteins 
+In this tutorial, we want to make a flat membrane covered by 20% curvature inducing proteins. 
+
+**Inclusions:** Proteins are modeled as inclusions. The type and the model parameters of the corresponding inclusion must be defined in the input file (*.dts file). Below is an example of defining two inclusion types in the input files.
+
 ```
 INCLUSION
 Define 2 Inclusions
-SRotation   Type   K   KG  KP  KL  C0     C0P  C0L
-1           Pro1   0   0   0   0   0.0   0   0    0   0  0  0.0
-2           Pro2   0  0   0   0   0.0   0   0    0    0  0  0.0
+SRotation Type   K   KG  KP  KL  C0  C0P C0L
+0      Pro1   10  0   0   0   0.4  0   0
+0      Pro2   20  0   0   0   -0.4  0   0
+```
+
+**Interactions:** Inclusion-inclusion interactions are also defined in the input file. For interaction type 1 (the tested version) $$E_{ij}?-A+B\cos(N\Theta)$$, it will be as:
+
+```
+Inclusion-Inclusion-Int
+i    j    ftype   N     A     B
+```
+
+In this dts file, this will be defined as below. Please note: this section MUST always be the last section of the input file (*.dts file). 
+
+Inclusion-Inclusion-Int
+1    1    1   2     2     0.0
+1    2    1   2     0     0.0
+2    2    1   2     2     0.0
+
+
+**Defining inclusions:** The number of the inclusions in a simulation can be defined in two different ways. If the simulation starts from a q file, a random distribution of inclusions must be defined in the input file. 
+
+```
 GenerateInclusions
 Selection_Type Random
-TypeID       2
-Density      0.1
-Inclusion-Inclusion-Int
-1    1    1   2  0   -10
+TypeID     1     2     3    
+Density    0.3   0.1     0
 ```
+
+However, if the simulation started from a tsi file, inclusions will be read from the inclusion section of this file. 
+
+In this first step of the tutorial, we will generate the inclusions from an input file and force them to cluster to enhance the aggregation of the inclusions (to accelerate the process). For this, we will turn off the vertex, edge flip and box change moves. 
 
 ***
 Due to the limited time available during the workshop, we will consider this section of the tutorial as the conclusion. However, there are additional interesting features that you can explore later. For the next tutorial click [here](#Custom-simulation). 
