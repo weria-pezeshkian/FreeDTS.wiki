@@ -111,11 +111,12 @@ echo "flat.q 2" > top.top
 The number in front of the file gives an id to the entire mesh (the value is not important but needs to be unique if multiple files are included). To run a simulation, an input file (with dts extension) is required to define the simulation parameters (see below box and the input file format section). 
 ```
 Integrator_Type          = MC_Simulation
-Set_Steps                = 1 20000
+Set_Steps                = 1 50000
 Temperature              = 1 0
 Kappa                    = 10 0 0
 VertexArea               = 0 0 0 0
-TotalAreaCoupling        = No HarmonicPotential 1000 0.34
+Dynamic_Box              =  IsotropicFrameTensionOpenMP  5 1 XY
+TotalAreaCoupling        = HarmonicPotential 0 0.34
 ;output managment
 VisualizationFormat      = VTUFileFormat VTU_F 1000
 NonbinaryTrajectory      = TSI TrajTSI 1000
