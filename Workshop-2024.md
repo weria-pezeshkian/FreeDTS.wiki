@@ -8,6 +8,10 @@ If you're new to dynamically triangulated surfaces, especially with FreeDTS, sta
 - Tutorial III: [Proteins](#proteins)
 - Tutorial IV:  [Custom simulation](#custom-simulation)
 
+## Required Software
+For visualisation: preferably **ParaView**, or **VMD**
+
+
 ## Getting Started 
 
 To begin, download the source code, navigate to the `version_2` folder, and compile the executables in one step:
