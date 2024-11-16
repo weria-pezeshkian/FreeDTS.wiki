@@ -187,7 +187,7 @@ Below is an example of defining two inclusion types. The first seven model param
 INCLUSION
 Define 2 Inclusions
 SRotation Type   K    KG  KP  KL  C0    C0P C0L  lambda   lkg   lkn    cn0
-0      Pro1      10   0   0   0   0.4    0   0    
+0      Pro1      10   0   0   0   0.5    0   0    
 0      Pro2      20   0   0   0   -0.4   0   0    
 ```
 ### Step 2: Creating inclusions:
@@ -216,7 +216,7 @@ In this dts file, this will be defined as below. Please note: this section MUST 
 Inclusion-Inclusion-Int
 1    1    1   0     2     0.0
 1    2    1   0     0     0.0
-2    2    1   0     2     0.0
+2    2    1   0     0     0.0
 ```
 We also need to include a line to define how to update the inclusions. Although **FreeDTS** uses it default updating schemes, it is always better to include it in the inout file for better control. This can be included as:  
 ```
