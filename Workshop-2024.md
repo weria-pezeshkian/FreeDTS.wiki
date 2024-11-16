@@ -224,7 +224,7 @@ InclusionPoseIntegrator = MetropolisAlgorithmOpenMP   1 1
 ```
 Now, everything is read and you can start the simulation. 
 ```console
-$path/DTS -in input.dts -top top.top 
+$path/DTS -in input.dts -top top.top -e 200000
 ```
 ***
 Due to the limited time available during the workshop, we will consider this section of the tutorial as the conclusion. However, there are additional interesting features that you can explore later. For the next tutorial click [here](#Custom-simulation). 
