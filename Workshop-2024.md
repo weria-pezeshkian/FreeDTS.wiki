@@ -192,7 +192,7 @@ Below is an example of defining two inclusion types. The first seven model param
 INCLUSION
 Define 2 Inclusions
 SRotation Type   K    KG  KP  KL  C0    C0P C0L  lambda   lkg   lkn    cn0
-0      Pro1      10   0   0   0   0.5    0   0    
+0      Pro1      10   0   0   0   0.6    0   0    
 0      Pro2      20   0   0   0   -0.4   0   0    
 ```
 ### Step 2: Creating inclusions:
@@ -201,7 +201,7 @@ The number of the inclusions in a simulation can be defined as below.
 GenerateInclusions
 Selection_Type Random
 TypeID     1     2    
-Density    0.15   0.0  
+Density    0.1   0.0  
 ```
 This will covers 15% of the vertices with inclusions of type 1 (defined in previous section) and 0% of type 2. 
   
