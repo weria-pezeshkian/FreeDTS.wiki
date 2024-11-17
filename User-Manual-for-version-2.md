@@ -244,20 +244,28 @@ DynamicTopology = Three_Edge_Scission 1
 VectorFieldsForceOnVertex = Constant_NematicForce 2 2
 ```
 ### Non equilibrium Commands
-```
-NonequilibriumCommands ExpandEllipsoidalCoreWall 100 0.1 
-```
-```
-NonequilibriumCommands ThinningEllipsoidalShell 100 0.1 
-```
+Nonequilibrium Commands are small functions in **FreeDTS** that accept inputs, and changing specific simulation parameters. Users can include as many Nonequilibrium Commands as desired. Currently, **FreeDTS** has the following list of commands. Each command receives an integer (indicating the frequency, in steps, at which the command is executed) and a value representing the rate of the change. Please note, developing a new Nonequilibrium command is rather easy and straight forward.   
+
+**Changing Beta (1/kT)**
 ```
 NonequilibriumCommands ChangeTemperatureConstantRate 100 0.1 
 ```
+Changing the equilibrium distance of the Harmonic Potential that is defined between two groups. Note, only valid if the `HarmonicPotentialBetweenTwoGroups` is applied (see above).
 ```
 NonequilibriumCommands IncrementHarmonicPotentialBetweenTwoGroups 100 0.1  
 ```
+Changing the targeted volume in `SecondOrder` algorithm for volume coupling. Note, only valid if the `SecondOrder` is applied (see above).
 ```
 NonequilibriumCommands IncrementVolumeCouplingSecondOrder 100 0.1  
+```
+Changing the radius of the corresponding rigid wall (see above).
+
+```
+NonequilibriumCommands ExpandEllipsoidalCoreWall 100 0.1 
+```
+Changing the thickness of the corresponding rigid wall (see above).
+```
+NonequilibriumCommands ThinningEllipsoidalShell 100 0.1 
 ```
 ### Inclusion (proteins and vector fields)
 ```
