@@ -9,8 +9,8 @@ If you're new to dynamically triangulated surfaces, especially with FreeDTS, sta
 - Tutorial IV:  [Custom simulation](#custom-simulation)
 
 ## Required Software
-For visualisation: preferably **ParaView**, or **VMD**
-
+For visualisation: preferably 
+[ParaView](https://www.paraview.org/), or [VMD](https://www.ks.uiuc.edu/Research/vmd/)
 
 ## Getting Started 
 
@@ -26,7 +26,7 @@ This command sequence will generate three executables:
 `DTS`: For running simulations.
 `GEN`: For generating triangulated structures.
 `CNV`: For converting files between formats.
-With these files, you can proceed with the tutorials below. For visualization, **ParaView** or **VMD** is recommended.
+With these files, you can proceed with the tutorials below. 
   
 ## Vesicle 
 
@@ -91,7 +91,7 @@ One can use the **CNV** script to convert the last frame of the above run into a
 ```console
 $path/CNV -in TrajTSI/dts40.tsi -o vesicle.q
 ```
-One of the interesting features of vesicle shapes is the formation of multi-spherical structures. These structures can be obtained by modulating two macroscopic parameters: vesicle volume (representing the effect of osmotic pressure) and membrane curvature. Curvature can be either global or local. To induce local membrane curvature in FreeDTS, you only need to modify the last number in front of `kappa` keyword in the input file.
+One of the interesting features of vesicle shapes is the formation of [multi-spherical](https://doi.org/10.1016/j.cis.2022.102613) structures. These structures can be obtained by modulating two macroscopic parameters: vesicle volume (representing the effect of osmotic pressure) and membrane curvature. Curvature can be either global or local. To induce local membrane curvature in FreeDTS, you only need to modify the last number in front of `kappa` keyword in the input file.
 
 `Kappa = 10 0 0`
 For global curvature, one needs to couple the system to a fixed global curvature algorithm, which is specified as follows in the input file.
@@ -108,6 +108,8 @@ Kappa = 20 0 0
 GlobalCurvatureCoupling  = HarmonicPotential 60 0.3
 VolumeCoupling           = SecondOrder 0 10000 0.7
 ```  
+Rapid changes in macroscopic parameters can drive the system into configurations that take many simulation steps to escape. To avoid this, several non-equilibrium command can be used (See the [manual](https://github.com/weria-pezeshkian/FreeDTS/wiki/User-Manual-for-version-2)
+ for more details). 
 
 
 ## Framed membrane 
@@ -161,8 +163,8 @@ $path/DTS -in input.dts -top top.top -restart dts.res -e 100000
 Due to the limited time available during the workshop, we will consider this section of the tutorial as the conclusion. However, there are additional interesting features that you can explore later. For the next tutorial click [here](#Proteins). 
 ***
 
-
-
+Many features of fluid membranes can be studied using the framed membranes, among which is universal behaviour of membrane undulation spectrum, this can be done by analysing the trajectories in the _TrajTSI_ folder, for some examples see [soft membranes](https://journals.aps.org/pre/abstract/10.1103/PhysRevE.103.L041001) and [membranes with inclusions](https://doi.org/10.1039/C9SM01762C).  One can also study how the ration of projected area with total area changes with bending rigidity and membrane tension. 
+  
 ## Proteins 
 In this tutorial, we will simulate a flat membrane covered by 10% curvature-inducing proteins. In **FreeDTS**, proteins are modeled as _inclusions_. The type and the model parameters of the corresponding inclusion must be defined in the input file (`input.dts`). 
 We build the input parameters for this tutorial using the outputs from the previous tutorial. 
@@ -241,11 +243,6 @@ This is clear from the energy graph that the system has not reached equilibrium
 
 <img width="400" alt="Screenshot 2024-11-16 at 23 56 06" src="https://github.com/user-attachments/assets/1d73c6f1-1b03-48c4-b6c6-eebd5a86c9d5">
 
-
-
-***
-Due to the limited time available during the workshop, we will consider this section of the tutorial as the conclusion. However, there are additional interesting features that you can explore later. For the next tutorial click [here](#Custom-simulation). 
-***
 
 ## Custom simulation 
 This tutorial aims to guide you in modifying the FreeDTS source code to create custom functionality. While the process can be applied to various applications, here we’ll focus on pulling three tubes from different sides of a membrane by applying a force to three user-defined vertices. Given three vertices labeled 1, 2, and 3, we define a force on each vertex (in addition to the bending and all the other forces defined within FreeDTS framework) based on the positions of the other two as follows
