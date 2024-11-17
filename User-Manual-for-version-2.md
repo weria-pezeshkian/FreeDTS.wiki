@@ -2,8 +2,14 @@
 Development of this version commenced in March 2024. The structure of the code differs significantly from Version 1, enabling easier extension and maintenance of the software.
 
 ## Contents
-- [Compiling The Source Code](#Compiling-The-Source-Code)
+- [Compiling and installing FreeDTS](#Compiling-The-Source-Code)
 - [Command line options](#Command-line-options)
+- [How to start a simulation with FreeDTS](#Running-a-Simulation)
+- [Command line options](#Command-line-options)
+- [Input data and file format](#Input-Data-and-File-Format)
+- [Topology File](#Topology-File-Overview)
+- [Generate Script](#Generate-Script)
+- [Convert Script](#Convert-Script)
 
 
 Version 2 of FreeDTS introduces several enhancements and structural improvements over its predecessor. These changes facilitate a more streamlined development process and ensure greater flexibility for future updates. The core features of FreeDTS Version 2 include:  
@@ -44,7 +50,7 @@ Identifier | Type | Default   value | Description
 -restart | string | NO | restart   file name
 -nt | int | 1 | number of the threads to be used for OpenMP. 
 
-## Input File Options and Format
+## Input Data and File Format
 
 The input file must have a `.dts` extension. Below are the most common options specified in this file, though it may also contain additional details such as inclusions and their interactions. Additional options are explained in their respective sections.
 
@@ -169,7 +175,7 @@ $$\Delta E(\Delta V) = -P_0 \left( V_0 \ln \left[1 + \frac{\Delta V}{V_0} \right
 VolumeCoupling = OsmoticPressure gamma P0 
 ```
 ####  total area coupling:
-$$E_A=K/N_T  (A-A_0 )^2$$
+$$E_A=\frac{K}{N_{T}}  (A-A_0 )^2$$
 
 where
 
