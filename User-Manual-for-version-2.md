@@ -7,9 +7,10 @@ Development of this version commenced in March 2024. The structure of the code d
 - [How to start a simulation with FreeDTS](#Running-a-Simulation)
 - [Command line options](#Command-line-options)
 - [Input data and file format](#Input-Data-and-File-Format)
-- [Topology File](#Topology-File-Overview)
-- [Generate Script](#Generate-Script)
-- [Convert Script](#Convert-Script)
+- [Topology file](#Topology-File-Overview)
+- [Index file](#Index-file)
+- [Generate script](#Generate-Script)
+- [Convert script](#Convert-Script)
 
 
 Version 2 of FreeDTS introduces several enhancements and structural improvements over its predecessor. These changes facilitate a more streamlined development process and ensure greater flexibility for future updates. The core features of FreeDTS Version 2 include:  
@@ -201,6 +202,7 @@ External Field On Vector Fields
 ExternalFieldOnVectorFields = ConstantFieldOnVectorFields 20 1  0  0  20 1 1 0
 ```
 ### Boundary conditions 
+FreeDTS also allows the simulation of membranes in confined spaces, where part of the space is excluded. Four types of confined spaces are defined in FreeDTS, such as TwoFlatParallelWall. To apply one of these confinement types, one of the commands below must be added to the input file.
 
 ```
 ;Boundary = TwoFlatParallelWall thickness direction
@@ -370,6 +372,15 @@ The `.q` format files are another way to represent triangulated surfaces in Free
 253   33    109     44
 254   53     69     47
 ```
+## Index file
+An example of index file as follows.
+```
+Group1  1
+673
+Group2  1967
+0   1   2   3   4   5   6   7   8   9   10   11
+```
+The first string is the group name and the second is number of the vertices within the group.
 
 ## Generate Script
 
