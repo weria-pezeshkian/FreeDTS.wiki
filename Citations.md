@@ -8,3 +8,7 @@
   [Fluctuations and conformational stability of a membrane patch with curvature-inducing inclusions](https://doi.org/10.1039/C9SM01889F)  
   *Soft Matter*, **15**, 9974–9981 (2019)
 
+- **Pezeshkian, W. & Ipsen, J.**  
+Mesoscale simulation of biomembranes with FreeDTS (version FreeDTS2023). 
+Zenodo https://doi.org/10.5281/zenodo.10397542 (2023).
+
