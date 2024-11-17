@@ -40,7 +40,7 @@ $path/CNV -in tetra.q -o conf.vtu
 ```
 or
 ```console
-$path/CNV -in tetra.q -o conf.vmd
+$path/CNV -in tetra.q -o conf.gro
 ```
 <img src="https://github.com/user-attachments/assets/a58f0978-6485-4894-b67f-086f53f806ed" alt="image" width="300"/>
 
