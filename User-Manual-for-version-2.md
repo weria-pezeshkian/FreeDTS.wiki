@@ -175,7 +175,8 @@ $$\Delta E(\Delta V) = -P_0 \left( V_0 \ln \left[1 + \frac{\Delta V}{V_0} \right
 VolumeCoupling = OsmoticPressure gamma P0 
 ```
 ####  total area coupling:
-$$E_A=\frac{K}{N_{T}}  (A-A_0 )^2$$
+The system energy will be coupled to a function as below:
+$$E_A= \frac{K}{2} \times N_{T}\times (\frac{A}{A_0}-1)^2$$
 
 where
 
@@ -185,12 +186,13 @@ TotalAreaCoupling = HarmonicPotential K gamma
 ```
 #### global curvature coupling:
 This will couple the system energy to a function as 
-$$E_s=k_r/2A (M-m_0 A)^2$$
+$$E_s= \frac{k_r}{2A}(M-m_0 A)^2$$
 ```
 GlobalCurvatureCoupling = HarmonicPotential K C_g0
 ```
 
 ### Force between two groups 
+A harmonic potential will be inserted on two groups. Each group consist of a list of vertices that it should be defined in an index file.  
 ```
 ConstraintBetweenGroups = HarmonicPotentialBetweenTwoGroups 100 10 G1 G2 0 0 1 
 ```
@@ -199,6 +201,20 @@ External Field On Vector Fields
 ExternalFieldOnVectorFields = ConstantFieldOnVectorFields 20 1  0  0  20 1 1 0
 ```
 ### Boundary conditions 
+
+```
+;Boundary = TwoFlatParallelWall thickness direction
+Boundary = TwoFlatParallelWall 2 Z
+```
+```
+;Boundary = EllipsoidalShell thickness R a b c
+Boundary = EllipsoidalShell 2 10 1 1 1
+```
+```
+;Boundary = EllipsoidalCore R a b c
+Boundary = EllipsoidalCore 10 1 1 1
+```
+
 ### Output management
 ```
 VisualizationFormat = VTUFileFormat VTU_F 100
