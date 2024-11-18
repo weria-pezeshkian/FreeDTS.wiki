@@ -205,7 +205,7 @@ Selection_Type Random
 TypeID     1     2    
 Density    0.1   0.0  
 ```
-This will covers 15% of the vertices with inclusions of type 1 (defined in previous section) and 0% of type 2. 
+This will covers 10% of the vertices with inclusions of type 1 (defined in previous section) and 0% of type 2. 
   
 ***
 Please Note: A simulation can be started using a _restart_ file (a binary file with `*.res` extension) or a _tsi_ file (a text file with `*.tsi` extension). In this case, the section of the input file will be ignored by **FreeDTS** as both files contains information about inclusions and FreeDTS uses the amount of inclusions defined in these files.   
@@ -225,7 +225,7 @@ Inclusion-Inclusion-Int
 1    2    1   0     0     0.0
 2    2    1   0     0     0.0
 ```
-We also need to include a line to define how to update the inclusions. Although **FreeDTS** uses it default updating schemes, it is always better to include it in the inout file for better control. This can be included as:  
+We also need to include a line to define how to update the inclusions. Although **FreeDTS** uses it default updating schemes, it is always better to include it in the input file for better control. This can be included as:  
 ```
 InclusionPoseIntegrator = MetropolisAlgorithmOpenMP   1 1
 ```
@@ -249,7 +249,7 @@ This tutorial aims to guide you in modifying the FreeDTS source code to create c
 
 <img width="380" alt="Screenshot 2024-11-15 at 14 10 05" src="https://github.com/user-attachments/assets/5e6676ad-0538-4170-8f1e-8cc45cc0197e">
 
-This will cause the vertices to repel one another, where $$K$$ will determines the strength of the force. 
+This will cause the vertices to repel one another, where $$K$$ will determine the strength of the force. 
 
 To achieve this, we need to modify the source code by updating the UserDefinedForceonVertices class, which is declared in the `UserDefinedForceonVertices.h` file and implemented in the `UserDefinedForceonVertices.cpp` file. Specifically, we will modify and complete the public function `void Initialize();` and the private function `CalculateForce(vertex *pv);`. 
 
@@ -262,7 +262,7 @@ void UserDefinedForceonVertices::Initialize(){
     m_pallV = m_pState->GetMesh()->GetActiveV();
 }
 ```
-`m_Inputs` is a member variable of type string that contain all the inputs given to this class through the input file (`input.dts`). We first convert `m_Inputs` to a vector of string and store to be used for data initialization. `m_pallV` is a vector of vertex pointers that contains all vertices. Our aim was to provide 3 vertices and a force constant and apply the repulsive force in equation 1 to these vertices. Therefore, we need to define 3 member variables of type vertex* and a member variable of type double for fast access. These member vraiables can be decleared as below in the `UserDefinedForceonVertices.h`   
+`m_Inputs` is a member variable of type string that contains all the inputs given to this class through the input file (`input.dts`). We first convert `m_Inputs` to a vector of string and store it to be used for data initialization. `m_pallV` is a vector of vertex pointers that contains all vertices. Our aim was to provide 3 vertices and a force constant and apply the repulsive force in equation 1 to these vertices. Therefore, we need to define 3 member variables of type vertex* and a member variable of type double for fast access. These member variables can be decleared as below in the `UserDefinedForceonVertices.h`   
 
 `m_Inputs` is a member variable of type string that contains all the inputs provided to this class through the input file (`input.dts`). First, we convert `m_Inputs` into a vector of strings and store it for use in data initialization. `m_pallV` is a vector of vertex pointers that contains all vertices.
 
@@ -311,7 +311,7 @@ Vec3D UserDefinedForceonVertices::CalculateForce(vertex *pv) {
 ```
 The `if` condition ensures that the given vertex is one of the selected vertices; otherwise, the force acting on it will be zero. Next, we calculate the distance differences with three vertices. This is because we do not know which of the `m_pVi` vertices corresponds to `pv`. Therefore, we calculate the distances for all three vertices. However, the self-distance will be zero and will not contribute to the total force.
 
-Now that the both function are completed, close the files and compile `UserDefinedForceonVertices` class first to make sure there is no error. 
+Now that both functions are completed, close the files and compile the `UserDefinedForceonVertices` class first to make sure there is no error. 
 ```console
 g++ -c -O3 -std=c++11 UserDefinedForceonVertices.cpp
 ```
