@@ -146,7 +146,7 @@ $path/DTS -in input.dts -top top.top
 ```
 The resulting snapshots will be something as below
 
-<img width="630" alt="Screenshot 2024-11-16 at 12 03 16" src="https://github.com/user-attachments/assets/18d297d0-4adc-48ef-a48f-190c2d58e130">
+<img width="630" alt="Screenshot 2024-11-19 at 11 28 01" src="https://github.com/user-attachments/assets/2ab93e99-80f0-40d9-9beb-e7a6efad043d">
 
 Next increase the frame tension to 3 $[kT/d^2]$ and restart the simulation. For this you need to change the frame tension coupling line 
 ```
