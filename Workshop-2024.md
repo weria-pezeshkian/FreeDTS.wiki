@@ -261,9 +261,7 @@ void UserDefinedForceonVertices::Initialize(){
     std::vector<std::string> data = Nfunction::Split(m_Inputs);
     m_pallV = m_pState->GetMesh()->GetActiveV();
 }
-```
-`m_Inputs` is a member variable of type string that contains all the inputs given to this class through the input file (`input.dts`). We first convert `m_Inputs` to a vector of string and store it to be used for data initialization. `m_pallV` is a vector of vertex pointers that contains all vertices. Our aim was to provide 3 vertices and a force constant and apply the repulsive force in equation 1 to these vertices. Therefore, we need to define 3 member variables of type vertex* and a member variable of type double for fast access. These member variables can be decleared as below in the `UserDefinedForceonVertices.h`   
-
+```  
 `m_Inputs` is a member variable of type string that contains all the inputs provided to this class through the input file (`input.dts`). First, we convert `m_Inputs` into a vector of strings and store it for use in data initialization. `m_pallV` is a vector of vertex pointers that contains all vertices.
 
 Our objective is to specify three vertices and a force constant, then apply the repulsive force described in equation (1) to these vertices. To achieve this, we need to define three member variables of type `vertex*` and one member variable of type `double` for fast access in the `CalculateForce(vertex *pv);` function. These member variables can be declared as shown below in the UserDefinedForceonVertices.h file:
