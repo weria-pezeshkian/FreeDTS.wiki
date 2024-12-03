@@ -212,6 +212,10 @@ Please Note: A simulation can be started using a _restart_ file (a binary file w
 ***
 
 ### Step 3: Defining inclusion interactions
+We need to include a line to define how to update the inclusions. Although **FreeDTS** uses its default updating schemes, it is always better to include it in the input file for better control. This can be included as:  
+```
+InclusionPoseIntegrator = MetropolisAlgorithmOpenMP   1 1
+```
 Inclusion-inclusion interactions are also defined in the input file. For interaction type 1  $$E_{ij}?-A+B\cos(N\Theta)$$, it will be as:
 
 ```
@@ -224,10 +228,6 @@ Inclusion-Inclusion-Int
 1    1    1   0     2     0.0
 1    2    1   0     0     0.0
 2    2    1   0     0     0.0
-```
-We also need to include a line to define how to update the inclusions. Although **FreeDTS** uses its default updating schemes, it is always better to include it in the input file for better control. This can be included as:  
-```
-InclusionPoseIntegrator = MetropolisAlgorithmOpenMP   1 1
 ```
 Now, everything is read and you can start the simulation. 
 ```console
