@@ -205,7 +205,7 @@ Selection_Type Random
 TypeID     1     2    
 Density    0.1   0.0  
 ```
-This will covers 10% of the vertices with inclusions of type 1 (defined in previous section) and 0% of type 2. 
+This will cover 10% of the vertices with inclusions of type 1 (defined in previous section) and 0% of type 2. 
   
 ***
 Please Note: A simulation can be started using a _restart_ file (a binary file with `*.res` extension) or a _tsi_ file (a text file with `*.tsi` extension). In this case, the section of the input file will be ignored by **FreeDTS** as both files contains information about inclusions and FreeDTS uses the amount of inclusions defined in these files.   
@@ -225,7 +225,7 @@ Inclusion-Inclusion-Int
 1    2    1   0     0     0.0
 2    2    1   0     0     0.0
 ```
-We also need to include a line to define how to update the inclusions. Although **FreeDTS** uses it default updating schemes, it is always better to include it in the input file for better control. This can be included as:  
+We also need to include a line to define how to update the inclusions. Although **FreeDTS** uses its default updating schemes, it is always better to include it in the input file for better control. This can be included as:  
 ```
 InclusionPoseIntegrator = MetropolisAlgorithmOpenMP   1 1
 ```
@@ -237,7 +237,7 @@ The run may take a long time, depending on your computer. However, one should ob
 
 <img width="730" alt="Screenshot 2024-11-16 at 23 48 28" src="https://github.com/user-attachments/assets/d1c82f4b-d8cd-4937-9223-4be0c0448005">
 
-This is clear from the energy graph that the system has not reached equilibrium 
+Considering the energy graph it is clear that the system has not reached equilibrium. 
 
 <img width="400" alt="Screenshot 2024-11-16 at 23 55 57" src="https://github.com/user-attachments/assets/a8ae48d6-6980-4ff8-95ad-d3ae2cfdd7bd">
 
