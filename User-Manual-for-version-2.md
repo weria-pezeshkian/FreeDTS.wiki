@@ -15,7 +15,7 @@ Version 2 of FreeDTS introduces several enhancements and structural improvements
 - [Compiling and installing FreeDTS](#Compiling-The-Source-Code)
 - [How to start a simulation with FreeDTS](#Running-a-Simulation)
 - [Command line options](#Command-line-options)
-- [Input data and file format](#Input-Data-and-File-Format)
+- [dts file and input parameters and options](#dts-file-and-input-parameters-and-options)
 - [Topology file](#Topology-File-Overview)
 - [Index file](#Index-file)
 - [Generate script](#Generate-Script)
@@ -55,7 +55,7 @@ Identifier | Type | Default   value | Description
 -restart | string | NO | restart   file name
 -nt | int | 1/all | number of the threads to be used for OpenMP (all when compiling with openmp). 
 
-## Input Data and File Format
+## dts file and input parameters and options
 
 The input file must have a `.dts` extension. Below are the most common options specified in this file, though it may also contain additional details such as inclusions and their interactions. Additional options are explained in their respective sections.
 
