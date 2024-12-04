@@ -54,7 +54,7 @@ Identifier | Type | Default   value | Description
 -defout | string | output | A   general string for label a specific run
 -ndx | string | Index.inx | Index   file name
 -restart | string | NO | restart   file name
--nt | int | 1 | number of the threads to be used for OpenMP. 
+-nt | int | 1/all | number of the threads to be used for OpenMP (all when compiling with openmp). 
 
 ## Input Data and File Format
 
