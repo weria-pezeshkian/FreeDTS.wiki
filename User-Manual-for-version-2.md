@@ -13,7 +13,6 @@ Version 2 of FreeDTS introduces several enhancements and structural improvements
 
 ## Contents
 - [Compiling and installing FreeDTS](#Compiling-The-Source-Code)
-- [Command line options](#Command-line-options)
 - [How to start a simulation with FreeDTS](#Running-a-Simulation)
 - [Command line options](#Command-line-options)
 - [Input data and file format](#Input-Data-and-File-Format)
