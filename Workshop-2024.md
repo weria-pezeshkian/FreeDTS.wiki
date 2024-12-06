@@ -19,6 +19,9 @@ To begin, download the source code, navigate to the `version_2` folder, and comp
 ```bash
 git clone git@github.com:weria-pezeshkian/FreeDTS.git
 cd FreeDTS/version_2
+```
+If you are on ** Ubuntu*, you may change the `c++` compiler from `g++-14` to `g++ ` in the `compile.sh` file. 
+```
 ./compile.sh
 ```
 This command sequence will generate three executables:
