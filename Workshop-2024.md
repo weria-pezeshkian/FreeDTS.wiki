@@ -20,7 +20,7 @@ To begin, download the source code, navigate to the `version_2` folder, and comp
 git clone git@github.com:weria-pezeshkian/FreeDTS.git
 cd FreeDTS/version_2
 ```
-If you are on ** Ubuntu*, you may change the `c++` compiler from `g++-14` to `g++ ` in the `compile.sh` file. 
+Note: Ensure that your `C++` compiler supports **OpenMP** (it can be adjusted in the `compile.sh` file). By default, it is set to `g++-14`, which works well on **macOS**. For **Ubuntu**, the default `g++` compiler may suffice if `g++-14` is not available. 
 ```
 ./compile.sh
 ```
