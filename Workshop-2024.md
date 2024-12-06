@@ -10,7 +10,7 @@ If you're new to dynamically triangulated surfaces, especially with FreeDTS, sta
 
 ## Required Software
 For visualisation: preferably 
-[ParaView](https://www.paraview.org/), or [VMD](https://www.ks.uiuc.edu/Research/vmd/)
+[ParaView](https://www.paraview.org/), or [VMD](https://www.ks.uiuc.edu/Research/vmd/) and C++` compiler supporting **OpenMP**. 
 
 ## Getting Started 
 
