@@ -242,6 +242,10 @@ DynamicTopology = Three_Edge_Scission 1
 ```
 VectorFieldsForceOnVertex = Constant_NematicForce 2 2
 ```
+### Additional forces
+```
+BondedPotentialBetweenVertices = HarmonicBondsList filename
+```
 ### Non equilibrium Commands
 Nonequilibrium Commands are small functions in **FreeDTS** that accept inputs, and changing specific simulation parameters. Users can include as many Nonequilibrium Commands as desired. Currently, **FreeDTS** has the following list of commands. Each command receives an integer (indicating the frequency, in steps, at which the command is executed) and a value representing the rate of the change. Please note, developing a new Nonequilibrium command is rather easy and straight forward.   
 
