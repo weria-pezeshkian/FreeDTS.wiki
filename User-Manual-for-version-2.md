@@ -246,6 +246,11 @@ VectorFieldsForceOnVertex = Constant_NematicForce 2 2
 ```
 BondedPotentialBetweenVertices = HarmonicBondsList filename
 ```
+### Substrate Adhesion 
+```
+;VertexAdhesionToSubstrate = SphericalSubstrate epsilon  R  CX CY CZ
+VertexAdhesionToSubstrate = SphericalSubstrate 3  10  5 5 20
+```
 ### Non equilibrium Commands
 Nonequilibrium Commands are small functions in **FreeDTS** that accept inputs, and changing specific simulation parameters. Users can include as many Nonequilibrium Commands as desired. Currently, **FreeDTS** has the following list of commands. Each command receives an integer (indicating the frequency, in steps, at which the command is executed) and a value representing the rate of the change. Please note, developing a new Nonequilibrium command is rather easy and straight forward.   
 
@@ -271,6 +276,10 @@ NonequilibriumCommands ExpandEllipsoidalCoreWall 100 0.1
 - Changing the thickness of the corresponding rigid wall (see above).
 ```
 NonequilibriumCommands ThinningEllipsoidalShell 100 0.1 
+```
+- Changing the substrate position.
+```
+NonequilibriumCommands IncrementSphericalSubstrateCenter 100 0.1 0 0 1
 ```
 ### Inclusion (proteins and vector fields)
 ```
