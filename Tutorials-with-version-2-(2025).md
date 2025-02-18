@@ -1,6 +1,6 @@
 # Tutorials with version 2 (2025)
 
-
+```
 Integrator_Type = MC_Simulation
  Min_Max_Lenghts = 1 3
  MinfaceAngle = -0.5
@@ -22,3 +22,4 @@ ConstraintBetweenGroups = HarmonicPotentialBetweenTwoGroups 100 100 Group2 Group
 VisualizationFormat = VTUFileFormat VTU_F 10000
 NonbinaryTrajectory = TSI TrajTSI 10000
 Restart_Period = 2000
+```
