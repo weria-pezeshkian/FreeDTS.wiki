@@ -7,3 +7,4 @@
 - **Tutorials**
   - [Workshop 2024 with version 2](Workshop-2024)
   - [Tutorials with version 1](Tutorials-with-version-1)
+  - [Tutorials with version 2 (2025)](Tutorials-with-version-1)
