@@ -206,6 +206,11 @@ External Field On Vector Fields
 ```
 ExternalFieldOnVectorFields = ConstantFieldOnVectorFields 20 1  0  0  20 1 1 0
 ```
+
+```
+NonbondedInteractionBetweenVertices = PolarInteractionBetweenEdgesVertices Ep R0 theta0 
+```
+
 ### Boundary conditions 
 FreeDTS also allows the simulation of membranes in confined spaces, where part of the space is excluded. Four types of confined spaces are defined in FreeDTS, such as TwoFlatParallelWall. To apply one of these confinement types, one of the commands below must be added to the input file.
 
