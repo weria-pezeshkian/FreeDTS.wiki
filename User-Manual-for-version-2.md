@@ -244,6 +244,10 @@ DynamicTopology = Three_Edge_Scission 1
 ```
  EnergyMethod = FreeDTS1.0_FF
 ```
+For Helfrich Monte Carlo Flexible Fitting (HMFF), only available on version 2.1 and beyond 
+```
+EnergyMethod = FreeDTS1.0_MDFF
+```
 ### Additional forces 
 ```
 VectorFieldsForceOnVertex = Constant_NematicForce 2 2
