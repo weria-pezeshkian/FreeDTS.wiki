@@ -169,7 +169,7 @@ Dynamic_Box =  HarmonicPotential  5 100 10000 XY
 #### volume coupling
 * using polynomial potentials. The energy will be coupled to 
 $$E_V=-ΔPV+K/2 (v-γ)^2$$
-Where $v=V/V_0$  and $V_0=\sqrt{\frac{A^3}{6\sqrt{\pi}}}$
+Where $v=V/V_0$  and $V_0=\frac{A^{3/2}}{6\pi^{1/2}}$
 ```
 VolumeCoupling = SecondOrder delta_p K target_v
 ```
