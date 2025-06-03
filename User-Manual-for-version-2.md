@@ -240,12 +240,12 @@ OpenEdgeEvolution =   EvolutionWithConstantVertex 1 1
 ```
 DynamicTopology = Three_Edge_Scission 1
 ```
-### Energy Calculation method 
-#### Standard FreeDTS energy based on Pezeshkian et al, Nat. Commun; (2024), 
+### Energy Calculation Methods 
+#### 1) Standard FreeDTS energy based on Pezeshkian et al, Nat. Commun; (2024), 
 ```
  EnergyMethod = FreeDTS1.0_FF
 ```
-#### Helfrich Monte Carlo Flexible Fitting (HMFF), see doi: https://doi.org/10.1101/2025.05.24.655915
+#### 2) Helfrich Monte Carlo Flexible Fitting (HMFF), see doi: https://doi.org/10.1101/2025.05.24.655915
 
 > **Note**: Only available in version 2.1 and beyond
 
