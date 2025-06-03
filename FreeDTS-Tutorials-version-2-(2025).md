@@ -1,4 +1,4 @@
-# Tutorials with version 2 
+# Tutorials using FreeDTS version 2 
 Welcome to the FreeDTS Tutorial section of the Advances in Molecular Modeling Workshop 2024! This guide is here to introduce you to FreeDTS Version 2 and show you how to simulate membranes at the mesoscale. In a series of tutorials, you’ll progressively learn to set up, run, and analyze FreeDTS simulations, beginning with basic examples and advancing to more complex scenarios. The final tutorial even covers modifying the FreeDTS source code for custom simulation needs.
 ## List of the tutorials
 If you're new to dynamically triangulated surfaces, especially with FreeDTS, start with the tutorials at the top and work your way down. However, if you're already familiar with the basics and have some coding experience, you may want to begin with the [fourth tutorial](#custom-simulation) or doing the first and jumping to the fourth.
