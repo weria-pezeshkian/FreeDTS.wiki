@@ -382,6 +382,65 @@ private:
 For this tutorial, you need version 2.1. or higher of FreeDTS. 
 This tutorial guides you through performing Helfrich Monte Carlo Flexible Fitting (HMFF), a novel method that incorporates experimental density data into membrane simulations. HMFF enables more accurate and physically consistent modeling of membrane structures by combining theoretical elasticity models with experimental observations.
 
- 
+To demonstrate HMFF, we are going to simulate a planar membrane mesh embedded in a smooth Gaussian potential field. The corresponding data is available here [minimal_example.tar.gz](https://github.com/user-attachments/files/21056200/minimal_example.tar.gz). Start by unpacking the tar archive
 
+```
+tar -xvzf minimal_example.tar.gz
+```
+
+The unpacked directory should be structured like this
+
+```
+minimal_example
+├── input_hmff.dts
+├── map.mrc
+├── run_example.sh
+├── topol.q
+└── topol.top
+```
+
+The mesh topology is a simple planar membrane that was generated using 
+
+```
+GEN -box 30 30 50 -type flat -o topol.q
+```
+
+input_hmff.dts follows the overall structure of a dts file, only distinguished by the use of the energy method ``FreeDTS1.0_MDFF``
+
+```
+EnergyMethod             = FreeDTS1.0_MDFF map.mrc 10 0.0 1 0 0 0.0 0.4 3 0.999
+Integrator_Type          = MC_Simulation
+VertexPositionIntegrator = MetropolisAlgorithm 1 1 0.05
+AlexanderMove            = MetropolisAlgorithm 1
+InclusionPoseIntegrator  = MetropolisAlgorithm   1 1
+VisualizationFormat      = VTUFileFormat VTU_F 100
+NonbinaryTrajectory      = TSI TrajTSI 100
+Kappa                    = 20 0 0
+```
+The `FreeDTS1.0_MDFF` energy method parameters are structured as follows
+
+**Required Parameters:**
+- `path`: Path to MRC file containing EM density map (e.g., `map.mrc`)
+- `xi`: Force scaling factor, typical range 1.0-50.0 (e.g., `10`)
+- `theta_thr`: Threshold value to exclude solvent contribution, typically 0.0 (e.g., `0.0`)
+- `scaling`: Mesh scaling factor for distance/voxel conversion (e.g., `1`)
+- `offset`: Grid offset as single value or comma-separated x,y,z coordinates (e.g., `0`)
+
+**Optional Parameters:**
+- `inversion`: Invert density contrast (0=false, 1=true, default: 1) (e.g., `0`)
+- `step_size`: Step size along gradient (default: 0.0) (e.g., `0.0`)
+- `padding_factor`: Scaling factor for boundary padding (default: 0.4) (e.g., `0.4`)
+- `kernel_size`: Gradient kernel size, must be odd (default: 3) (e.g., `3`)
+- `data_percentile`: theta_max determined as percentile of data, range 0.0-1.0 (default: 0.999) (e.g., `0.999`)
+
+The simulation can be run using
+
+```
+DTS -in input_hmff.dts -top topol.top -seed 76532 -e 100000 -nt 8
+```
+where ``-e 100000`` specifies 100,000 simulation steps and ``-nt 8`` uses 8 threads.
+
+The output of the simulation is illustrated below. Panel **a** shows the simulated mesh in a Gaussian density field, represented as a grayscale gradient from white=low density to black=high density projected to the back plane of the box. The simulation result is shown for  0, 30, and 100 thousand steps. Throughout the simulation, the membrane progressively deforms upward following the density gradient while maintaining its physical membrane properties through the Helfrich energy term. The importance of the experimental data can be modulated through the coupling constant $\xi$ as shown in panel **b**. Increasing $\xi$ led to faster convergence toward the highest-density regions, while values approaching zero resulted in essentially stationary membranes. For $\xi \to \infty$ the simulation is entirely driven by the data, whereas $\xi \to 0$ recapitulates the Helfrich model.
+
+![concept](https://github.com/user-attachments/assets/2af1b0d3-a9d8-40aa-a9bb-3f69135428e6)
 
