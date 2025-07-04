@@ -410,13 +410,14 @@ input_hmff.dts follows the overall structure of a dts file, only distinguished b
 ```
 EnergyMethod             = FreeDTS1.0_MDFF map.mrc 10 0.0 1 0 0 0.0 0.4 3 0.999
 Integrator_Type          = MC_Simulation
-VertexPositionIntegrator = MetropolisAlgorithm 1 1 0.05
-AlexanderMove            = MetropolisAlgorithm 1
+VertexPositionIntegrator = MetropolisAlgorithmOpenMP 1 1 0.05
+AlexanderMove            = MetropolisAlgorithmOpenMP 1
 InclusionPoseIntegrator  = MetropolisAlgorithm   1 1
 VisualizationFormat      = VTUFileFormat VTU_F 100
 NonbinaryTrajectory      = TSI TrajTSI 100
 Kappa                    = 20 0 0
 ```
+
 The `FreeDTS1.0_MDFF` energy method parameters are structured as follows
 
 **Required Parameters:**
