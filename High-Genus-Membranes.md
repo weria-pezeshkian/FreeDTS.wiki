@@ -1,6 +1,10 @@
 # High Genus Membranes
 ## Introduction
-Here we describe what this page is about, reference the manuscript with the detailed results and list the following chapters. How to visualize with paraview?
+On this page we provide detailed tutorials for simulating High Genus Membranes with FreeDTS, specifically to reproduce results to understand the bimodal mechanical response of membrane necks (Geiger and Pezeshkian, 2025).
+We will guide you through setting up a high-genus system as whole stomatocytic vesicle and in periodic boundary conditions (PBC) ([Part1] #Part1)
+
+
+
 - files to upload: theory files
 ## Part1: Preparing High Genus Systems
 For whole stomatocytes and in PBC: how to get the relaxed topologies
