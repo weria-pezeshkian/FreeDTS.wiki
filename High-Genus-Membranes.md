@@ -179,7 +179,15 @@ You can also find this file [here](https://github.com/weria-pezeshkian/FreeDTS/t
 ```console
 $path/DTS -in input_G20_wPro.dts -top G20Stomatocyte_NoPro.q
 ```
-After checking that your system has been well equilibrated, you can rename the last .tsi output to "G20Stomatocyte_wPro.tsi" (or get it [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes)) and use it to follow Part 2.1 - and see how proteins impact the behaviour of membrane necks under internal pressure in the stomatocyte.
+After checking that your system has been well equilibrated, you can rename the last .tsi output to "G20Stomatocyte_wPro.tsi" (or get it [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes)) and use it to follow Part 2.1 - and see how proteins impact the behaviour of membrane necks under internal pressure in the stomatocyte. Remember to add the information about the proteins (inclusions) to the input file(s) given in Part 2.1., i.e. add the following lines:
+```
+INCLUSION
+Define 2 Inclusions
+SRotation Type   K    KG  KP  KL  C0    C0P C0L  lambda   lkg   lkn    cn0
+0      Pro1      10   0   10   5   0.0    1   -1
+Inclusion-Inclusion-Int
+1    1       1  2   0.0     0.0
+```
 
 
 Files to upload: 
@@ -190,9 +198,43 @@ Files to upload:
 - figures for illustration/ what results should look like
 
 ## Part3
-Lateral tension in PBC: Two-state response of one neck to stretching
-### Part 3.1: Frame tension simulations
-How to set up these simulations. Files to upload:
+### Lateral tension in PBC: Two-state response of one neck to stretching
+We now want to investigate the behvaiour of one membrane neck in periodic boundary conditions under lateral tension to isolate the neck response. While in Part2 (whole stomatocyte) this tension was indirectly achieved through an internal pressure increase, we can now directly apply a frame tension on the simulation box in XY directions. 
+### Part 3.1: Frame tension simulations, Simple Membrane System
+We continue with our output of Part1.2. You can copy the last .tsi file and rename it to "G1_PBC_NoPro.tsi" (or get this file [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes)), indicating that this is a pure membrane system without proteins. We will consider protein addition in Part 3.2. below. 
+
+To induce a frame tension on the membrane, e.g. $\tau=2.5 \frac{kT}{l_DTS}$, your input file needs to be setup as below (you can ofcourse vary the value of $\tau$, and we encourage to explore the neck behaviour for a whole range of values). 
+``` 
+Integrator_Type = MC_Simulation
+Min_Max_Lenghts = 1 3
+MinfaceAngle = -0.5
+Temperature = 1 0
+Box_Centering_F = 0
+Set_Steps = 1 4000000
+EnergyMethod = FreeDTS1.0_FF
+Kappa = 10  0 0
+Edge_Parameters = 5 0 0
+VertexArea = 0 0.7 0 0
+TimeSeriesData_Period = 100
+VertexPositionIntegrator = MetropolisAlgorithmOpenMP 1 1 0.05
+AlexanderMove = MetropolisAlgorithmOpenMP 1
+Dynamic_Box = IsotropicFrameTensionOpenMP  1 2.5 XY
+VisualizationFormat = VTUFileFormat VTU_F 2000
+NonbinaryTrajectory = TSI TrajTSI 2000
+Restart_Period = 1000
+``` 
+You can also find this file [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes) as "input_tensionPBC_noPro.dts". You can now start the simulation(s):
+```console
+$path/DTS -in input_tensionPBC_noPro.dts -top G1_PBC_NoPro.tsi
+``` 
+
+You will find that the neck size behaves differently below and above a certain threshold tension (constricting vs. dilating). If you are close to that tension, your simulation may get stuck in local minima and you might see none of your simulations dilating, even though you are above the threshold. Hence, for these systems it is helpful to set up a large amount of replica for each tension, e.g. 20 or more, to make sure you actually do or don't see dilation at that tension.
+
+
+
+
+
+Files to upload:
 - gen1 relaxed, input etc
 - set up of an array of simulations
 - maybe last TSI&VTU of all relevant tensions?
