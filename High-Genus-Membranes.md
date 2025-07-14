@@ -5,7 +5,8 @@ We will guide you through setting up a high-genus system as whole stomatocytic v
 Lastly, you may have a look at further options to explore such systems in [Part4](#part4) and we provide you with initial files to start all kinds of simulations or skip steps [here.](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes) 
 
 ## Part1
-Preparing High Genus Systems
+###Preparing High Genus Systems
+### Part1.1: High Genus Stomatocytes
 To simulate a high genus whole vesicle system we need to chose a genus>17 so that will adopt a stomatocytic shape naturally. We use "Stomatocyte" as a general term here, not only referring to a genus=0 shape as in red blood cells (typical use) but also to shapes like the one of the nuclear envelope, which has a high-genus surface that can be described as two quasi-spherical membranes connected by multiple membrane necks.
 To setup such system we use the GEN property of FreeDTS to create a closed cuboid surface with 21 necks (genus=20) with the command:
 ```console
@@ -13,24 +14,29 @@ $path/GEN -box 100 100 100 -type high_gen -g 21 -N 30 -o gen20.q
 ``` 
 We now need to relax and equilibrate this membrane mesh. To do so we need an input file defining the paramemeters for the simulation. It should contain:
 ``` 
-Integrator_Type = MC_Simulation\n\
-Min_Max_Lenghts = 1 3\n\
-MinfaceAngle = -0.5\n\
-Temperature = 1 0\n\
-Box_Centering_F = 0\n\
-Set_Steps = 1 20000000\n\
-EnergyMethod = FreeDTS1.0_FF\n\
-Kappa = 10  0 0\n\
-Edge_Parameters = 5 0 0\n\
-VertexArea = 0 0.7 0 0\n\
-TimeSeriesData_Period = 100\n\
-VertexPositionIntegrator = MetropolisAlgorithmOpenMP 1 1 0.05\n\
-VolumeCoupling = SecondOrder 0  0.0  0.0\n\
-AlexanderMove = MetropolisAlgorithmOpenMP 1\n\
-VisualizationFormat = VTUFileFormat VTU_F 2000\n\
-NonbinaryTrajectory = TSI TrajTSI 2000\n\
+Integrator_Type = MC_Simulation
+Min_Max_Lenghts = 1 3
+MinfaceAngle = -0.5
+Temperature = 1 0
+Box_Centering_F = 0
+Set_Steps = 1 20000000
+EnergyMethod = FreeDTS1.0_FF
+Kappa = 10  0 0
+Edge_Parameters = 5 0 0
+VertexArea = 0 0.7 0 0
+TimeSeriesData_Period = 100
+VertexPositionIntegrator = MetropolisAlgorithmOpenMP 1 1 0.05
+VolumeCoupling = SecondOrder 0  0.0  0.0
+AlexanderMove = MetropolisAlgorithmOpenMP 1
+VisualizationFormat = VTUFileFormat VTU_F 2000
+NonbinaryTrajectory = TSI TrajTSI 2000
 Restart_Period = 1000
 ``` 
+You can also find this file [here.](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes) as "input_relaxG20.dts". As you can see we do not need to use a volume constraint here (we have set the coupling constant to 0). Please check your energy output files dts-en.xvg to see whether your system has equilibrated within the 20.000.000 steps or whether a longer simulation is needed. You should see be able to see the following development of your system:
+INCLUDE IMAGE OF DEVELOPMENT from SI
+The last simulation output provides you with a genus-20-stomatocyte with which you can proceed in [Part2](#part2).
+
+
 whole stomatocytes and in PBC: how to get the relaxed topologies
 ## Part2
 Core bead simulations: Stomatocyte necks under internal pressure
