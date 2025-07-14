@@ -143,13 +143,52 @@ To do so, follow these steps:
 ```console
 $path/CNV -in G20Stomatocyte_NoPro.tsi -o G20Stomatocyte_NoPro.q 
 ```
-2. Run a simulation with 10% curvature preferring proteins with $C_{0,P}=\frac{1}{l_{DTS}},C_{0,L}=\frac{-1}{l_{DTS}}$ and local impact on the bending rigidity of $\kappa_P=10 kT, \kappa_L=5 kT$, to let them assemble in the necks. 
- How to add proteins. How to analyze neck diameters and membrane distance. Files to upload: 
+2. Run a simulation with 10% curvature preferring proteins with $C_{0,P}=\frac{1}{l_{DTS}},C_{0,L}=\frac{-1}{l_{DTS}}$ and local impact on the bending rigidity of $\kappa_P=10 kT, \kappa_L=5 kT$, to let them assemble in the necks. The input file should contain:
+```
+Integrator_Type = MC_Simulation
+Min_Max_Lenghts = 1 3
+MinfaceAngle = -0.5
+Temperature = 1 0
+Box_Centering_F = 0
+Set_Steps = 1 3000000
+EnergyMethod = FreeDTS1.0_FF
+Kappa = 10  0 0
+Edge_Parameters = 5 0 0
+VertexArea = 0 0.7 0 0
+TimeSeriesData_Period = 100
+VertexPositionIntegrator = MetropolisAlgorithmOpenMP 1 1 0.05
+VolumeCoupling = SecondOrder 0  0.0  0.0
+TotalAreaCoupling = HarmonicPotential 1000 0.37
+AlexanderMove = MetropolisAlgorithmOpenMP 1
+VisualizationFormat = VTUFileFormat VTU_F 1000
+NonbinaryTrajectory = TSI TrajTSI 1000
+Restart_Period = 1000
+INCLUSION
+GenerateInclusions
+Selection_Type Random
+TypeID     1     2    
+Density    0.1   0.0 
+Define 2 Inclusions
+SRotation Type   K    KG  KP  KL  C0    C0P C0L  lambda   lkg   lkn    cn0
+0      Pro1      10   0   10   5   0.0    1   -1
+Inclusion-Inclusion-Int
+1    1       1  2   0.0     0.0
+```
+
+You can also find this file [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes) as "input_G20_wPro.dts". You can now start the simulation:
+```console
+$path/DTS -in input_G20_wPro.dts -top G20Stomatocyte_NoPro.q
+```
+After checking that your system has been well equilibrated, you can rename the last .tsi output to "G20Stomatocyte_wPro.tsi" (or get it [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes)) and use it to follow Part 2.1 - and see how proteins impact the behaviour of membrane necks under internal pressure in the stomatocyte.
+
+
+Files to upload: 
 - gen 20 relaxed, input etc
 - frames for constant core bead simulations
 - maybe: the sets of each 50 frames for analysis of diameters? Or is this too much data?
 - jupyter notebooks for diameter analysis
 - figures for illustration/ what results should look like
+
 ## Part3
 Lateral tension in PBC: Two-state response of one neck to stretching
 ### Part 3.1: Frame tension simulations
