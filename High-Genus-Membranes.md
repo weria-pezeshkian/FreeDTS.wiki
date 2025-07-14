@@ -203,7 +203,7 @@ We now want to investigate the behvaiour of one membrane neck in periodic bounda
 ### Part 3.1: Frame tension simulations, Simple Membrane System
 We continue with our output of Part1.2. You can copy the last .tsi file and rename it to "G1_PBC_NoPro.tsi" (or get this file [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes)), indicating that this is a pure membrane system without proteins. We will consider protein addition in Part 3.2. below. 
 
-To induce a frame tension on the membrane, e.g. $\tau=2.5 \frac{kT}{l_DTS}$, your input file needs to be setup as below (you can ofcourse vary the value of $\tau$, and we encourage to explore the neck behaviour for a whole range of values). 
+To induce a frame tension on the membrane, e.g. $\tau=1.5 \frac{kT}{l_{DTS}}$, your input file needs to be setup as below (you can ofcourse vary the value of $\tau$, and we encourage to explore the neck behaviour for a range of values). 
 ``` 
 Integrator_Type = MC_Simulation
 Min_Max_Lenghts = 1 3
@@ -218,7 +218,7 @@ VertexArea = 0 0.7 0 0
 TimeSeriesData_Period = 100
 VertexPositionIntegrator = MetropolisAlgorithmOpenMP 1 1 0.05
 AlexanderMove = MetropolisAlgorithmOpenMP 1
-Dynamic_Box = IsotropicFrameTensionOpenMP  1 2.5 XY
+Dynamic_Box = IsotropicFrameTensionOpenMP  1 1.5 XY
 VisualizationFormat = VTUFileFormat VTU_F 2000
 NonbinaryTrajectory = TSI TrajTSI 2000
 Restart_Period = 1000
@@ -230,8 +230,58 @@ $path/DTS -in input_tensionPBC_noPro.dts -top G1_PBC_NoPro.tsi
 
 You will find that the neck size behaves differently below and above a certain threshold tension (constricting vs. dilating). If you are close to that tension, your simulation may get stuck in local minima and you might see none of your simulations dilating, even though you are above the threshold. Hence, for these systems it is helpful to set up a large amount of replica for each tension, e.g. 20 or more, to make sure you actually do or don't see dilation at that tension.
 
+### Part 3.2: Frame tension simulations, Proteins
+To simulate a protein complex and its influence on the necks' tension response, we proceed similarly as for the whole stomatocyte. Before applying tension to the membrane, we first add proteins to the relaxed membrane neck. Again we use the output of Part1.2. You can copy the last .tsi file and rename it to "G1_PBC_NoPro.tsi" (or get this file [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes)).
+We recommend 2.5-5% of inclusions to cover the neck.You may use $C_{0,P}=\frac{-0.8}{l_{DTS}}$ and local impact on the bending rigidity of $\kappa_P=10 kT, \kappa_L=0 kT$, to let them assemble in the neck. To form a protein complex of varying rigidity you may use attractive protein-protein interactions with $A=1$ and $B=0,1,2,4$ (higher $B$ value leads to a more rigid complex). 
+To do so, follow these steps:
+1. Convert "G1_PBC_NoPro.tsi" to a .q-file, to use the inbuilt features of FreeDTS for easy addition of proteins to the system:
+```console
+$path/CNV -in G1_PBC_NoPro.tsi -o G1_PBC_NoPro.q
+```
+2. Run a simulation to let the protein complex assemble in the neck. Your input file for one of these simulations needs to look like (remember to adapt the protein percentage and $B$, which is the very last value in the file):
+``` 
+Integrator_Type = MC_Simulation
+Min_Max_Lenghts = 1 3
+MinfaceAngle = -0.5
+Temperature = 1 0
+Box_Centering_F = 0
+Set_Steps = 1 4000000
+EnergyMethod = FreeDTS1.0_FF
+Kappa = 10  0 0
+Edge_Parameters = 5 0 0
+VertexArea = 0 0.7 0 0
+TimeSeriesData_Period = 100
+VertexPositionIntegrator = MetropolisAlgorithmOpenMP 1 1 0.05
+AlexanderMove = MetropolisAlgorithmOpenMP 1
+Dynamic_Box = IsotropicFrameTensionOpenMP  1 0 XY
+VisualizationFormat = VTUFileFormat VTU_F 2000
+NonbinaryTrajectory = TSI TrajTSI 2000
+Restart_Period = 1000
+INCLUSION
+GenerateInclusions
+Selection_Type Random
+TypeID     1     2    
+Density    0.05   0.0 
+Define 2 Inclusions
+SRotation Type   K    KG  KP  KL  C0    C0P C0L  lambda   lkg   lkn    cn0
+0      Pro1      10   0   10   0   0.0    1   0
+Inclusion-Inclusion-Int
+1    1       1  2   1.0     2.0
+``` 
 
-
+You can also find this file [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes) as "input_PBC_wPro.dts". You can now start the simulation(s):
+```console
+$path/DTS -in input_PBC_wPro.dts -top G1_PBC_NoPro.q
+``` 
+After checking that your system has been well equilibrated, you can rename the last .tsi output to "G1_PBC_wPro.tsi" (or get it [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes)) and use it to follow Part 3.1 - and see how proteins impact the behaviour of a membrane neck under tension. Remember to add the information about the proteins (inclusions) to the input file(s) given in Part 2.1., i.e. add the following lines:
+```
+INCLUSION
+Define 2 Inclusions
+SRotation Type   K    KG  KP  KL  C0    C0P C0L  lambda   lkg   lkn    cn0
+0      Pro1      10   0   10   0   0.0    1   0
+Inclusion-Inclusion-Int
+1    1       1  2   1.0     2.0
+``` 
 
 
 Files to upload:
