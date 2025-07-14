@@ -4,12 +4,34 @@ On this page we provide detailed tutorials for simulating High Genus Membranes w
 We will guide you through setting up a high-genus system as whole stomatocytic vesicle and in periodic boundary conditions (PBC) in [Part1](#part1). Based on these simulations you will then be able to simulate systems under internal pressure, using a core bead in [Part2](#part2) as well as systems in PBC under lateral tension in [Part3](#part3).
 Lastly, you may have a look at further options to explore such systems in [Part4](#part4) and we provide you with initial files to start all kinds of simulations or skip steps [here.](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes) 
 
-
-
-- files to upload: theory files
 ## Part1
 Preparing High Genus Systems
-For whole stomatocytes and in PBC: how to get the relaxed topologies
+To simulate a high genus whole vesicle system we need to chose a genus>17 so that will adopt a stomatocytic shape naturally. We use "Stomatocyte" as a general term here, not only referring to a genus=0 shape as in red blood cells (typical use) but also to shapes like the one of the nuclear envelope, which has a high-genus surface that can be described as two quasi-spherical membranes connected by multiple membrane necks.
+To setup such system we use the GEN property of FreeDTS to create a closed cuboid surface with 21 necks (genus=20) with the command:
+```console
+$path/GEN -box 100 100 100 -type high_gen -g 21 -N 30 -o gen20.q
+``` 
+We now need to relax and equilibrate this membrane mesh. To do so we need an input file defining the paramemeters for the simulation. It should contain:
+``` 
+Integrator_Type = MC_Simulation\n\
+Min_Max_Lenghts = 1 3\n\
+MinfaceAngle = -0.5\n\
+Temperature = 1 0\n\
+Box_Centering_F = 0\n\
+Set_Steps = 1 20000000\n\
+EnergyMethod = FreeDTS1.0_FF\n\
+Kappa = 10  0 0\n\
+Edge_Parameters = 5 0 0\n\
+VertexArea = 0 0.7 0 0\n\
+TimeSeriesData_Period = 100\n\
+VertexPositionIntegrator = MetropolisAlgorithmOpenMP 1 1 0.05\n\
+VolumeCoupling = SecondOrder 0  0.0  0.0\n\
+AlexanderMove = MetropolisAlgorithmOpenMP 1\n\
+VisualizationFormat = VTUFileFormat VTU_F 2000\n\
+NonbinaryTrajectory = TSI TrajTSI 2000\n\
+Restart_Period = 1000
+``` 
+whole stomatocytes and in PBC: how to get the relaxed topologies
 ## Part2
 Core bead simulations: Stomatocyte necks under internal pressure
 How to do expanding core bead simulations. Which frames to chose for constant core bead equilibrations. How to add proteins. How to analyze neck diameters and membrane distance. Files to upload: 
@@ -31,12 +53,16 @@ How to set up these simulations. Files to upload:
 - set up of these arrays of simulations
 - jupyter/python files for analysis of bending energy and neck diameters
 - code for plotting the results
-## Part4: Multiple necks in PBC
+## Part4
+Multiple necks in PBC, theory systems
 How to set up these simulations. Files to upload:
 - frames for gen2,4,6 over range of Ap
 - set up of these arrays of simulations
 - jupyter/python files for analysis of bending energy
 - code for plotting the results
+
+- files to upload: theory files
+
 ## Part5: Protein Addition to the Neck
 - different setups under tension
 - for these: how to analyse pore diameters: the last 50 frames + analysis code
