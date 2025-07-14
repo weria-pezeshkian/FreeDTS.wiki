@@ -199,7 +199,9 @@ Files to upload:
 
 ## Part3
 ### Lateral tension in PBC: Two-state response of one neck to stretching
-We now want to investigate the behvaiour of one membrane neck in periodic boundary conditions under lateral tension to isolate the neck response. While in Part2 (whole stomatocyte) this tension was indirectly achieved through an internal pressure increase, we can now directly apply a frame tension on the simulation box in XY directions. 
+We now want to investigate the behvaiour of one membrane neck in periodic boundary conditions under lateral tension to isolate the neck response. While in Part2 (whole stomatocyte) this tension was indirectly achieved through an internal pressure increase, we can now directly apply a frame tension on the simulation box in XY directions (Part 3.1 for a simple membrane, Part 3.2 with a protein complex). 
+Furthermore, to further characterise the response, one can perform constant frame area ensemble simulations $(N,A_p,T)$ for a wide range of frame areas. Because (positive) tension favours increasing $A_p$ this allows to track its effect on neck size in a more controlled manner, while sampling configurations that might be inaccessible in constant-tension simulations, where the area can expand too rapidly. Instructions are provided in Part 3.3.
+
 ### Part 3.1: Frame tension simulations, Simple Membrane System
 We continue with our output of Part1.2. You can copy the last .tsi file and rename it to "G1_PBC_NoPro.tsi" (or get this file [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes)), indicating that this is a pure membrane system without proteins. We will consider protein addition in Part 3.2. below. 
 
@@ -283,6 +285,16 @@ Inclusion-Inclusion-Int
 1    1       1  2   1.0     2.0
 ``` 
 
+###Part 3.3: Constant Frame Area Simulations
+Using states from a constant tension simulation in which the neck dilates, one can set up an array of simulations each at a fixed frame area corresponding to a certain state. To simulate with constant frame area instead of tension, just delete this line of the input file:
+```
+Dynamic_Box = IsotropicFrameTensionOpenMP  1 0 XY
+```
+A simulation of a given topology file (e.g. example_state.tsi) will then run with the fixed box side lengths of that topology file. 
+
+We provide an exemplary set of states [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes)), which cover a range of scaled frame area $0.8<2A_p/A_0<1.3$. To uncover the details of the tension response with this approach, it is useful to set up 10 (or more) replica for each state, simulate it at fixed frame area, then analyse all replica for bending energy, neck diameters and membrane distance at all frame areas/states to obtain results as shown below. You may vary the bending rigidity (e.g. $\kappa=5,10,20 kT$) and also area compressibility (e.g. $K_A=0,100,1000 kT$) to see its effect. Exemplary results at $K_A=1000 kT$, i.e. almost constant surface area $A_0$: ADD IMAGE. 
+
+We provide an exemplary python script to set up such an array of simulations and analyse the results [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes)).
 
 Files to upload:
 - gen1 relaxed, input etc
