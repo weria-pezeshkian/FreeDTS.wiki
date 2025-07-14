@@ -75,8 +75,9 @@ INCLUDE IMAGE OF DEVELOPMENT from SI
 ## Part2
 ### Core bead simulations: Stomatocyte necks under internal pressure
 We now want to investigate the response of the membrane necks in a high-genus stomatocye to an increase in internal pressure, which manifests as an increase in lateral tension on the membrane. Achieving this is in our simulations is challenging. Unlike the well-defined volume within a triangulated surface, the internal compartment of the stomatocyte remains connected to the environment through the necks, hence there is no unambiguous definition of its volume. We can however control this internal volume in a different way: we simulate the stomatocyte containing a large bead that acts as an infinite potential barrier for the vertices, meaning any shape update that places a vertex inside the bead is rejected. This effectively creates a fixed volume for the stomatocyte’s internal compartment. During the simulation, this core bead is gradually expanded, representing a slow and continuous increase in the volume of the inner compartment, analogous to the effects of internal pressure increase.
-### Part2.2: Simple Membrane System
-We start with the output of Part 1.1. You can copy the last .tsi file and rename it to "G20Stomatocyte_NoPro.tsi" (or get this file [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes)), indicating that this is a pure membrane system without proteins. We will consider protein addition in Part 2.2. below. The simulations are performed at near constant surface area by coupling to a harmonic stretching potential ($K_A=1000 kT$). We use a membrane bending rigidty of $\kappa=10 kT$, but you may change this at will to lower or higher values. Using the following input file, you can start the expanding core bead simulation. Please note that this is a non-equilibrium simulation, as we actively expand the core bead.
+### Part2.1: Simple Membrane System
+We start with the output of Part 1.1. You can copy the last .tsi file and rename it to "G20Stomatocyte_NoPro.tsi" (or get this file [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes)), indicating that this is a pure membrane system without proteins. We will consider protein addition in Part 2.2. below.
+The simulations are performed at near constant surface area by coupling to a harmonic stretching potential ($K_A=1000 kT$). We use a membrane bending rigidity of $\kappa=10 kT$, but you may change this at will to lower or higher values. Using the following input file, you can start the expanding core bead simulation. Please note that this is a non-equilibrium simulation, as we actively expand the core bead.
 
 ``` 
 Integrator_Type = MC_Simulation
@@ -104,7 +105,9 @@ You can also find this file [here](https://github.com/weria-pezeshkian/FreeDTS/t
 ```console
 $path/DTS -in input_expCore.dts -top G20Stomatocyte_NoPro.tsi
 ``` 
-Before you draw final conclusions about the membrane necks' behaviour, you should actually equilibrate your system at certain core bead sizes, i.e. at certain points of the expanding core simulation, as for example neck dilation seen now may be the result of transient dynamics. Hence, we advise you to visually inspect your results, then chose files at certain increaseing core bead radii. If you used the parameters in the example input file, radii of $5, 6, 7, 8, 8.5, 8.7$ and $9 l_{DTS}$ are helpful, corresponding to the .tsi files dts5.tsi, dts112.tsi, dts240.tsi, dts390.tsi, dts472.tsi, dts506.tsi and dts560.tsi, which you can also find [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes).
+Before you draw final conclusions about the membrane necks' behaviour, you should actually equilibrate your system at certain core bead sizes, i.e. at certain points of the expanding core simulation to avoid results of transient dynamics. Hence, we advise you to visually inspect your results, then chose files at certain increasing core bead radii.
+
+If you used the parameters in the example input file, radii of $5, 6, 7, 8, 8.5, 8.7$ and $9 l_{DTS}$ are helpful, corresponding to the .tsi files dts5.tsi, dts112.tsi, dts240.tsi, dts390.tsi, dts472.tsi, dts506.tsi and dts560.tsi, which you can also find [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes).
 With each of these .tsi files you should now start a simulation to equilibrate at their core bead radius using the following input:
 ``` 
 Integrator_Type = MC_Simulation
@@ -131,8 +134,17 @@ And at {} fill in each of the exact values of bead radius:
 ```console
 5.049,6.016, 6.999, 7.999,8.496,8.694, 8.999,9.164, 9.273
 ```
+The last frames of each of the now equilibrated system can then be used to analyse neck diameters or the distance of inner and outer membrane. We provide our analysis routine [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes).
 
-Which frames to chose for constant core bead equilibrations. How to add proteins. How to analyze neck diameters and membrane distance. Files to upload: 
+### Part2.2: Adding proteins
+To see the effect of protein aggregations in the membrane necks, one can first add curvature preferring proteins to the system and equilibrate with these, before performing core bead simulations as above.
+To do so, follow these steps:
+1. Convert "G20Stomatocyte_NoPro.tsi" to a .q-file, to use the inbuilt features of FreeDTS for easy addition of proteins to the system:
+```console
+$path/CNV -in G20Stomatocyte_NoPro.tsi -o G20Stomatocyte_NoPro.q 
+```
+2. Run a simulation with 10% curvature preferring proteins with $C_{0,P}=\frac{1}{l_{DTS}},C_{0,L}=\frac{-1}{l_{DTS}}$ and local impact on the bending rigidity of $\kappa_P=10 kT, \kappa_L=5 kT$, to let them assemble in the necks. 
+ How to add proteins. How to analyze neck diameters and membrane distance. Files to upload: 
 - gen 20 relaxed, input etc
 - frames for constant core bead simulations
 - maybe: the sets of each 50 frames for analysis of diameters? Or is this too much data?
