@@ -73,8 +73,66 @@ Please check your energy output files (dts-en.xvg) afterwards to see whether you
 INCLUDE IMAGE OF DEVELOPMENT from SI
 
 ## Part2
-Core bead simulations: Stomatocyte necks under internal pressure
-How to do expanding core bead simulations. Which frames to chose for constant core bead equilibrations. How to add proteins. How to analyze neck diameters and membrane distance. Files to upload: 
+### Core bead simulations: Stomatocyte necks under internal pressure
+We now want to investigate the response of the membrane necks in a high-genus stomatocye to an increase in internal pressure, which manifests as an increase in lateral tension on the membrane. Achieving this is in our simulations is challenging. Unlike the well-defined volume within a triangulated surface, the internal compartment of the stomatocyte remains connected to the environment through the necks, hence there is no unambiguous definition of its volume. We can however control this internal volume in a different way: we simulate the stomatocyte containing a large bead that acts as an infinite potential barrier for the vertices, meaning any shape update that places a vertex inside the bead is rejected. This effectively creates a fixed volume for the stomatocyte’s internal compartment. During the simulation, this core bead is gradually expanded, representing a slow and continuous increase in the volume of the inner compartment, analogous to the effects of internal pressure increase.
+### Part2.2: Simple Membrane System
+We start with the output of Part 1.1. You can copy the last .tsi file and rename it to "G20Stomatocyte_NoPro.tsi" (or get this file [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes)), indicating that this is a pure membrane system without proteins. We will consider protein addition in Part 2.2. below. The simulations are performed at near constant surface area by coupling to a harmonic stretching potential ($K_A=1000 kT$). We use a membrane bending rigidty of $\kappa=10 kT$, but you may change this at will to lower or higher values. Using the following input file, you can start the expanding core bead simulation. Please note that this is a non-equilibrium simulation, as we actively expand the core bead.
+
+``` 
+Integrator_Type = MC_Simulation
+Min_Max_Lenghts = 1 3
+MinfaceAngle = -0.5
+Temperature = 1 0
+Box_Centering_F = 0
+Set_Steps = 1 5000000
+EnergyMethod = FreeDTS1.0_FF
+Kappa = 10  0 0
+Edge_Parameters = 5 0 0
+VertexArea = 0 0.7 0 0
+TimeSeriesData_Period = 100
+VertexPositionIntegrator = MetropolisAlgorithmOpenMP 1 1 0.05
+VolumeCoupling = SecondOrder 0  0.0000  0.15
+TotalAreaCoupling = HarmonicPotential 1000 0.37
+AlexanderMove = MetropolisAlgorithmOpenMP 1
+Boundary = EllipsoidalCore  5  1  1  1
+NonequilibriumCommands ExpandEllipsoidalCoreWall 100 0.005
+VisualizationFormat = VTUFileFormat VTU_F 2000
+NonbinaryTrajectory = TSI TrajTSI 2000
+Restart_Period = 1000
+``` 
+You can also find this file [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes) as "input_expCore.dts". You can now start the simulation:
+```console
+$path/DTS -in input_expCore.dts -top G20Stomatocyte_NoPro.tsi
+``` 
+Before you draw final conclusions about the membrane necks' behaviour, you should actually equilibrate your system at certain core bead sizes, i.e. at certain points of the expanding core simulation, as for example neck dilation seen now may be the result of transient dynamics. Hence, we advise you to visually inspect your results, then chose files at certain increaseing core bead radii. If you used the parameters in the example input file, radii of $5, 6, 7, 8, 8.5, 8.7$ and $9 l_{DTS}$ are helpful, corresponding to the .tsi files dts5.tsi, dts112.tsi, dts240.tsi, dts390.tsi, dts472.tsi, dts506.tsi and dts560.tsi, which you can also find [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes).
+With each of these .tsi files you should now start a simulation to equilibrate at their core bead radius using the following input:
+``` 
+Integrator_Type = MC_Simulation
+Min_Max_Lenghts = 1 3
+MinfaceAngle = -0.5
+Temperature = 1 0
+Box_Centering_F = 0
+Set_Steps = 1 3000000
+EnergyMethod = FreeDTS1.0_FF
+Kappa = 10  0 0
+Edge_Parameters = 5 0 0
+VertexArea = 0 0.7 0 0
+TimeSeriesData_Period = 100
+VertexPositionIntegrator = MetropolisAlgorithmOpenMP 1 1 0.05
+VolumeCoupling = SecondOrder 0  0.0000  0.0
+TotalAreaCoupling = HarmonicPotential 1000 0.37
+AlexanderMove = MetropolisAlgorithmOpenMP 1
+Boundary = EllipsoidalCore  {}  1  1  1
+VisualizationFormat = VTUFileFormat VTU_F 2000
+NonbinaryTrajectory = TSI TrajTSI 2000
+Restart_Period = 1000
+``` 
+And at {} fill in each of the exact values of bead radius:
+```console
+5.049,6.016, 6.999, 7.999,8.496,8.694, 8.999,9.164, 9.273
+```
+
+Which frames to chose for constant core bead equilibrations. How to add proteins. How to analyze neck diameters and membrane distance. Files to upload: 
 - gen 20 relaxed, input etc
 - frames for constant core bead simulations
 - maybe: the sets of each 50 frames for analysis of diameters? Or is this too much data?
