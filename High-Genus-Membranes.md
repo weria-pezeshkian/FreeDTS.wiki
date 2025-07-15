@@ -36,7 +36,8 @@ You can also find this file [here](https://github.com/weria-pezeshkian/FreeDTS/t
 ```console
 $path/DTS -in input_relaxG20.dts -top gen20.q
 ``` 
-Please check your energy output files (dts-en.xvg) afterwards to see whether your system has equilibrated within the 20.000.000 steps or whether a longer simulation is needed. The last simulation output provides you with a genus-20-stomatocyte with which you can proceed in [Part2](#part2). You should see be able to see the following development of your system, using a visualization software such as paraview:
+Please check your energy output files (dts-en.xvg) afterwards to see whether your system has equilibrated within the 20.000.000 steps or whether a longer simulation is needed. The last simulation output provides you with a genus-20-stomatocyte with which you can proceed in [Part2](#part2). You should see be able to see the following development of your system, using a visualization software such as paraview:\
+\
 
 <img width="612" height="152" alt="grafik" src="https://github.com/user-attachments/assets/fe075893-aa14-47ba-a414-33717bfa3c9f" /> \
 **Fig.1** Progression from initial configuration to high genus stomatocyte.
@@ -72,9 +73,11 @@ You can also find this file [here](https://github.com/weria-pezeshkian/FreeDTS/t
 ```console
 $path/DTS -in input_relaxG1PBC.dts -top gen1_PBC.q
 ``` 
-Please check your energy output files (dts-en.xvg) afterwards to see whether your system has equilibrated within the 20.000.000 steps or whether a longer simulation is needed. The last simulation output provides you with a relaxed neck with which you can proceed in [Part3](#part3). You should see be able to see the following development of your system, using a visualization software such as paraview:
-INCLUDE IMAGE OF DEVELOPMENT from SI
-
+Please check your energy output files (dts-en.xvg) afterwards to see whether your system has equilibrated within the 20.000.000 steps or whether a longer simulation is needed. The last simulation output provides you with a relaxed neck with which you can proceed in [Part3](#part3). You should see be able to see the following development of your system, using a visualization software such as paraview:\
+\
+<img width="447" height="288" alt="grafik" src="https://github.com/user-attachments/assets/362cc7ed-e4f2-4a98-ba1a-ee3c4e4724a4" />\
+**Fig.2** Progression from initial configuration to a relaxed neck in PBC.\
+\
 ## Part2
 ### Core bead simulations: Stomatocyte necks under internal pressure
 We now want to investigate the response of the membrane necks in a high-genus stomatocye to an increase in internal pressure, which manifests as an increase in lateral tension on the membrane. Achieving this is in our simulations is challenging. Unlike the well-defined volume within a triangulated surface, the internal compartment of the stomatocyte remains connected to the environment through the necks, hence there is no unambiguous definition of its volume. We can however control this internal volume in a different way: we simulate the stomatocyte containing a large bead that acts as an infinite potential barrier for the vertices, meaning any shape update that places a vertex inside the bead is rejected. This effectively creates a fixed volume for the stomatocyte’s internal compartment. During the simulation, this core bead is gradually expanded, representing a slow and continuous increase in the volume of the inner compartment, analogous to the effects of internal pressure increase.
