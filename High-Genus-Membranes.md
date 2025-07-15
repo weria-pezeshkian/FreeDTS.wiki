@@ -38,6 +38,8 @@ $path/DTS -in input_relaxG20.dts -top gen20.q
 ``` 
 Please check your energy output files (dts-en.xvg) afterwards to see whether your system has equilibrated within the 20.000.000 steps or whether a longer simulation is needed. The last simulation output provides you with a genus-20-stomatocyte with which you can proceed in [Part2](#part2). You should see be able to see the following development of your system, using a visualization software such as paraview:
 INCLUDE IMAGE OF DEVELOPMENT from SI
+<img width="451" height="304" alt="grafik" src="https://github.com/user-attachments/assets/8a4c5f12-c1eb-4c84-8b44-6f4bccb6f455" />
+
 
 ### Part1.2: A neck in PBC
 
