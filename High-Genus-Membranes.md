@@ -37,7 +37,7 @@ You can also find this file [here](https://github.com/weria-pezeshkian/FreeDTS/t
 $path/DTS -in input_relaxG20.dts -top gen20.q
 ``` 
 Please check your energy output files (dts-en.xvg) afterwards to see whether your system has equilibrated within the 20.000.000 steps or whether a longer simulation is needed. The last simulation output provides you with a genus-20-stomatocyte with which you can proceed in [Part2](#part2). You should see be able to see the following development of your system, using a visualization software such as paraview:
-<img width="3634" height="907" alt="Tut_Fig1" src="https://github.com/user-attachments/assets/ecb1b100-923d-4d24-967d-128be1135283" />
+<img width="612" height="152" alt="grafik" src="https://github.com/user-attachments/assets/fe075893-aa14-47ba-a414-33717bfa3c9f" />
 
 
 
