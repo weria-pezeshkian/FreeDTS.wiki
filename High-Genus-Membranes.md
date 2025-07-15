@@ -32,9 +32,10 @@ VisualizationFormat = VTUFileFormat VTU_F 2000
 NonbinaryTrajectory = TSI TrajTSI 2000
 Restart_Period = 1000
 ``` 
-You can also find this file [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes) as "input_relaxG20.dts". As you can see we do not need to use a volume constraint here (we have set the coupling constant to 0). You can now start the simulation:
+You can also find this file [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes) as "input_relaxG20.dts". As you can see we do not need to use a volume constraint here (we have set the coupling constant to 0). You can now start the simulation, after making a .top file:
 ```console
-$path/DTS -in input_relaxG20.dts -top gen20.q
+echo "gen20.q 2" > top.top
+$path/DTS -in input_relaxG20.dts -top top.top
 ``` 
 Please check your energy output files (dts-en.xvg) afterwards to see whether your system has equilibrated within the 20.000.000 steps or whether a longer simulation is needed. The last simulation output provides you with a genus-20-stomatocyte with which you can proceed in [Part2](#part2). You should see be able to see the following development of your system, using a visualization software such as paraview:
 
@@ -68,9 +69,10 @@ VisualizationFormat = VTUFileFormat VTU_F 2000
 NonbinaryTrajectory = TSI TrajTSI 2000
 Restart_Period = 1000
 ``` 
-You can also find this file [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes) as "input_relaxG1PBC.dts". Here we use a frame tension of $\tau=0[kT/l_{DTS}^2]$ to ensure that the membrane neck can relax in a tensionfree setup. You can now start the simulation:
+You can also find this file [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes) as "input_relaxG1PBC.dts". Here we use a frame tension of $\tau=0[kT/l_{DTS}^2]$ to ensure that the membrane neck can relax in a tensionfree setup. You can now start the simulation after making a .top file:
 ```console
-$path/DTS -in input_relaxG1PBC.dts -top gen1_PBC.q
+echo "gen1_PBC.q 2" > top.top:
+$path/DTS -in input_relaxG1PBC.dts -top top.top
 ``` 
 Please check your energy output files (dts-en.xvg) afterwards to see whether your system has equilibrated within the 20.000.000 steps or whether a longer simulation is needed. The last simulation output provides you with a relaxed neck with which you can proceed in [Part3](#part3). You should see be able to see the following development of your system, using a visualization software such as paraview:\
 \
@@ -184,9 +186,10 @@ Inclusion-Inclusion-Int
 1    1       1  2   0.0     0.0
 ```
 
-You can also find this file [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes) as "input_G20_wPro.dts". You can now start the simulation:
+You can also find this file [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes) as "input_G20_wPro.dts". You can now start the simulation after making a .top file:
 ```console
-$path/DTS -in input_G20_wPro.dts -top G20Stomatocyte_NoPro.q
+echo "G20Stomatocyte_NoPro.q 2" > top.top:
+$path/DTS -in input_G20_wPro.dts -top top.top
 ```
 After checking that your system has been well equilibrated, you can rename the last .tsi output to "G20Stomatocyte_wPro.tsi" (or get it [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes)) and use it to follow Part 2.1 - and see how proteins impact the behaviour of membrane necks under internal pressure in the stomatocyte. Remember to add the information about the proteins (inclusions) to the input file(s) given in Part 2.1., i.e. add the following lines at the end of the file(s):
 ```
@@ -283,9 +286,10 @@ Inclusion-Inclusion-Int
 1    1       1  2   1.0     2.0
 ``` 
 
-You can also find this file [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes) as "input_PBC_wPro.dts". You can now start the simulation(s):
+You can also find this file [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes) as "input_PBC_wPro.dts". You can now start the simulation(s) after making a .top file:
 ```console
-$path/DTS -in input_PBC_wPro.dts -top G1_PBC_NoPro.q
+echo "G1_PBC_NoPro.q 2" > top.top
+$path/DTS -in input_PBC_wPro.dts -top top.top
 ``` 
 After checking that your system has been well equilibrated, you can rename the last .tsi output to "G1_PBC_wPro.tsi" (or get it [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes)) and use it to follow Part 3.1 - and see how proteins impact the behaviour of a membrane neck under tension. Remember to add the information about the proteins (inclusions) to the input file(s) given in Part 2.1., i.e. add the following lines:
 ```
