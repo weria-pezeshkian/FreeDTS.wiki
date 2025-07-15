@@ -36,7 +36,7 @@ You can also find this file [here](https://github.com/weria-pezeshkian/FreeDTS/t
 ```console
 $path/DTS -in input_relaxG20.dts -top gen20.q
 ``` 
-Please check your energy output files (dts-en.xvg) afterwards to see whether your system has equilibrated within the 20.000.000 steps or whether a longer simulation is needed. The last simulation output provides you with a genus-20-stomatocyte with which you can proceed in [Part2](#part2). You should see be able to see the following development of your system, using a visualization software such as paraview:\
+Please check your energy output files (dts-en.xvg) afterwards to see whether your system has equilibrated within the 20.000.000 steps or whether a longer simulation is needed. The last simulation output provides you with a genus-20-stomatocyte with which you can proceed in [Part2](#part2). You should see be able to see the following development of your system, using a visualization software such as paraview:
 
 <img width="612" height="152" alt="grafik" src="https://github.com/user-attachments/assets/fe075893-aa14-47ba-a414-33717bfa3c9f" /> \
 **Fig.1** Progression from initial configuration to high genus stomatocyte.
@@ -75,7 +75,7 @@ $path/DTS -in input_relaxG1PBC.dts -top gen1_PBC.q
 Please check your energy output files (dts-en.xvg) afterwards to see whether your system has equilibrated within the 20.000.000 steps or whether a longer simulation is needed. The last simulation output provides you with a relaxed neck with which you can proceed in [Part3](#part3). You should see be able to see the following development of your system, using a visualization software such as paraview:\
 \
 <img width="447" height="288" alt="grafik" src="https://github.com/user-attachments/assets/362cc7ed-e4f2-4a98-ba1a-ee3c4e4724a4" />\
-**Fig.2** Progression from initial configuration to a relaxed neck in PBC.\
+**Fig.2** Progression from initial configuration to a relaxed neck in PBC.
 
 ## Part2
 ### Core bead simulations: Stomatocyte necks under internal pressure
@@ -111,10 +111,10 @@ You can also find this file [here](https://github.com/weria-pezeshkian/FreeDTS/t
 ```console
 $path/DTS -in input_expCore.dts -top G20Stomatocyte_NoPro.tsi
 ``` 
-Before you draw final conclusions about the membrane necks' behaviour, you should actually equilibrate your system at certain core bead sizes, i.e. at certain points of the expanding core simulation. This is to avoid results of transient dynamics. Hence, we advise you to visually inspect your results, then chose files at certain increasing core bead radii. Here is an example of the progression you may see at $\kappa=20 kT$:\
+Before you draw final conclusions about the membrane necks' behaviour, you should actually equilibrate your system at certain core bead sizes, i.e. at certain points of the expanding core simulation. This is to avoid results of transient dynamics. Hence, we advise you to visually inspect your results, then chose files at certain increasing core bead radii. Here is an example of the progression you may see at $\kappa=20 kT$:
 
-<img width="612" height="108" alt="grafik" src="https://github.com/user-attachments/assets/5cf86d49-b55b-4eca-92f2-3d95d1f52e5d" />
-**Fig.3** Stomatocyte with expanding core bead at $kappa=20 kT$ and near-constant surface area(compressibility $K_A=1000 l_{DTS}$)\
+<img width="612" height="108" alt="grafik" src="https://github.com/user-attachments/assets/5cf86d49-b55b-4eca-92f2-3d95d1f52e5d" />\
+**Fig.3** Stomatocyte with expanding core bead at $kappa=20 kT$ and near-constant surface area(compressibility $K_A=1000 l_{DTS}$)
 
 If you used the exact parameters in the example input file above, radii of $5, 6, 7, 8, 8.5, 8.7$ and $9 l_{DTS}$ are helpful. They then correspond to the .tsi files dts5.tsi, dts112.tsi, dts240.tsi, dts390.tsi, dts472.tsi, dts506.tsi and dts560.tsi, which you can also find [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes).
 With each of these .tsi files you should now start a simulation to equilibrate at their core bead radius using the following input:
@@ -238,10 +238,10 @@ You can also find this file [here](https://github.com/weria-pezeshkian/FreeDTS/t
 $path/DTS -in input_tensionPBC_noPro.dts -top G1_PBC_NoPro.tsi
 ``` 
 
-You will find that the neck size behaves differently below and above a certain threshold tension (constricting vs. dilating). If you are close to that tension, your simulation may get stuck in local minima and you might see none of your simulations dilating, even though you are above the threshold. Hence, for these systems it is helpful to set up a large amount of replica for each tension, e.g. 20 or more, to make sure you actually do or don't see dilation at that tension.\
+You will find that the neck size behaves differently below and above a certain threshold tension (constricting vs. dilating). If you are close to that tension, your simulation may get stuck in local minima and you might see none of your simulations dilating, even though you are above the threshold. Hence, for these systems it is helpful to set up a large amount of replica for each tension, e.g. 20 or more, to make sure you actually do or don't see dilation at that tension.
 
 <img width="451" height="171" alt="grafik" src="https://github.com/user-attachments/assets/8610ff77-1502-4e01-ae3f-c7798e1dc95d" />\
-**Fig.4** Tension dependent neck constriction and dilation for membranes at $\kappa=20 kT$) and a starting neck diameter of $D_{start}\approx 8 l_{DTS}$\
+**Fig.4** Tension dependent neck constriction and dilation for membranes at $\kappa=20 kT$) and a starting neck diameter of $D_{start}\approx 8 l_{DTS}$
 
 
 ### Part 3.2: Frame tension simulations, Proteins
@@ -298,7 +298,7 @@ Inclusion-Inclusion-Int
 ``` 
 
 <img width="531" height="252" alt="grafik" src="https://github.com/user-attachments/assets/a04dedde-b266-4384-80a2-5383fa684e5c" />\
-**Fig.5** 5% curvature preferring inclusions ($C_{0,P}=\frac{-0.8}{l_{DTS}}$, $\kappa_P=10 kT$) on a membrane neck _{DTS}$)\
+**Fig.5** Curvature preferring proteins (5% membrane coverage, $C_{0,P}=\frac{-0.8}{l_{DTS}}$, $\kappa_P=10 kT$) on a membrane neck.
 
 
 ###Part 3.3: Constant Frame Area Simulations
@@ -308,10 +308,10 @@ Dynamic_Box = IsotropicFrameTensionOpenMP  1 0 XY
 ```
 A simulation of a given topology file (e.g. G1_PBC_NoPro.tsi) will then run with the fixed box side lengths of that topology file. 
 
-We provide an exemplary set of states [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes)), which cover a range of scaled frame area $0.8<2A_p/A_0<1.3$. To uncover the details of the tension response with this approach, it is useful to set up 10 (or more) replica for each state, simulate it at fixed frame area, then analyse all replica for bending energy, neck diameters and membrane distance at all frame areas/states to obtain results as shown below. You may vary the bending rigidity (e.g. $\kappa=5,10,20 kT$) and also area compressibility (e.g. $K_A=0,100,1000 kT$) to see its effect. Exemplary results at $K_A=1000 kT$, i.e. almost constant surface area $A_0$:\
+We provide an exemplary set of states [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes)), which cover a range of scaled frame area $0.8<2A_p/A_0<1.3$. To uncover the details of the tension response with this approach, it is useful to set up 10 (or more) replica for each state, simulate it at fixed frame area, then analyse all replica for bending energy, neck diameters and membrane distance at all frame areas/states to obtain results as shown below. You may vary the bending rigidity (e.g. $\kappa=5,10,20 kT$) and also area compressibility (e.g. $K_A=0,100,1000 kT$) to see its effect. Exemplary results at $K_A=1000 kT$, i.e. almost constant surface area $A_0$:
 
 <img width="306" height="241" alt="grafik" src="https://github.com/user-attachments/assets/8323bf4c-730e-421b-b324-b7b3d581373d" />\
-**Fig.6** Bending energy $E_B$ over frame area $A_p$, scaled by constant surface area(compressibility $K_A=1000 l_{DTS}$)\
+**Fig.6** Bending energy $E_B$ over frame area $A_p$, scaled by constant surface area(compressibility $K_A=1000 l_{DTS}$)
 
 
 We provide an exemplary python script to set up such an array of simulations and analyse the results [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes)).
