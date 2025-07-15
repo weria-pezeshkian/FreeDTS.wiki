@@ -46,7 +46,7 @@ Please check your energy output files (dts-en.xvg) afterwards to see whether you
 
 To uncover more details one may want to isolate one neck from the whole stomatocyte. To do so, we can simulate a neck embedded in two quasi-flat membrane segments in PBC. To setup such system we use the GEN property of FreeDTS to create an opensided cuboid surface with 1 neck in PBC with the command:
 ```console
-$path/GEN -box -box 30 30 30 -type high_genpbc -g 1 -N 20 -o gen1_PBC.q
+$path/GEN -box 30 30 30 -type high_genpbc -g 1 -N 20 -o gen1_PBC.q
 ``` 
 We now need to relax and equilibrate this membrane mesh. To do so we need an input file defining the paramemeters for the simulation. It should contain:
 ``` 
