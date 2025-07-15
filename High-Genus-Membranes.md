@@ -113,7 +113,7 @@ $path/DTS -in input_expCore.dts -top G20Stomatocyte_NoPro.tsi
 ``` 
 Before you draw final conclusions about the membrane necks' behaviour, you should actually equilibrate your system at certain core bead sizes, i.e. at certain points of the expanding core simulation. This is to avoid results of transient dynamics. Hence, we advise you to visually inspect your results, then chose files at certain increasing core bead radii. Here is an example of the progression you may see at $\kappa=20 kT$:
 
-<img width="612" height="108" alt="grafik" src="https://github.com/user-attachments/assets/5cf86d49-b55b-4eca-92f2-3d95d1f52e5d" />\
+<img width="700" height="124" alt="grafik" src="https://github.com/user-attachments/assets/5cf86d49-b55b-4eca-92f2-3d95d1f52e5d" />\
 **Fig.3** Stomatocyte with expanding core bead at $kappa=20 kT$ and near-constant surface area(compressibility $K_A=1000 l_{DTS}$)
 
 If you used the exact parameters in the example input file above, radii of $5, 6, 7, 8, 8.5, 8.7$ and $9 l_{DTS}$ are helpful. They then correspond to the .tsi files dts5.tsi, dts112.tsi, dts240.tsi, dts390.tsi, dts472.tsi, dts506.tsi and dts560.tsi, which you can also find [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes).
