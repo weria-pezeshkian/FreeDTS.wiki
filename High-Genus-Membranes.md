@@ -116,7 +116,7 @@ $path/DTS -in input_expCore.dts -top G20Stomatocyte_NoPro.tsi
 Before you draw final conclusions about the membrane necks' behaviour, you should actually equilibrate your system at certain core bead sizes, i.e. at certain points of the expanding core simulation. This is to avoid results of transient dynamics. Hence, we advise you to visually inspect your results, then chose files at certain increasing core bead radii. Here is an example of the progression you may see at $\kappa=20 kT$:
 
 <img width="851" height="150" alt="grafik" src="https://github.com/user-attachments/assets/c56ac88b-0015-45bf-b359-c11d2e4fc48f" />\
-**Fig.3** Stomatocyte with expanding core bead at $kappa=20 kT$ and near-constant surface area(compressibility $K_A=1000 l_{DTS}$)
+**Fig.3** Stomatocyte with expanding core bead at $kappa=20 kT$ and near-constant surface area (compressibility $K_A=1000 l_{DTS}$)
 
 If you used the exact parameters in the example input file above, radii of $5, 6, 7, 8, 8.5, 8.7$ and $9 l_{DTS}$ are helpful. They then correspond to the .tsi files dts5.tsi, dts112.tsi, dts240.tsi, dts390.tsi, dts472.tsi, dts506.tsi and dts560.tsi, which you can also find [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes).
 With each of these .tsi files you should now start a simulation to equilibrate at their core bead radius using the following input:
@@ -315,7 +315,7 @@ A simulation of a given topology file (e.g. G1_PBC_NoPro.tsi) will then run with
 We provide an exemplary set of states [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes)), which cover a range of scaled frame area $0.8<2A_p/A_0<1.3$. To uncover the details of the tension response with this approach, it is useful to set up 10 (or more) replica for each state, simulate it at fixed frame area, then analyse all replica for bending energy, neck diameters and membrane distance at all frame areas/states to obtain results as shown below. You may vary the bending rigidity (e.g. $\kappa=5,10,20 kT$) and also area compressibility (e.g. $K_A=0,100,1000 kT$) to see its effect. Exemplary results at $K_A=1000 kT$, i.e. almost constant surface area $A_0$:
 
 <img width="432" height="340" alt="grafik" src="https://github.com/user-attachments/assets/a968437e-26b7-4dcb-a7ef-8c0e3cf20999" />\
-**Fig.6** Bending energy $E_B$ over frame area $A_p$, scaled by constant surface area(compressibility $K_A=1000 l_{DTS}$)
+**Fig.6** Bending energy $E_B$ over frame area $A_p$, scaled by constant surface area (compressibility $K_A=1000 l_{DTS}$)
 
 
 We provide an exemplary python script to set up such an array of simulations and analyse the results [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/version_2/Files/HighGenusMembranes)).
