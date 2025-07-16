@@ -244,7 +244,7 @@ $path/DTS -in input_tensionPBC_noPro.dts -top G1_PBC_NoPro.tsi
 You will find that the neck size behaves differently below and above a certain threshold tension (constricting vs. dilating). If you are close to that tension, your simulation may get stuck in local minima and you might see none of your simulations dilating, even though you are above the threshold. Hence, for these systems it is helpful to set up a large amount of replica for each tension, e.g. 20 or more, to make sure you actually do or don't see dilation at that tension.
 
 <img width="567" height="215" alt="grafik" src="https://github.com/user-attachments/assets/c78882b4-a88a-4ec5-8913-fe06b32179b6" />\
-**Fig.4** Tension dependent neck constriction and dilation for membranes at $\kappa=20 kT$) and a starting neck diameter of $D_{start}\approx 8 l_{DTS}$
+**Fig.4** Tension dependent neck constriction and dilation for membranes at $\kappa=20 kT$ and a starting neck diameter of $D_{start}\approx 8 l_{DTS}$
 
 
 ### Part 3.2: Frame tension simulations, Proteins
@@ -302,10 +302,10 @@ Inclusion-Inclusion-Int
 ``` 
 
 <img width="425" height="202" alt="grafik" src="https://github.com/user-attachments/assets/a04dedde-b266-4384-80a2-5383fa684e5c" />\
-**Fig.5** Curvature preferring proteins (5% membrane coverage, $C_{0,P}=\frac{-0.8}{l_{DTS}}$, $\kappa_P=10 kT$) on a membrane neck.
+**Fig.5** Curvature preferring proteins (5% membrane coverage, $C_{0,P}=-0.8 l_{DTS}^{-1}$, $\kappa_P=10 kT$) on a membrane neck.
 
 
-###Part 3.3: Constant Frame Area Simulations
+### Part 3.3: Constant Frame Area Simulations
 Using states from a constant tension simulation in which the neck dilates, one can set up an array of simulations each at a fixed frame area corresponding to a certain state. To simulate with constant frame area instead of tension, just delete this line of the input file ("input_tensionPBC_noPro.dts"):
 ```
 Dynamic_Box = IsotropicFrameTensionOpenMP  1 0 XY
