@@ -299,7 +299,12 @@ Inclusion-Inclusion-Int
 
 
 ### Part 3.3: Constant Frame Area Simulations
-Using states from a constant tension simulation in which the neck dilates, one can set up an array of simulations each at a fixed frame area corresponding to a certain state. To simulate with constant frame area instead of tension, just delete this line of the input file ("input_tensionPBC_noPro.dts"):
+Using states from a constant tension simulation in which the neck dilates, one can set up an array of simulations each at a fixed frame area corresponding to a certain state. (Positive) tension favours increasing frame area $A_p$. Therefore, performing constant $A_p$ simulations for a wide range of frame areas allows you to track its effect on neck size in a more controlled manner, and see configurations that might be inaccessible in constant-tension simulations, where the area can expand too rapidly. The workflow can be visualized as follows:
+
+<img width="539" height="303" alt="grafik" src="https://github.com/user-attachments/assets/933a221f-43e2-4398-8358-fe1a6c249d99" />\
+**Fig.6** Principle of constant frame area ($A_p$) simulations.
+
+To simulate with constant frame area instead of tension, just delete this line of the input file ("input_tensionPBC_noPro.dts"):
 ```
 Dynamic_Box = IsotropicFrameTensionOpenMP  1 0 XY
 ```
@@ -308,7 +313,7 @@ A simulation of a given topology file (e.g. G1_PBC_NoPro.tsi) will then run with
 We provide an exemplary set of states as .tsi files [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/Files/B_Geiger2025/FrameArea), which cover a range of scaled frame area $0.8<2A_p/A_0<1.3$. To uncover the details of the tension response with this approach, it is useful to set up 10 (or more) replica for each state, simulate it at fixed frame area, then analyse all replica for bending energy, neck diameters and membrane distance at all frame areas/states to obtain results as shown below. You may vary the bending rigidity (e.g. $\kappa=5,10,20 kT$) and also area compressibility (e.g. $K_A=0,100,1000 kT$) to see their effect. Exemplary results at $K_A=1000 kT$, i.e. almost constant surface area $A_0$:
 
 <img width="432" height="340" alt="grafik" src="https://github.com/user-attachments/assets/a968437e-26b7-4dcb-a7ef-8c0e3cf20999" />\
-**Fig.6** Bending energy $E_B$ over frame area $A_p$, scaled by constant surface area (compressibility $K_A=1000 l_{DTS}$)
+**Fig.7** Bending energy $E_B$ over frame area $A_p$, scaled by constant surface area (compressibility $K_A=1000 l_{DTS}$).
 
 
 We provide an exemplary python script to set up such an array of simulations and analyse the results [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/Files/B_Geiger2025/FrameArea)).
