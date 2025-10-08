@@ -67,6 +67,15 @@ Integrator_Type = MC_Simulation
 ```
 Default integrator `MC_Simulation`
 
+```
+Integrator_Type = Analysis
+```
+If class to analyse the simulation trajectory while using the code's internal curvature and energy calculation methods.  
+It is for customized use, so if you want to perform your own analysis, modify `Analysis.cpp`.
+
+
+
+
 ### Standard simulation input parameters   
 Simulation steps
 ```
@@ -273,7 +282,7 @@ EnergyMethod = FreeDTS1.0_MDFF path xi theta_thr scaling offset [inversion] [ste
 - `kernel` - Gradient kernel size, must be odd (default: 3)
 - `percentile` - theta_max determined as percentile of data (0.0-1.0, default: 0.999)
 
-## Usage Examples
+#### Usage Examples
 
 **Basic usage:**
 ```
