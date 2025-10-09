@@ -195,7 +195,7 @@ $$E_A= \frac{K}{2} \times N_{T}\times (\frac{A}{A_0}-1)^2$$
 
 where
 
-$$A_0=N_T (1+2\gamma) \sqrt{\frac{3}{4}}$$
+$$A_0=N_T (1+2\gamma) \sqrt{\frac{3}}{4}$$
 ```
 TotalAreaCoupling = HarmonicPotential K gamma
 ```
