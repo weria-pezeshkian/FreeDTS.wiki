@@ -307,12 +307,17 @@ BondedPotentialBetweenVertices = HarmonicBondsList filename
 VertexAdhesionToSubstrate = SphericalSubstrate 3  10  5 5 20
 ```
 ### Inclusion exchange
+This flexibility of FreeDTS enables the design and implementation of a wide variety of algorithms to explore diverse physical and processes. It allows for the conversion of inclusions from one type to another, facilitating the study of systems where inclusions exist in two distinct states under multiple conditions (active or passive). This capability makes it possible to investigate complex behaviors, interactions, and transitions between inclusion types in a controlled and systematic manner. 
+#### Equilibrium Exchange
 ```
 ;InclusionConversion = EquilibriumExchange period  rate  chemical_pot type1  type2
 InclusionConversion = EquilibriumExchange 1 0.01  0 Pro1 Pro2
 ```
-
-
+#### non Equilibrium Exchange
+```
+;InclusionConversion = ActiveTwoStateInclusion period ep per gama type1  type2
+InclusionConversion = ActiveTwoStateInclusion 1 0.01  0.5 1 Pro1 Pro2
+```
 ### Non equilibrium Commands
 Nonequilibrium Commands are small functions in **FreeDTS** that accept inputs, and changing specific simulation parameters. Users can include as many Nonequilibrium Commands as desired. Currently, **FreeDTS** has the following list of commands. Each command receives an integer (indicating the frequency, in steps, at which the command is executed) and a value representing the rate of the change. Please note, developing a new Nonequilibrium command is rather easy and straight forward.   
 
