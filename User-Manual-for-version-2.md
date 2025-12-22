@@ -261,7 +261,7 @@ DynamicTopology = Three_Edge_Scission 1
 ##### Configuration
 
 ```
-EnergyMethod = FreeDTS1.0_MDFF path xi theta_thr scaling offset [inversion] [step_size] [padding] [kernel] [percentile]
+EnergyMethod = FreeDTS1.0_HMFF path xi theta_thr scaling offset [inversion] [step_size] [padding] [kernel] [percentile]
 ```
 
 ##### Parameters
