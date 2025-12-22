@@ -405,10 +405,10 @@ The mesh topology is a simple planar membrane that was generated using
 GEN -box 30 30 50 -type flat -o topol.q
 ```
 
-input_hmff.dts follows the overall structure of a dts file, only distinguished by the use of the energy method ``FreeDTS1.0_MDFF``
+input_hmff.dts follows the overall structure of a dts file, only distinguished by the use of the energy method ``FreeDTS1.0_HMFF``
 
 ```
-EnergyMethod             = FreeDTS1.0_MDFF map.mrc 10 0.0 1 0 0 0.0 0.4 3 0.999
+EnergyMethod             = FreeDTS1.0_HMFF map.mrc 10 0.0 1 0 0 0.0 0.4 3 0.999
 Integrator_Type          = MC_Simulation
 VertexPositionIntegrator = MetropolisAlgorithmOpenMP 1 1 0.05
 AlexanderMove            = MetropolisAlgorithmOpenMP 1
@@ -418,7 +418,7 @@ NonbinaryTrajectory      = TSI TrajTSI 100
 Kappa                    = 20 0 0
 ```
 
-The `FreeDTS1.0_MDFF` energy method parameters are structured as follows
+The `FreeDTS1.0_HMFF` energy method parameters are structured as follows
 
 **Required Parameters:**
 - `path`: Path to MRC file containing EM density map (e.g., `map.mrc`)
