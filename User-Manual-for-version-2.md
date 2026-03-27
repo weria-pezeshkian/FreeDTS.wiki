@@ -349,12 +349,16 @@ NonequilibriumCommands ThinningEllipsoidalShell 100 0.1
 NonequilibriumCommands IncrementSphericalSubstrateCenter 100 0.1 0 0 1
 ```
 ### Inclusion (proteins and vector fields)
+
+Inclusions are in-plane vectors with a defined in-plane orientation. They interact with the membrane and locally modify its physical and mechanical properties, such as spontaneous curvature and rigidity. At most, one inclusion is allowed per vertex, which naturally accounts for the in-plane excluded volume effect between inclusions. Inclusions also interact with one another (see below).
+
+Please note that the information in the inclusion section of input file fully overrides the membrane vertex information. Specifically, `K = kappa + Delta kappa`. The same applies to $\kappa_G$. However, $k_1$ and $k_2$ do not change as they are always zero for bare membrane vertices. The same rule also applies to inclusions located on vertices at open edges.  
 ```
 INCLUSION
 Define 2 Inclusions
-SRotation   Type   K   KG  KP  KL  C0     C0P  C0L
-1           Pro1   0   0   0   0   0.0   0   0    0   0  0  0.0
-2           Pro2   0  0   0   0   0.0   0   0    0    0  0  0.0
+SRotation   Type   K   KG  KP  KL  C0     C0P  C0L.   lambda   kg   kn    cn_0
+1           Pro1   0   0   0   0   0.0     0    0       0      0     0     0.0
+2           Pro2   0   0   0   0   0.0     0    0       0      0     0     0.0
 ```
 Generating inclusions 
 ```
