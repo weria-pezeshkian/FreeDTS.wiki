@@ -78,12 +78,12 @@ It is for customized use, so if you want to perform your own analysis, modify `A
 ```
  EnergyMethod = FreeDTS1.0_FF
 ```
-#### 2) Helfrich Monte Carlo Flexible Fitting (HMFF), see doi: https://doi.org/10.1101/2025.05.24.655915
+#### 2) Helfrich Monte Carlo Flexible Fitting (HMFF)
 
 > **Note**: Only available in version 2.1 and beyond
 
+[[Read about the HMFF approach|HMFF-approach]]
 ##### Configuration
-
 ```
 EnergyMethod = FreeDTS1.0_HMFF path xi theta_thr scaling offset [inversion] [step_size] [padding] [kernel] [percentile]
 ```
