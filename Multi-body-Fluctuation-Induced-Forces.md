@@ -7,7 +7,7 @@ On this page, we provide the simulation scheme used in the work "Multi-body fluc
 The simulation scheme consists on three steps:
 1. Generating the desired initial membrane shape configuration and equilibrating it.
 2. Randomly placing inclusions on it with desired features and running simulations again.
-3. Analyzing simulations.
+3. Analyzing simulations. (Under construction)
 
 ## Generating initial membrane configurations 
 
