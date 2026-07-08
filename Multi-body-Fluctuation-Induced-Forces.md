@@ -17,7 +17,7 @@ In this work, we used two different membrane shapes, a membrane patch subject to
 
 ### 2. Adding inclusions and running production simulation 
 
-After equilibration of the membrane has been reached under desired constraint, we can now proceed to randomly place inclusions in the surface with chosen features and run the simulations again. This can be achieved by adding the following lines to your `input.dts` file:
+After equilibration of the membrane has been reached under a desired constraint and shape, we can now proceed to randomly place inclusions in the surface with chosen features and run the simulations again. First, take the last frame that you generated in your last run and use it as the topology file for the next simulation you will launch. Second, your `input.dts` file must be modified to include the following lines at the end:
 
 ```
 INCLUSION
@@ -30,8 +30,8 @@ TypeID     1
 Density    rho    
 ```
 
-In here, x, y and z corresponds to $\kappa + \Delta\kappa, \Delta\kappa_g, c_o$, respectively, which are defined in the referenced manuscript. $\rho$ refers to the surface coverage (e.g. fraction of vertices occupied by inclusions). Now, simulations can be run by taking the last `dts{x}.tsi` file that you generated in the equilibration run with the bare membrane and using it as an input topology file for your new run.
+In here, the first 4 lines define the inclusion-membrane interaction energy. x, y and z corresponds to $\kappa + \Delta\kappa, \Delta\kappa_g$ and $c_o$, respectively, which are defined in the referenced manuscript. $\rho$ refers to the surface coverage (e.g. $\rho=N_i/N_{\nu}$ where $N_i$ is the number of inclusions and $N_{\nu}$ is the number of vertices). The last 4 lines are in charge of randomly placing $N_i$ inclusions on $N_{\nu}$ vertices at the beginning of the run.
 
-## Analyzing the simulations
+### 3. Analyzing the simulations
 
-Analysis code will be made available soon.
+To analyze the code we...
