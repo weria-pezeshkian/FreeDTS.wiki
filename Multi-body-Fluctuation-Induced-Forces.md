@@ -9,11 +9,13 @@ The simulation scheme consists on three steps:
 2. Randomly placing inclusions on it with desired features and running simulations again.
 3. Analyzing simulations. (Under construction)
 
-## Generating initial membrane configurations 
+In the following, we will guide you through these three steps.
+
+### 1. Generating initial membrane configurations 
 
 In this work, we used two different membrane shapes, a membrane patch subject to periodic boundary conditions in the XY directions and a membrane with spherical shape. In order to generate a dynamically triangulated surface (DTS) in any of these shapes and equilibrating them under any desired constraints, we refer you to the following [tutorial](https://github.com/weria-pezeshkian/FreeDTS/wiki/FreeDTS-Tutorials-version-2-(2025)) and [user manual](https://github.com/weria-pezeshkian/FreeDTS/wiki/User-Manual-for-version-2).
 
-## Adding inclusions and running production simulation 
+### 2. Adding inclusions and running production simulation 
 
 After equilibration of the membrane has been reached under desired constraint, we can now proceed to randomly place inclusions in the surface with chosen features and run the simulations again. This can be achieved by adding the following lines to your `input.dts` file:
 
