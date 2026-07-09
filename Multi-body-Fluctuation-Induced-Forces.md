@@ -37,7 +37,7 @@ Make sure to include enough Monte Carlo steps and replicates to obtain good samp
 
 ### 3. Analyzing the simulations
 
-When the simulations have run for enough MC steps to obtain good sampling, we are in condition to perform analysis of the data and extract relevant quantities. To do so, we use an analysis code build in C++ and with similar structure as the source code from FreeDTS and that can be downloaded [here](). To use it, simply compile it using `./compile_ana.sh`, which will generate an executable `ANA`. You can run this executable from the folder where you have run the simulation and contains the input `.dts` file and trajectory folder (typically called `TrajTSI`). Run this with the following command.
+When the simulations have run for enough MC steps to obtain good sampling, we are in condition to perform analysis of the data and extract relevant quantities. To do so, we use an analysis code build in C++ and with similar structure as the source code from FreeDTS and that can be downloaded [here](https://github.com/weria-pezeshkian/FreeDTS/tree/master/Files/A_BravoVidal2026/Analysis_Code). To use it, simply compile it using `./compile_ana.sh`, which will generate an executable `ANA`. You can run this executable from the folder where you have run the simulation and contains the input `.dts` file and trajectory folder (typically called `TrajTSI`). Run this with the following command.
 
 ```
 $path/ANA -in input.dts -ana input.ana
