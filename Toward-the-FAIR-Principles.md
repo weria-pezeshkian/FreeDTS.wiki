@@ -2,4 +2,4 @@ The developer of FreeDTS is committed to adhering to the FAIR principles—makin
 
 - **Below is a list of workflows to reproduce some published simulations.**
   - [Geiger and Pezeshkian ACS Nano (2025)](High-Genus--Membranes)
-  - [Bravo Vidal and Pezeshkian XXX (2026)](Mulit-)
+  - [Bravo Vidal and Pezeshkian XXX (2026)](https://github.com/weria-pezeshkian/FreeDTS/wiki/Multi%E2%80%90body-Fluctuation%E2%80%90Induced-Forces)
