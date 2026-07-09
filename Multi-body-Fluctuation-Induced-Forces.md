@@ -87,4 +87,4 @@ Finally, if the `InclusionCluster` keyword is set to `on`, an extra file called 
 0 109 24 8 2 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 
 ```
 
-Each line $j$ of this file indicates, for frame $j$, the number of inclusions making clusters of size $m$, where $m$ is the column number. For example, in the first frame there are 94 clusters made of only 1 inclusion.
+Each line $j$ of this file indicates, for frame $j$, the number of inclusions making clusters of size $m$, where $m$ is the column number. For example, in the first frame there are 94 clusters made of only 1 inclusion. Averaging over frames and replicas using these two files, all quantities shown in the figures of the manuscript can be calculated.
