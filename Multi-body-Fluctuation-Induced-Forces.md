@@ -37,12 +37,43 @@ Make sure to include enough Monte Carlo steps and replicates to obtain good samp
 
 ### 3. Analyzing the simulations
 
-When the simulations have run for enough MC steps to obtain good sampling, we are in condition to perform analysis of the data and extract relevant quantities. To do so, we use an analysis code build in C++ and with similar structure as the source code from FreeDTS and that can be downloaded [here](). To use it, simply compile it using `./compile_ana.sh`, which will generate an executable `ANA` that can be run by setting
+When the simulations have run for enough MC steps to obtain good sampling, we are in condition to perform analysis of the data and extract relevant quantities. To do so, we use an analysis code build in C++ and with similar structure as the source code from FreeDTS and that can be downloaded [here](). To use it, simply compile it using `./compile_ana.sh`, which will generate an executable `ANA`. You can run this executable from the folder where you have run the simulation and contains the input `.dts` file and trajectory folder (typically called `TrajTSI`). Run this with the following command.
 
 ```
 $path/ANA -in input.dts -ana input.ana
 ``` 
 
+This program reads `.tsi` files from a `TrajTSI` folder generated from an `input.dts` file and extracts quantities specified in the `input.ana` file, which contains the following lines:
 
+```
+FolderName = Analysis
+Energy = on
+Area = on
+ProjectedArea = on
+Thickness = on
+MeanCurvature = on
+GaussianCurvature = on
+Inclusion = on
+InclusionCluster = on
+```
 
-This program reads `.tsi` files from a `TrajTSI` folder.
+The first line indicates the name of the output folder where different files will be stored.
+The following lines contain keywords that are calculated if set to value `on`.
+The output will be `Analysis/dts.ana`
+
+```
+ ## Frame  Energy  Area   Area_p MeanCurvature MeanCurvature2 GaussianCurvature InclusionNeighbour InclusionEnergy InclusionMeanCurvature InclusionGaussianCurvature InclusionMeanCurvature2
+0   1004.60380051   3050.86417722   2982.30726898   0.04960958   25.11509501   8.23936884   0.75510204   90.64161215   0.85189528   0.70690685   2.26604030   
+1   975.41356762   3054.75093560   2987.91590495   0.02118345   24.38533919   7.16727454   0.46938776   92.74798975   0.63919010   0.61117283   2.31869974   
+2   1009.76350814   3057.73441710   2991.16190844   0.01228063   25.24408770   7.69690421   0.69387755   123.50276993   2.67307061   1.40779919   3.08756925   
+3   987.14400812   3053.29779475   2983.60950109   -0.02806493   24.67860020   7.51114926   0.59183673   92.25315507   0.72232042   0.77022704   2.30632888   
+4   1041.91118537   3050.20295251   2978.45008992   0.01351667   26.04777963   8.14272453   0.52040816   103.28733747   4.24434437   0.71585984   2.58218344   
+5   1029.53435543   3049.73296498   2979.62332672   0.01139364   25.73835889   8.24242681   0.55102041   92.59685355   0.99957081   0.59550997   2.31492134   
+6   1034.05908558   3050.98243246   2982.81312916   -0.03358379   25.85147714   8.30466556   0.69387755   94.29126952   -1.28707037   0.83827721   2.35728174   
+7   992.24918958   3044.64419751   2978.19222310   0.00630923   24.80622974   7.54474325   0.70408163   111.54774436   -2.66068777   1.16980309   2.78869361 
+```
+
+The header describes the content of each column, while each row represents the data corresponding to frame `TrajTSI/dts{x}.tsi`. 
+Note that all quantities except the referent to InclusionNeighbor are total quantities, not averaged, across vertices (e.g. `Energy` represent $\sum_i E_i$ where $i$ goes over all vertices).
+If the quantity has the particle `Inclusion` in front in the header, as for example `InclusionEnergy`, then that quantity is summed across vertices that own an inclusion only.
+The quantity `InclusionNeighbor` matches exactly the definition of $n$ given in the manuscript.
