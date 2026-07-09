@@ -13,7 +13,7 @@ In the following, we will guide you through these three steps.
 
 ### 1. Generating initial membrane configurations 
 
-In this work, we used two different membrane shapes, a membrane patch subject to periodic boundary conditions in the XY directions and a membrane with spherical shape. In order to generate a dynamically triangulated surface (DTS) in any of these shapes and equilibrating them under any desired constraints, we refer you to the following [tutorial](https://github.com/weria-pezeshkian/FreeDTS/wiki/FreeDTS-Tutorials-version-2-(2025)) and [user manual](https://github.com/weria-pezeshkian/FreeDTS/wiki/User-Manual-for-version-2).
+In this work, we used two different membrane shapes, a membrane patch subject to periodic boundary conditions in the XY directions and a membrane with spherical shape. First, we generate equilibrated configurations of any of these shapes in absence of inclusions. In order to generate a dynamically triangulated surface (DTS) in any of these shapes and equilibrating them under any desired constraints, we refer you to the following [tutorial](https://github.com/weria-pezeshkian/FreeDTS/wiki/FreeDTS-Tutorials-version-2-(2025)) and [user manual](https://github.com/weria-pezeshkian/FreeDTS/wiki/User-Manual-for-version-2).
 
 ### 2. Adding inclusions and running production simulation 
 
@@ -30,8 +30,19 @@ TypeID     1
 Density    rho    
 ```
 
-In here, the first 4 lines define the inclusion-membrane interaction energy. x, y and z corresponds to $\kappa + \Delta\kappa, \Delta\kappa_g$ and $c_o$, respectively, which are defined in the referenced manuscript. $\rho$ refers to the surface coverage (e.g. $\rho=N_i/N_{\nu}$ where $N_i$ is the number of inclusions and $N_{\nu}$ is the number of vertices). The last 4 lines are in charge of randomly placing $N_i$ inclusions on $N_{\nu}$ vertices at the beginning of the run.
+In here, the first 4 lines define the inclusion-membrane interaction energy. x, y and z corresponds to $\kappa + \Delta\kappa, \Delta\kappa_g$ and $c_o$, respectively, which are defined in the referenced manuscript. $\rho$ refers to the surface coverage (e.g. $\rho=N_i/N_{\nu}$ where $N_i$ is the number of inclusions and $N_{\nu}$ is the number of vertices). The last 4 lines are in charge of randomly placing $N_i$ inclusions on $N_{\nu}$ vertices at the beginning of the run. 
+
+You can now execute the production run with the new input and topology file!
+Make sure to include enough Monte Carlo steps and replicates to obtain good sampling of the system (see section II.E in the manuscript to see the number of replicas and Monte Calor steps we used).
 
 ### 3. Analyzing the simulations
 
-To analyze the code we...
+When the simulations have run for enough MC steps to obtain good sampling, we are in condition to perform analysis of the data and extract relevant quantities. To do so, we use an analysis code build in C++ and with similar structure as the source code from FreeDTS and that can be downloaded [here](). To use it, simply compile it using `./compile_ana.sh`, which will generate an executable `ANA` that can be run by setting
+
+```
+$path/ANA -in input.dts -ana input.ana
+``` 
+
+
+
+This program reads `.tsi` files from a `TrajTSI` folder.
