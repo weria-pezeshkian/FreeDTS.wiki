@@ -259,8 +259,9 @@ NonbinaryTrajectory = TSI TrajTSI 100
 OpenEdgeEvolution =   EvolutionWithConstantVertex 1 1
 ```
 ### Dynamic Topology 
+Only correctly works on version 2.2 and above. Tutorial will be available soon. 
 ```
-DynamicTopology = Three_Edge_Scission 1
+DynamicTopology = TriangularPrism 1 -20 MAP.xvg
 ```
 
 ### Additional forces 
