@@ -265,6 +265,8 @@ DynamicTopology = TriangularPrism 1 -20 MAP.xvg
 ```
 Example MAP file: [FusionMAP.xvg](https://github.com/weria-pezeshkian/FreeDTS/blob/master/Files/SupportFiles/FusionMAP.xvg)
 
+For input parameters, a description of the algorithm, and an example topology-map file, see [Dynamic Topology: TopologyChangeByTriangularPrism](https://github.com/weria-pezeshkian/FreeDTS/wiki/Dynamic-Topology:-TopologyChangeByTriangularPrism).
+
 ### Additional forces 
 ```
 VectorFieldsForceOnVertex = Constant_NematicForce 2 2
