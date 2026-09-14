@@ -263,7 +263,7 @@ Only correctly works on version 2.2 and above. Tutorial will be available soon.
 ```
 DynamicTopology = TriangularPrism 1 -20 MAP.xvg
 ```
-Example MAP.xvg
+Example MAP file: [FusionMAP.xvg](https://github.com/weria-pezeshkian/FreeDTS/blob/master/Files/SupportFiles/FusionMAP.xvg)
 
 ### Additional forces 
 ```
