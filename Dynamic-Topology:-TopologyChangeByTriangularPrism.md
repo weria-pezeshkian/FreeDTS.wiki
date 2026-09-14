@@ -79,9 +79,9 @@ P_{\mathrm{acc}} =
 \right],
 $$
 
-where \(N_{\mathrm{forward}}\) is the number of available proposals of the attempted move type before the move, and \(N_{\mathrm{reverse}}\) is the number of reverse proposals after the trial move. Here, \(\Delta E\) includes the Gaussian curvature contribution and all other applicable energy changes.
+where $N_{\mathrm{forward}}$ is the number of available proposals of the attempted move type before the move, and $N_{\mathrm{reverse}}$ is the number of reverse proposals after the trial move. Here, $\Delta E$ includes the Gaussian curvature contribution and all other applicable energy changes.
 
-For fusion, this ratio is \(N_{\mathrm{fusion}}^{\mathrm{before}}/N_{\mathrm{fission}}^{\mathrm{after}}\); for fission, it is \(N_{\mathrm{fission}}^{\mathrm{before}}/N_{\mathrm{fusion}}^{\mathrm{after}}\). This correction accounts for proposal multiplicity and supports detailed balance, provided each move has a valid reverse proposal.
+For fusion, this ratio is $N_{\mathrm{fusion}}^{\mathrm{before}}/N_{\mathrm{fission}}^{\mathrm{after}}$; for fission, it is $N_{\mathrm{fission}}^{\mathrm{before}}/N_{\mathrm{fusion}}^{\mathrm{after}}$. This correction accounts for proposal multiplicity and supports detailed balance, provided each move has a valid reverse proposal.
 
 ### Example topology-map file
 
