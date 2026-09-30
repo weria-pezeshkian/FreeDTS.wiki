@@ -165,31 +165,76 @@ Initializing and defining an algorithm for inclusion (protein) pose, which inclu
 InclusionPoseIntegrator = MetropolisAlgorithm   1 1
 ```
 >  A serial algorithm that updates protein pose using the Metropolis Algorithm. In each step, `x` represents the percentage of inclusions attempting Kawasaki moves, while `y` represents the percentage of inclusions attempting orientation changes. **This is the Default algorithm.**
-### Box Size Update 
-In FreeDTS, by default, the simulation box remains constant. However, it can be coupled with dynamic box algorithms to capture various physical behaviors. These dynamic box algorithms are meaningful only when the triangulated surface is periodic in at least one direction.   
-For a detailed description of the method and the algorithm, see the [Constant frame-tension algorithm](https://github.com/weria-pezeshkian/FreeDTS/wiki/Constant-frame%E2%80%90tension-algorithm).
+## Box Size Update
 
-Single thread isotropic coupling to a frame tension
+By default, the simulation box in FreeDTS remains **constant**. It can, however, be coupled to a dynamic box algorithm to capture a range of physical behaviours.
+
+> [!NOTE]
+> Dynamic box algorithms are meaningful only when the triangulated surface is **periodic in at least one direction**.
+
+For a detailed description of the method and algorithm, see the [Constant frame-tension algorithm](https://github.com/weria-pezeshkian/FreeDTS/wiki/Constant-frame%E2%80%90tension-algorithm).
+
+---
+
+### Available Algorithms
+
+| Algorithm | Keyword | Threading | Coupling |
+|---|---|---|---|
+| Isotropic frame tension | `IsotropicFrameTension` | Single | Isotropic |
+| Isotropic frame tension (OpenMP) | `IsotropicFrameTensionOpenMP` | Multi | Isotropic |
+| Anisotropic frame tension | `AnisotropicFrameTension` | Single | Anisotropic |
+| Harmonic potential | `HarmonicPotential` | Single | Box-size restraint |
+
+---
+
+### Isotropic Coupling to a Frame Tension
+
+**Single thread**
+
+```ini
+;Dynamic_Box = IsotropicFrameTension P tension Direction
+Dynamic_Box = IsotropicFrameTension 5 3 XY
 ```
-;Dynamic_Box =  IsotropicFrameTension tau tension XY
-Dynamic_Box =  IsotropicFrameTension 5 3 XY
+
+**Multithread (OpenMP)**
+
+```ini
+;Dynamic_Box = IsotropicFrameTensionOpenMP P tension Direction
+Dynamic_Box = IsotropicFrameTensionOpenMP 5 3 XY
 ```
-Multithread isotropic coupling to a frame tension
+
+### Anisotropic Coupling to a Frame Tension
+
+**Single thread**
+
+```ini
+;Dynamic_Box = AnisotropicFrameTension P f1 f2 f3 Direction
+Dynamic_Box = AnisotropicFrameTension 5 3 1 0 XY
 ```
-;Dynamic_Box =  IsotropicFrameTensionOpenMP tau tension XY
-Dynamic_Box =  IsotropicFrameTensionOpenMP 5 3 XY
+
+### Harmonic Potential
+
+A harmonic potential keeps the box size around a specific value while allowing it to fluctuate within the bounds of the potential.
+
+```ini
+;Dynamic_Box = HarmonicPotential P K A0 Direction
+Dynamic_Box = HarmonicPotential 5 100 10000 XY
 ```
-Single thread anisotropic coupling to a frame tension
-```
-;Dynamic_Box =  AnisotropicFrameTension tau f1 f2 f3 XY
-Dynamic_Box =  AnisotropicFrameTension 5 3 1 0 XY
-```
-A harmonic potential can be used to maintain the box size around a specific value while allowing it to fluctuate within the bounds of the potential. 
-```
-;Dynamic_Box =  HarmonicPotential tau K A0 XY
-Dynamic_Box =  HarmonicPotential  5 100 10000 XY
-```
-### Coupling Global variables
+
+---
+
+### Parameters
+
+| Parameter | Description |
+|---|---|
+| `P` | frequency of the update |
+| `tension` | Target frame tension |
+| `f1 f2 f3` | Force components for the anisotropic case |
+| `K` | Force constant of the harmonic potential |
+| `A0` | Reference (target) box size, only for harmonic potential|
+| `Direction` | Box dimensions that are allowed to change |
+
+## Coupling Global variables
 #### volume coupling
 * using polynomial potentials. The energy will be coupled to 
 $$E_V=-ΔPV+K/2 (v-γ)^2$$
