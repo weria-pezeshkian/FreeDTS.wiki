@@ -167,6 +167,8 @@ InclusionPoseIntegrator = MetropolisAlgorithm   1 1
 >  A serial algorithm that updates protein pose using the Metropolis Algorithm. In each step, `x` represents the percentage of inclusions attempting Kawasaki moves, while `y` represents the percentage of inclusions attempting orientation changes. **This is the Default algorithm.**
 ### Box Size Update 
 In FreeDTS, by default, the simulation box remains constant. However, it can be coupled with dynamic box algorithms to capture various physical behaviors. These dynamic box algorithms are meaningful only when the triangulated surface is periodic in at least one direction.   
+For a detailed description of the method and the algorithm, see the [Constant frame-tension algorithm](https://github.com/weria-pezeshkian/FreeDTS/wiki/Constant-frame%E2%80%90tension-algorithm).
+
 Single thread isotropic coupling to a frame tension
 ```
 ;Dynamic_Box =  IsotropicFrameTension tau tension XY
