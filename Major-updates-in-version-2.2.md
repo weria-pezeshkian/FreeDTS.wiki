@@ -28,10 +28,5 @@ Such a description is relevant for modelling collective orientational order, ani
 
 ## 4. Towards Improved Parallelization
 
-**Further development of parallel Monte Carlo algorithms is underway**, with the aim of improving the computational performance and scalability of FreeDTS. Version 2.2 introduces an additional OpenMP-based vertex-update implementation, providing a basis for exploring more efficient parallel sampling strategies.
+**Further development of parallel Monte Carlo algorithms is underway in v2.3**, with the aim of improving the computational performance and scalability of FreeDTS. 
 
-Ongoing work will focus on improving parallel execution, numerical reliability, and the ability to simulate larger and more complex membrane systems. These developments are particularly relevant for extending mesoscale simulations towards realistic organelle geometries and, ultimately, cellular-scale membrane architectures.
-
-## Outlook
-
-Taken together, these developments move FreeDTS towards a more modular and extensible computational platform. The combination of a self-registering software architecture, dynamic membrane topology, multilayer vector fields, and ongoing parallelization efforts provides a foundation for incorporating increasingly sophisticated physical models while retaining the computational accessibility of a mesoscale description.
