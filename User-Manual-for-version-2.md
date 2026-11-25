@@ -148,7 +148,7 @@ VertexPositionIntegrator = MetropolisCheckerboard 1 1 0.05
 
 **Note:** Global constraints, such as volume and total-area coupling, are treated approximately (unless one uses the linear coupling schemes).  
 
-**Note:** Some schemes may not be supported. See here for more details. 
+**Note:** Some schemes may not be supported. See [here](Parallelisation-Using-a-Colouring-Scheme) for more details. 
 
 ```
 ;VertexPositionIntegrator = MetropolisAlgorithmOpenMP x y R
