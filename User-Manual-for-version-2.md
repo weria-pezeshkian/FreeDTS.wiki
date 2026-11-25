@@ -138,12 +138,25 @@ Initialising and defining an algorithm for updating vertex positions. Note that 
 VertexPositionIntegrator = MetropolisAlgorithm 1 1 0.05
 ```
 >  A serial algorithm that updates vertices using the Metropolis Algorithm. In each step, `x` represents the percentage of surface vertices to be updated, `y` represents the percentage of edge vertices to be updated, and `R` specifies the maximum displacement allowed for a vertex. **This is the Default algorithm.**
+
+```ini
+;VertexPositionIntegrator = MetropolisCheckerboard x y R
+VertexPositionIntegrator = MetropolisCheckerboard 1 1 0.05
+```
+
+> An OpenMP-based multithreaded algorithm that updates vertex positions using a checkerboard Metropolis scheme. The parameters `x` and `y` control the move-attempt rates for surface and edge vertices, respectively, and `R` sets the displacement scale. The grid is randomly shifted between sweeps, and moves that leave their assigned cell are rejected. For a fixed seed and configuration, results are reproducible across thread counts.
+
+**Note:** Global constraints, such as volume and total-area coupling, are treated approximately (unless one uses the linear coupling schemes).  
+
+**Note:** Some schemes may not be supported. See here for more details. 
+
 ```
 ;VertexPositionIntegrator = MetropolisAlgorithmOpenMP x y R
 VertexPositionIntegrator = MetropolisAlgorithmOpenMP 1 1 0.05
 ```
 > A Multithreading algorithm (using OpenMP) that updates vertices using the Metropolis Algorithm. In each step, `x` represents the percentage of surface vertices to be updated, `y` represents the percentage of edge vertices to be updated, and `R` specifies the maximum displacement allowed for a vertex.
 Note: Once the system energy is coupled to a global constraint, such as volume coupling or total area coupling, this algorithm should not be used.
+
 ### Edge Flip (Alexander Move)
 Initialising and defining an algorithm for edge flipping.   
 #### Options
