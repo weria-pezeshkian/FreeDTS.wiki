@@ -1,5 +1,5 @@
 # Parallelisation Using a Colouring Scheme
-
+Credit: Valentin Maurer 
 The `MetropolisCheckerboard` integrators use OpenMP to parallelise vertex-position updates and edge flips. Both divide the simulation domain into spatial cells and assign colours so that cells processed simultaneously have non-overlapping local update regions.
 
 Within each cell, trial moves are evaluated sequentially using the Metropolis algorithm. Cells of the same colour are processed in parallel, and their accumulated changes are committed before the next colour is processed.
