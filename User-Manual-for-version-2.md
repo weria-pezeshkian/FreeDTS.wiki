@@ -221,13 +221,70 @@ AlexanderMove = MetropolisAlgorithmOpenMP 1
 ```
 >  A Multithreading algorithm (using OpenMP) that flip the edges using the Metropolis Algorithm. In each step, `x` represents the percentage of edges (links) to be attempted to flip. **This is the Default algorithm.**
 Note: Once the system energy is coupled to a global constraint, such as volume coupling or total area coupling, this algorithm should not be used.
-### Inclusion Pose Updates
-Initializing and defining an algorithm for inclusion (protein) pose, which includes both Kawasaki moves and changes in the orientation of inclusions.
+
+### Inclusion Pose Update Schemes
+
+The `InclusionPoseIntegrator` keyword specifies the Monte Carlo algorithm
+used to update the positions and orientations of inclusions (e.g. membrane
+proteins).
+
+Two types of moves are supported:
+
+- **Kawasaki moves:** Translational diffusion of inclusions between
+  neighbouring vertices, including exchanges between inclusions.
+- **Rotation moves:** Changes in the local orientation of inclusions
+  within the membrane tangent plane.
+
+Both update schemes use the following parameters:
+
+| Parameter | Description |
+| :--- | :--- |
+| `x` | Move-attempt rate for Kawasaki moves. |
+| `y` | Move-attempt rate for rotational moves. |
+
+A move-attempt rate of `1` corresponds to one attempted move per
+inclusion on average per Monte Carlo sweep.
+
+#### 1. Serial Metropolis Algorithm (Default)
+
+```ini
+;InclusionPoseIntegrator = MetropolisAlgorithm x y
+InclusionPoseIntegrator = MetropolisAlgorithm 1 1
 ```
-;InclusionPoseIntegrator = MetropolisAlgorithm   x y
-InclusionPoseIntegrator = MetropolisAlgorithm   1 1
+
+The standard serial Metropolis algorithm for updating inclusion
+positions and orientations. Move attempts are performed sequentially,
+with each acceptance decision based on the current state of the system.
+
+This is the default inclusion pose update scheme.
+
+#### 2. Checkerboard Metropolis Algorithm (Parallel)
+
+```ini
+;InclusionPoseIntegrator = MetropolisCheckerboard x y
+InclusionPoseIntegrator = MetropolisCheckerboard 1 1
 ```
->  A serial algorithm that updates protein pose using the Metropolis Algorithm. In each step, `x` represents the percentage of inclusions attempting Kawasaki moves, while `y` represents the percentage of inclusions attempting orientation changes. **This is the Default algorithm.**
+
+An OpenMP-based parallel Metropolis algorithm that uses a spatial
+checkerboard decomposition to distribute inclusion move attempts across
+multiple threads.
+
+- Spatially separated cells of the same colour are processed in parallel.
+- Move attempts within each cell are performed sequentially.
+- The checkerboard grid is randomly shifted between Monte Carlo sweeps.
+- Kawasaki moves crossing checkerboard cell boundaries are rejected.
+- Rotational moves do not require cell-boundary checks.
+- For a fixed random seed and simulation configuration, results are
+  reproducible across different thread counts.
+
+Unlike vertex position updates, inclusion pose updates do not modify
+the underlying membrane geometry. Consequently, global geometric
+constraints, such as enclosed volume and total membrane area, are
+unaffected by this parallelisation scheme.
+
+This algorithm is particularly suitable for large, protein-crowded
+membrane systems.
+
 ## Box Size Update
 
 By default, the simulation box in FreeDTS remains **constant**. It can, however, be coupled to a dynamic box algorithm to capture a range of physical behaviours.
