@@ -130,32 +130,82 @@ Mesh constraint during simulations: It is recommended to use these values (they 
  ;MinfaceAngle = min_angle
  MinfaceAngle = -0.5
 ```
-### Vertex Position Update Schemes 
-Initialising and defining an algorithm for updating vertex positions. Note that in FreeDTS, there are two types of vertices: those on the surface of the triangulated structure and those on the edges.
-#### Options
- ```
+### Vertex Position Update Schemes
+
+The `VertexPositionIntegrator` keyword specifies the Monte Carlo algorithm
+used to update vertex positions.
+
+FreeDTS distinguishes between two types of vertices: surface vertices,
+located in the interior of the triangulated surface, and edge vertices,
+located along its boundaries.
+
+All vertex position update schemes use the following parameters:
+
+| Parameter | Description |
+| :--- | :--- |
+| `x` | Move-attempt rate for surface vertices. |
+| `y` | Move-attempt rate for edge vertices. |
+| `R` | Maximum trial displacement parameter. |
+
+A move-attempt rate of `1` corresponds to one attempted move per vertex
+on average per Monte Carlo sweep.
+
+#### 1. Serial Metropolis Algorithm (Default)
+
+```ini
 ;VertexPositionIntegrator = MetropolisAlgorithm x y R
 VertexPositionIntegrator = MetropolisAlgorithm 1 1 0.05
 ```
->  A serial algorithm that updates vertices using the Metropolis Algorithm. In each step, `x` represents the percentage of surface vertices to be updated, `y` represents the percentage of edge vertices to be updated, and `R` specifies the maximum displacement allowed for a vertex. **This is the Default algorithm.**
+
+The standard serial Metropolis algorithm for updating vertex positions.
+Vertex moves are attempted sequentially, with each acceptance decision
+based on the current state of the system.
+
+This is the default vertex position update scheme and is recommended
+when exact treatment of nonlinear global energy couplings is required.
+
+#### 2. Checkerboard Metropolis Algorithm (Parallel and Recommended)
 
 ```ini
 ;VertexPositionIntegrator = MetropolisCheckerboard x y R
 VertexPositionIntegrator = MetropolisCheckerboard 1 1 0.05
 ```
 
-> An OpenMP-based multithreaded algorithm that updates vertex positions using a checkerboard Metropolis scheme. The parameters `x` and `y` control the move-attempt rates for surface and edge vertices, respectively, and `R` sets the displacement scale. The grid is randomly shifted between sweeps, and moves that leave their assigned cell are rejected. For a fixed seed and configuration, results are reproducible across thread counts.
+An OpenMP-based parallel Metropolis algorithm that uses a spatial
+checkerboard decomposition to distribute vertex move attempts across
+multiple threads.
 
-**Note:** Global constraints, such as volume and total-area coupling, are treated approximately (unless one uses the linear coupling schemes).  
+**Limitations:**
 
-**Note:** Some schemes may not be supported. See [here](Parallelisation-Using-a-Colouring-Scheme) for more details. 
+- Nonlinear global energy couplings, such as harmonic volume and
+  total-area constraints, are treated approximately. Linear coupling
+  schemes do not introduce the same approximation.
 
-```
+For further details, including algorithmic considerations, compatibility,
+and limitations, see
+[Parallelisation Using a Colouring Scheme](Parallelisation-Using-a-Colouring-Scheme).
+
+#### 3. OpenMP Metropolis Algorithm (Parallel: Older attempts)
+
+```ini
 ;VertexPositionIntegrator = MetropolisAlgorithmOpenMP x y R
 VertexPositionIntegrator = MetropolisAlgorithmOpenMP 1 1 0.05
 ```
-> A Multithreading algorithm (using OpenMP) that updates vertices using the Metropolis Algorithm. In each step, `x` represents the percentage of surface vertices to be updated, `y` represents the percentage of edge vertices to be updated, and `R` specifies the maximum displacement allowed for a vertex.
-Note: Once the system energy is coupled to a global constraint, such as volume coupling or total area coupling, this algorithm should not be used.
+
+An OpenMP-based multithreaded implementation of the Metropolis
+vertex position update algorithm.
+
+**Warning:** This algorithm should not be used when the system energy
+depends on global constraints, such as enclosed volume or total
+membrane area.
+
+#### Comparison of Available Schemes
+
+| Algorithm | Execution | Nonlinear global couplings |
+| :--- | :--- | :--- |
+| `MetropolisAlgorithm` | Serial | Supported |
+| `MetropolisCheckerboard` | Parallel (OpenMP) | Approximate |
+| `MetropolisAlgorithmOpenMP` | Parallel (OpenMP) | Not recommended |
 
 ### Edge Flip (Alexander Move)
 Initialising and defining an algorithm for edge flipping.   
