@@ -93,7 +93,7 @@ $$
 ### Quantitative verification
 To verify the implementation, a flat membrane with $N=700$ vertices and periodic boundary conditions was simulated. Every vertex carries an inclusion, starting with a $1:1$ ratio. The inclusion parameters are set to the bare membrane parameters ($\kappa = 20$) and do not interact. The chemical potential is swept from $-5, -4, ..., 4, 5$, with 5 independent seeds. Each run was 100000 MC steps, where the first 10000 were discarded as equilibration. The following figure clearly shows that the simulations and analytical derivation agree:
 
-<img width="1253" height="493" alt="Screenshot 2026-12-20 at 01 39 22" src="https://github.com/user-attachments/assets/959f1b28-7560-4cca-a932-cd2755ba9db7" />
+<img width="986" height="395" alt="Screenshot 2026-12-20 at 01 40 29" src="https://github.com/user-attachments/assets/6e9c7332-0ae1-4467-ae11-968ffcc31ba3" />
 
 *Mean fraction (left) and normalized variance (right) of type 1 inclusions against the chemical potential.*
 
