@@ -343,10 +343,17 @@ VertexAdhesionToSubstrate = SphericalSubstrate 3  10  5 5 20
 ### Inclusion exchange
 This flexibility of FreeDTS enables the design and implementation of a wide variety of algorithms to explore diverse physical and processes. It allows for the conversion of inclusions from one type to another, facilitating the study of systems where inclusions exist in two distinct states under multiple conditions (active or passive). This capability makes it possible to investigate complex behaviors, interactions, and transitions between inclusion types in a controlled and systematic manner. 
 #### Equilibrium Exchange
+This algorithm enables stochastic interconversion between two inclusion types according to their energy difference and the imposed chemical potential, satisfying detailed balance.
+
 ```
 ;InclusionConversion = EquilibriumExchange period  rate  chemical_pot type1  type2
 InclusionConversion = EquilibriumExchange 1 0.01  0 Pro1 Pro2
 ```
+For a detailed theoretical description of the equilibrium exchange algorithm, 
+its implementation, parameter definitions, and numerical validation, see:
+
+[InclusionConversion by EquilibriumExchange](https://github.com/weria-pezeshkian/FreeDTS/wiki/InclusionConversion-by-EquilibriumExchange)
+
 #### non Equilibrium Exchange
 ```
 ;InclusionConversion = ActiveTwoStateInclusion period ep per gama type1  type2
