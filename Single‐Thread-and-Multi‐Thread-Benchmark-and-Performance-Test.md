@@ -2,7 +2,8 @@
 
 ## Single‐Thread and Multi‐Thread MetropolisCheckerboard Method
 By Weria Pezeshkian
-
+Performance for moving a single vertex in a system containing 1968 vertices and on M5 mackbook
+<img width="3840" height="2700" alt="image" src="https://github.com/user-attachments/assets/71c02fa4-10be-46ca-849e-bfd18d8b2613" />
 
 
 
