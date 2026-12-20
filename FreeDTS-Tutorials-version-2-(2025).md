@@ -8,7 +8,7 @@ If you're new to dynamically triangulated surfaces, especially with FreeDTS, sta
 - Tutorial III: [Proteins](#proteins)
 - Tutorial IV:  [Custom simulation](#custom-simulation)
 - Tutorial V:  [Helfrich Monte Carlo Flexible Fitting](#helfrich-monte-carlo-flexible-fitting)
-[Also click for more examples](https://github.com/weria-pezeshkian/FreeDTS/wiki/Toward-the-FAIR-Principles)
+
 ## Required Software
 For visualisation: preferably 
 [ParaView](https://www.paraview.org/), or [VMD](https://www.ks.uiuc.edu/Research/vmd/) and `C++` compiler supporting **OpenMP**. 
