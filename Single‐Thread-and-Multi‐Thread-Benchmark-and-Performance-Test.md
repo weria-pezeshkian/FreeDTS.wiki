@@ -1,13 +1,13 @@
 # Single‐Thread and Multi‐Thread: Benchmark and Performance Test
 
-##Single‐Thread and Multi‐Thread MetropolisCheckerboard Method
+## Single‐Thread and Multi‐Thread MetropolisCheckerboard Method
 By Weria Pezeshkian
 
 
 
 
 
-##Single‐Thread and Multi‐Thread MetropolisAlgorithmOpenMP Method
+## Single‐Thread and Multi‐Thread MetropolisAlgorithmOpenMP Method
 By Adrià Bravo Vidal.
 
 FreeDTSv2.x can execute simulations both in single-threaded mode and in parallel using OpenMP. 
