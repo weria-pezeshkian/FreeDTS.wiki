@@ -1,5 +1,6 @@
 # InclusionConversion by EquilibriumExchange
 **Tested and documented by:** Mark Schuttelaars (mschuttelaars@tudelft.nl)
+Date: 20, December, 2026
 
 `EquilibriumExchange` is a module that lets inclusions switch between two types at a fixed chemical potential, mimicking exchange with a bulk reservoir. The number of inclusions is fixed, but the exchange move lets their composition fluctuate and the module samples this equilibrium. This can be used to model proteins that bind to and unbind from the membrane (make one inclusion type identical to the bare membrane) and proteins that switch conformations. In both cases, the membrane shape and inclusion composition equilibrate together, meaning that curvature can drive composition change and composition change can drive shape change.
 
